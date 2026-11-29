@@ -1,353 +1,179 @@
 sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/Descargas/tvmundial-levelplay-retry-fix$ adb logcat -c
-
-adb logcat -v time | grep -iE \
-'TVM_REWARDED_UI|TVM_Appodeal|LEVELPLAY|REWARDED|BANNER|INTERSTITIAL|ERROR|FATAL'
-11-28 14:33:58.695 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:33:59.172 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:33:59.172 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:01.033 I/TVM_REWARDED_UI(12033): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=false levelPlayInitialized=true
-11-28 14:34:01.034 I/TVM_REWARDED_UI(12033): AUTO_PRELOAD nextMinutes=10
-11-28 14:34:01.701 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:03.085 E/MediaCodecAudioRenderer(12033): Audio sink error
-11-28 14:34:03.186 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:03.186 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:03.916 I/TVM_AUDIT(12033): {"time":1795894443916,"event":"search_result","query":"","country":"Todos","category":"Todos","offset":0,"consumed":36,"returned":36,"added":36,"visible":36,"total":13367,"ms":76,"error":null}
-11-28 14:34:04.211 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:04.718 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:05.455 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:06.261 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:07.198 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:07.198 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:07.303 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:07.724 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:07.742 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:34:10.352 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:10.728 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:11.203 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:11.203 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:12.078 E/ACDB    ( 1367): AcdbCmdGetGraphAlias:4153 Error[19]: Graph Alias chunk data does not exist. Is it enabled?.
-11-28 14:34:12.081 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.081 E/PAL: SessionAlsaUtils( 1367): getModuleInstanceId: 1147: No matching MIID found for tag: 0xd0000000, error:-22
-11-28 14:34:12.088 E/ACDB    ( 1367): AcdbCmdGetGraphAlias:4153 Error[19]: Graph Alias chunk data does not exist. Is it enabled?.
-11-28 14:34:12.100 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.100 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.100 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.100 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.101 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.101 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.101 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.101 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:34:12.550 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:13.741 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:13.874 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:14.034 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:34:15.199 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:15.216 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:15.216 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:16.433 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:16.758 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:19.231 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:19.231 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:19.771 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:21.573 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:22.784 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:23.247 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:23.247 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:23.473 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:24.548 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:25.246 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:25.794 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:26.047 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:27.006 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:27.263 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:27.263 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:27.770 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:27.909 E/afehal  ( 1595): frame body checksum error
-11-28 14:34:28.684 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:28.799 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:30.319 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:31.278 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:31.278 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:31.805 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:34:31.808 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:34.826 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:35.290 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:35.291 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:37.842 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:39.293 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:39.293 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:39.913 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:40.849 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:41.647 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:34:43.112 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:34:43.310 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:43.310 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:43.862 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:46.874 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:47.330 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:47.331 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:49.889 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:51.348 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:51.349 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:52.905 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:55.370 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:55.370 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:34:55.914 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:58.929 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:59.385 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:34:59.386 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:01.950 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:03.406 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:03.406 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:04.964 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:07.429 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:07.429 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:07.977 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:10.998 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:11.322 E/afehal  ( 1595): frame body checksum error
-11-28 14:35:11.433 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:11.433 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:12.095 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:35:13.580 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:35:14.000 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:14.370 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:35:14.514 I/TVM_AUDIT(12033): {"time":1795894514514,"event":"search_result","query":"","country":"Todos","category":"Todos","offset":0,"consumed":36,"returned":36,"added":36,"visible":36,"total":13367,"ms":78,"error":null}
-11-28 14:35:15.166 I/TVM_REWARDED_UI(12033): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=false levelPlayInitialized=true
-11-28 14:35:15.167 I/TVM_REWARDED_UI(12033): AUTO_PRELOAD nextMinutes=10
-11-28 14:35:15.437 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:15.437 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:15.854 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:35:16.232 I/TVM_REWARDED_UI(12033): BUTTON_CLICK consent=true ready=true levelPlay=true appodeal=false nextMinutes=10
-11-28 14:35:17.014 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:17.816 E/afehal  ( 1595): frame body checksum error
-11-28 14:35:19.463 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:19.463 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:20.030 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:22.954 D/ZrHung.AppEyeTransparentWindow( 1839): handleMessage CHECK_TRANS_WINDOW_ERROR_MSG
-11-28 14:35:23.042 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:23.276 I/TVM_AUDIT(12033): {"time":1795894523276,"event":"search_result","query":"","country":"Todos","category":"Todos","offset":0,"consumed":36,"returned":36,"added":36,"visible":36,"total":13367,"ms":77,"error":null}
-11-28 14:35:23.477 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:23.477 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:26.053 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:27.483 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:27.484 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:28.630 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:35:29.058 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:30.007 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:35:31.488 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:31.488 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:31.488 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:35:32.078 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:35.092 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:35.501 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:35.501 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:38.104 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:39.507 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:39.508 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:41.121 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:43.522 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:43.522 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:44.126 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-^A11-28 14:35:47.137 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:47.543 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:47.543 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-^X11-28 14:35:50.150 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:51.557 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:51.557 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:53.172 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-q11-28 14:35:54.100 E/MediaCodecAudioRenderer(12033): Audio sink error
-11-28 14:35:55.570 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:55.570 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:35:56.185 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:59.192 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:59.592 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:35:59.592 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:00.219 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:36:02.205 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:05.218 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:07.618 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:07.619 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:08.235 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-adb logcat -c
-
-adb logcat -v time | grep -iE \
-'TVM_REWARDED_UI|TVM_Appodeal|LEVELPLAY|REWARDED|BANNER|INTERSTITIAL|ERROR|FATAL'11-28 14:36:11.251 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:11.629 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:11.629 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:14.257 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:15.648 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:15.648 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:17.272 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:19.671 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:19.672 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:20.287 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:23.301 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:23.693 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:23.694 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:24.253 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:36:26.317 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:27.705 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:27.706 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:29.339 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:30.692 E/afehal  ( 1595): frame body checksum error
-11-28 14:36:30.758 E/afehal  ( 1595): frame body checksum error
-11-28 14:36:31.723 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:31.723 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:32.344 E/afehal  ( 1595): frame body checksum error
-11-28 14:36:32.359 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:32.589 V/WindowManager( 1839):     startWCT=WindowContainerTransaction { changes = {} hops = [] hnProperties = {} errorCallbackToken=null taskFragmentOrganizer=null }
-11-28 14:36:33.052 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:36:33.078 E/Booster_Jni( 3352): NetlinkInitCant:create netlink socket,error:Protocol not supported
-11-28 14:36:33.078 E/Booster_Jni( 3352): NetlinkInitCant:create netlink socket,error:Protocol not supported
-11-28 14:36:33.078 E/Booster_Jni( 3352): NetlinkInitCant:create netlink socket,error:Protocol not supported
-11-28 14:36:33.080 E/Booster_Jni( 3352): NetlinkInitCant:create netlink socket,error:Protocol not supported
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening event_count for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening max_time_ms for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening wakeup_count for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening total_time_ms for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening expire_count for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening active_count for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening last_change_ms for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening prevent_suspend_time_ms for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening name for wakeup28: Permission denied
-11-28 14:36:33.780 E/android.system.suspend-service( 1000): Error opening active_time_ms for wakeup28: Permission denied
-11-28 14:36:33.785 E/android.system.suspend-service( 1000): Error opening event_count for wakeup26: Permission denied
-11-28 14:36:33.785 E/android.system.suspend-service( 1000): Error opening max_time_ms for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening wakeup_count for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening total_time_ms for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening expire_count for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening active_count for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening last_change_ms for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening prevent_suspend_time_ms for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening name for wakeup26: Permission denied
-11-28 14:36:33.786 E/android.system.suspend-service( 1000): Error opening active_time_ms for wakeup26: Permission denied
-11-28 14:36:33.791 E/android.system.suspend-service( 1000): Error opening event_count for wakeup30: Permission denied
-11-28 14:36:33.791 E/android.system.suspend-service( 1000): Error opening max_time_ms for wakeup30: Permission denied
-11-28 14:36:33.791 E/android.system.suspend-service( 1000): Error opening wakeup_count for wakeup30: Permission denied
-11-28 14:36:33.791 E/android.system.suspend-service( 1000): Error opening total_time_ms for wakeup30: Permission denied
-11-28 14:36:33.791 E/android.system.suspend-service( 1000): Error opening expire_count for wakeup30: Permission denied
-11-28 14:36:33.792 E/android.system.suspend-service( 1000): Error opening active_count for wakeup30: Permission denied
-11-28 14:36:33.792 E/android.system.suspend-service( 1000): Error opening last_change_ms for wakeup30: Permission denied
-11-28 14:36:33.792 E/android.system.suspend-service( 1000): Error opening prevent_suspend_time_ms for wakeup30: Permission denied
-11-28 14:36:33.792 E/android.system.suspend-service( 1000): Error opening name for wakeup30: Permission denied
-11-28 14:36:33.792 E/android.system.suspend-service( 1000): Error opening active_time_ms for wakeup30: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening event_count for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening max_time_ms for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening wakeup_count for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening total_time_ms for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening expire_count for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening active_count for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening last_change_ms for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening prevent_suspend_time_ms for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening name for wakeup27: Permission denied
-11-28 14:36:33.795 E/android.system.suspend-service( 1000): Error opening active_time_ms for wakeup27: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening event_count for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening max_time_ms for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening wakeup_count for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening total_time_ms for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening expire_count for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening active_count for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening last_change_ms for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening prevent_suspend_time_ms for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening name for wakeup25: Permission denied
-11-28 14:36:33.796 E/android.system.suspend-service( 1000): Error opening active_time_ms for wakeup25: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening event_count for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening max_time_ms for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening wakeup_count for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening total_time_ms for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening expire_count for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening active_count for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening last_change_ms for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening prevent_suspend_time_ms for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening name for wakeup23: Permission denied
-11-28 14:36:33.797 E/android.system.suspend-service( 1000): Error opening active_time_ms for wakeup23: Permission denied
-11-28 14:36:33.828 E/ThermalHalWrapper( 1839): Couldn't get temperatures because of HAL error: Sensor Temperature read failure.
-11-28 14:36:33.842 E/dubaid  ( 1856): [LtePhyData.cpp] CheckData# param is error volte(0) connect(0)
-11-28 14:36:33.843 E/dubaid  ( 1856): [NrPhyData.cpp] CheckData# param is error vonr(0) connect(0)
-11-28 14:36:34.087 E/dubaid  ( 1856): [SqlOperator.cpp] PrepareSqlStatement# Prepare statement error: no such table: raw_backward_modem_gsm_phy
-11-28 14:36:34.088 E/dubaid  ( 1856): [SqlOperator.cpp] PrepareSqlStatement# Prepare statement error: no such table: raw_backward_modem_wcdma_phy
-11-28 14:36:34.089 E/dubaid  ( 1856): [SqlOperator.cpp] PrepareSqlStatement# Prepare statement error: no such table: raw_backward_modem_cdma_1x_cas
-11-28 14:36:34.090 E/dubaid  ( 1856): [SqlOperator.cpp] PrepareSqlStatement# Prepare statement error: no such table: raw_backward_modem_cdma_1x_cproc
-11-28 14:36:34.093 E/dubaid  ( 1856): [SqlOperator.cpp] PrepareSqlStatement# Prepare statement error: no such table: raw_backward_modem_nr_rrc
-11-28 14:36:35.373 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:35.604 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:36:35.737 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:35.737 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:37.488 D/ZrHung.AppEyeTransparentWindow( 1839): handleMessage CHECK_TRANS_WINDOW_ERROR_MSG
-11-28 14:36:38.388 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:39.749 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:39.750 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:40.796 I/PackageManager( 1839): generatePackageInfo error, user not exists:128
-11-28 14:36:40.806 E/ANDR-PERF-OPTSHANDLER( 1437): ANDR-PERF-OPTSHANDLER: unsupported() 953: Error: This resource is not supported
-11-28 14:36:40.902 I/TVM_Monetization(12033): CONSENT_FLOW_FINISHED appodealInitialized=false levelPlayInitialized=true canServeAds=true startIoIntegration=AppodealAdapter
-11-28 14:36:40.989 V/WindowManager( 1839):     startWCT=WindowContainerTransaction { changes = {} hops = [] hnProperties = {} errorCallbackToken=null taskFragmentOrganizer=null }
-11-28 14:36:41.020 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:36:41.024 E/Booster_Jni( 3352): NetlinkInitCant:create netlink socket,error:Protocol not supported
-11-28 14:36:41.024 E/Booster_Jni( 3352): NetlinkInitCant:create netlink socket,error:Protocol not supported
-11-28 14:36:41.024 E/Booster_Jni( 3352): NetlinkInitCant:create netlink socket,error:Protocol not supported
-11-28 14:36:41.258 E/ANDR-PERF-OPTSHANDLER( 1437): ANDR-PERF-OPTSHANDLER: unsupported() 953: Error: This resource is not supported
-11-28 14:36:41.403 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:41.919 I/TVM_SECTION_PAGE(12033): BOOT category=General offset=0 consumed=18 returned=18 total=6759 hasMore=true ms=49 error=
-11-28 14:36:41.935 I/TVM_SECTION_PAGE(12033): BOOT category=Noticias offset=0 consumed=18 returned=18 total=1031 hasMore=true ms=15 error=
-11-28 14:36:41.949 I/TVM_SECTION_PAGE(12033): BOOT category=Entretenimiento offset=0 consumed=18 returned=18 total=1002 hasMore=true ms=15 error=
-11-28 14:36:41.962 I/TVM_SECTION_PAGE(12033): BOOT category=Música offset=0 consumed=18 returned=18 total=748 hasMore=true ms=13 error=
-11-28 14:36:42.013 I/TVM_SECTION_PAGE(12033): BOOT category=Religión offset=0 consumed=18 returned=18 total=702 hasMore=true ms=18 error=
-11-28 14:36:42.027 I/TVM_SECTION_PAGE(12033): BOOT category=Películas offset=0 consumed=18 returned=18 total=551 hasMore=true ms=14 error=
-11-28 14:36:42.038 I/TVM_SECTION_PAGE(12033): BOOT category=Radio offset=0 consumed=18 returned=18 total=423 hasMore=true ms=11 error=
-11-28 14:36:42.048 I/TVM_SECTION_PAGE(12033): BOOT category=Deportes offset=0 consumed=18 returned=18 total=417 hasMore=true ms=10 error=
-11-28 14:36:42.092 I/TVM_SECTION_PAGE(12033): BOOT category=Infantil offset=0 consumed=18 returned=18 total=259 hasMore=true ms=11 error=
-11-28 14:36:42.101 I/TVM_SECTION_PAGE(12033): BOOT category=Locales offset=0 consumed=18 returned=18 total=251 hasMore=true ms=8 error=
-11-28 14:36:42.109 I/TVM_SECTION_PAGE(12033): BOOT category=Series offset=0 consumed=18 returned=18 total=207 hasMore=true ms=9 error=
-11-28 14:36:42.118 I/TVM_SECTION_PAGE(12033): BOOT category=Educación offset=0 consumed=18 returned=18 total=186 hasMore=true ms=8 error=
-11-28 14:36:42.159 I/TVM_SECTION_PAGE(12033): BOOT category=Gobierno offset=0 consumed=18 returned=18 total=183 hasMore=true ms=8 error=
-11-28 14:36:42.166 I/TVM_SECTION_PAGE(12033): BOOT category=Cultura offset=0 consumed=18 returned=18 total=172 hasMore=true ms=7 error=
-11-28 14:36:42.173 I/TVM_SECTION_PAGE(12033): BOOT category=Documentales offset=0 consumed=18 returned=18 total=108 hasMore=true ms=7 error=
-11-28 14:36:42.179 I/TVM_SECTION_PAGE(12033): BOOT category=Clásicos offset=0 consumed=18 returned=18 total=96 hasMore=true ms=6 error=
-11-28 14:36:42.619 I/TVM_SECTION_PAGE(12033): BOOT category=Internacional offset=0 consumed=18 returned=18 total=95 hasMore=true ms=7 error=
-11-28 14:36:42.625 I/TVM_SECTION_PAGE(12033): BOOT category=Economía offset=0 consumed=18 returned=18 total=69 hasMore=true ms=6 error=
-11-28 14:36:42.630 I/TVM_SECTION_PAGE(12033): BOOT category=Cocina offset=0 consumed=18 returned=18 total=46 hasMore=true ms=6 error=
-11-28 14:36:42.635 I/TVM_SECTION_PAGE(12033): BOOT category=Viajes offset=0 consumed=18 returned=18 total=46 hasMore=true ms=5 error=
-11-28 14:36:42.673 I/TVM_SECTION_PAGE(12033): BOOT category=Ciencia y tecnología offset=0 consumed=11 returned=11 total=11 hasMore=false ms=5 error=
-11-28 14:36:42.678 I/TVM_SECTION_PAGE(12033): BOOT category=Nacionales offset=0 consumed=5 returned=5 total=5 hasMore=false ms=4 error=
-11-28 14:36:43.758 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:43.758 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:43.803 E/ANDR-PERF-OPTSHANDLER( 1437): ANDR-PERF-OPTSHANDLER: unsupported() 953: Error: This resource is not supported
-11-28 14:36:44.409 E/ACDB    ( 1367): AcdbCmdGetGraphAlias:4153 Error[19]: Graph Alias chunk data does not exist. Is it enabled?.
-11-28 14:36:44.413 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.414 E/PAL: SessionAlsaUtils( 1367): getModuleInstanceId: 1147: No matching MIID found for tag: 0xd0000000, error:-22
-11-28 14:36:44.415 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:44.421 E/ACDB    ( 1367): AcdbCmdGetGraphAlias:4153 Error[19]: Graph Alias chunk data does not exist. Is it enabled?.
-11-28 14:36:44.433 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.433 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.433 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.434 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.435 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.435 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.435 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.435 E/ACDB    ( 1367): AcdbCmdGetProcSubgraphCalDataPersist:8416 Error[19]: No calibration found
-11-28 14:36:44.873 D/WifiLinkAwareController( 1839): mLinkCombinedEvaEngine is null, error return
-11-28 14:36:46.172 D/ZrHung.AppEyeTransparentWindow( 1839): handleMessage CHECK_TRANS_WINDOW_ERROR_MSG
-11-28 14:36:46.362 E/AGM: API( 1367): agm_session_set_params: 438 Error:3 setting parameters for session obj with                                session id=1048736
-11-28 14:36:47.436 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:47.773 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:47.773 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-^X11-28 14:36:50.449 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:51.785 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:51.785 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:53.455 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:55.803 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:55.803 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:36:56.470 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:59.481 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:59.678 E/afehal  ( 1595): frame body checksum error
-11-28 14:36:59.814 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:36:59.814 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:37:02.498 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:37:03.831 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:37:03.832 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:37:05.513 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:37:07.848 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-11-28 14:37:07.849 E/TcpInfoMonitor( 1839): error, current tcpInfo result is null!
-11-28 14:37:08.517 E/HwQoEJNI( 1839): sendQoeCmd. open monitor_fd error
-
+adb logcat -v time | grep -iE 'TVM_SMART_ADS|LevelPlay|Interstitial|509|Mediation|Appodeal'
+11-29 14:43:09.943 I/AwarenessClient(18130): dispatch{246b3470-4ba2-4528-a066-ef745a2509f8,register_collect,null,needCache=true,sysApp=true}
+11-29 14:43:14.963 I/aptouch_daemon( 1583): Excute:88: m_result=Active=278509 Idle=3094070
+11-29 14:43:14.963 I/aptouch_daemon, [aptouch_interface_client]( 1412): ret = Active=278509 Idle=3094070
+11-29 14:43:14.964 D/ITouchService( 1839): GetHTpActiveIdleTime success ret 0 outStr Active=278509 Idle=3094070
+11-29 14:43:17.666 W/ContextImpl( 1820): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1388 com.hihonor.server.fingerprint.HwFingerprintService.onAuthenticatedEx:2896 com.hihonor.server.fingerprint.FingerprintServiceEx$HnFingerprintClientReceiver.onAuthenticated:1091 com.hihonor.server.fingerprint.aidl.HnFingerprintAuthClient.onAuthenticated:238 com.hihonor.server.fingerprint.aidl.HnFingerprintProvider.handleAuthenticated:509 
+11-29 14:43:18.326 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6152350986567, lux = 7, raw_adc=3568, raw_2=771
+11-29 14:43:18.454 I/SecurityComp10105302: SecureX509TrustManager( 3414): checkServerTrusted begin ,server ca chain size is : 3 ,auth type is : GENERIC
+11-29 14:43:18.459 I/SecurityComp10105302: SecureX509TrustManager( 3414): check server i : 0
+11-29 14:43:18.460 I/SecurityComp10105302: SecureX509TrustManager( 3414): client root ca size is : 30
+11-29 14:43:18.467 I/SecurityComp10105302: SecureX509TrustManager( 3414): checkServerTrusted succeed ,root ca issuer is : CN=GlobalSign Root CA, OU=Root CA, O=GlobalSign nv-sa, C=BE
+11-29 14:43:19.677 I/SecurityComp10105302: SecureX509TrustManager( 3414): checkServerTrusted begin ,server ca chain size is : 3 ,auth type is : GENERIC
+11-29 14:43:19.679 I/SecurityComp10105302: SecureX509TrustManager( 3414): check server i : 0
+11-29 14:43:19.679 I/SecurityComp10105302: SecureX509TrustManager( 3414): client root ca size is : 30
+11-29 14:43:19.684 I/SecurityComp10105302: SecureX509TrustManager( 3414): checkServerTrusted succeed ,root ca issuer is : CN=GlobalSign Root CA, OU=Root CA, O=GlobalSign nv-sa, C=BE
+11-29 14:43:21.198 I/TVM_Appodeal(19022): Inicializando Appodeal 4.4.0 con Banner y Rewarded Video; testMode=true
+11-29 14:43:21.208 I/mundo.tvmundial(19022): hiddenapi: Accessing hidden method Landroid/app/ActivityThread;->currentActivityThread()Landroid/app/ActivityThread; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+11-29 14:43:21.209 I/mundo.tvmundial(19022): hiddenapi: Accessing hidden field Landroid/app/ActivityThread;->mActivities:Landroid/util/ArrayMap; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+11-29 14:43:21.209 I/mundo.tvmundial(19022): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->activityInfo:Landroid/content/pm/ActivityInfo; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+11-29 14:43:21.209 I/mundo.tvmundial(19022): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->paused:Z (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+11-29 14:43:21.209 I/mundo.tvmundial(19022): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->activity:Landroid/app/Activity; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+11-29 14:43:23.749 I/mundo.tvmundial(19022): hiddenapi: Accessing hidden field Landroid/os/Build;->IS_EMULATOR:Z (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lcom/appodeal/ads/e2; (domain=app, TargetSdkVersion=36) using reflection: allowed
+11-29 14:43:23.756 E/Appodeal(19022):  
+11-29 14:43:23.756 E/Appodeal(19022): 
+11-29 14:43:23.756 E/Appodeal(19022): ATTENTION:
+11-29 14:43:23.756 E/Appodeal(19022): 	Adapters are not registered in you app: 
+11-29 14:43:23.756 E/Appodeal(19022): 		bidmachine.
+11-29 14:43:23.756 E/Appodeal(19022): 	Please add the dependencies for them to improve your fill rates and increase revenue.
+11-29 14:43:23.756 E/Appodeal(19022): 	If you are sure that you do not need these adapters, skip this warning.
+11-29 14:43:23.756 E/Appodeal(19022):  
+11-29 14:43:26.627 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6160650977244, lux = 6, raw_adc=3216, raw_2=771
+11-29 14:43:26.699 I/TVM_Appodeal(19022): APPODEAL_INIT_CALLBACK success=false banner=false rewarded=false consent=true
+11-29 14:43:26.699 E/TVM_Appodeal(19022): APPODEAL_ERROR[0] type=com.appodeal.ads.initializing.ApdInitializationError$InternalError$SdkConfigurationError message=null
+11-29 14:43:26.700 E/TVM_Appodeal(19022): APPODEAL_CAUSE[0][0] type=java.lang.IllegalArgumentException message=Required value was null.
+11-29 14:43:26.700 E/TVM_Appodeal(19022): java.lang.IllegalArgumentException: Required value was null.
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at com.appodeal.ads.networking.usecases.b.a(r8-map-id-2b845dd64a213c5d71ece355699e576f27eabcd258713d6e451a0bfbd79f770c:11)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at com.appodeal.ads.networking.usecases.a.invokeSuspend(r8-map-id-2b845dd64a213c5d71ece355699e576f27eabcd258713d6e451a0bfbd79f770c:11)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:266)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:35)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+11-29 14:43:26.700 E/TVM_Appodeal(19022): APPODEAL_INIT_FAILED errors=[com.appodeal.ads.initializing.ApdInitializationError$InternalError$SdkConfigurationError]
+11-29 14:43:26.703 I/TVM_LevelPlay(19022): INIT_START sdk=9.8.0
+11-29 14:43:26.713 I/TVM_Monetization(19022): CONSENT_FLOW_FINISHED appodealInitialized=false levelPlayInitialized=false canServeAds=true startIoIntegration=AppodealAdapter
+11-29 14:43:27.496 I/TVM_LevelPlay(19022): INIT_SUCCESS
+11-29 14:43:28.805 D/AdLossTracker(19022): Ad cargado correctamente: levelplay_rewarded
+11-29 14:43:28.805 I/TVM_LevelPlay(19022): REWARDED_LOADED
+11-29 14:43:29.509 I/APM::AudioOutputDescriptor( 1457): setVolume output 21 for volumeSource 6, volume -19.500000, delay 0 stream=AUDIO_STREAM_MUSIC
+11-29 14:43:29.509 I/AudioPolicyService( 1457): AudioCommandThread() adding set volume stream 3, volume 0.105926, output 21
+11-29 14:43:29.509 I/android.system.suspend-service(  998): incSuspendCounter++ success,name:ApmAudio mUseSuspendCounter:1 mSuspendCounter:3: Success
+11-29 14:43:29.509 I/power   ( 1457): acquire wakelock: ApmAudio
+11-29 14:43:31.186 D/AdLossTracker(19022): Ad cargado correctamente: levelplay_interstitial
+11-29 14:43:31.187 I/TVM_LevelPlay(19022): INTERSTITIAL_LOADED
+11-29 14:43:34.925 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6168950975213, lux = 6, raw_adc=3232, raw_2=771
+11-29 14:43:35.221 D/TVM_SMART_ADS(19022): CHANNEL_INTERSTITIAL_SKIPPED reason=not_enough_switches count=0
+11-29 14:43:39.509 D/WifiEnhanceHomeFenceMonitor( 1820): registerHomeAwarenessFence, register leave home fence.
+11-29 14:43:39.509 I/AwarenessClient( 1820): wait result,type=register_fence_by_listener,rId=670aae9d-73ad-4247-87cf-d8805e7c84cd,key=WifiEnhanceHomeFenceMonitor_backHomeFence,isNeedCache=true,sysApp=true
+11-29 14:43:39.509 I/WifiEnhanceHomeFenceMonitor( 1820): processLeaveHomeFence, add leave home fence , id : WifiEnhanceHomeFenceMonitor_leaveHomeFence
+11-29 14:43:41.067 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6175092975213, lux = 6, raw_adc=3248, raw_2=771
+11-29 14:43:43.225 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6177250986307, lux = 6, raw_adc=3360, raw_2=771
+11-29 14:43:46.483 I/QC2Comp ( 1433): [avcD_92] Stats: Pending(4) i/p-done(0) Works: Q: 630/Done 627|Work-Rate: Q(30.2/s Avg=30.7/s) Done(30.793/s Avg=30.509/s)| Stream: 30.00fps 1.2Mbps
+11-29 14:43:51.527 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6185550978130, lux = 6, raw_adc=3312, raw_2=771
+11-29 14:43:55.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6189534985369, lux = 6, raw_adc=3360, raw_2=771
+11-29 14:43:59.825 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6193850983807, lux = 6, raw_adc=3376, raw_2=771
+11-29 14:44:04.509 I/SmartChgBase/Arb_HidlParam( 3674): SetValue Success:[module:BASP, scene:vterm_dec, value:sc 64]
+11-29 14:44:08.127 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6202150982505, lux = 6, raw_adc=3376, raw_2=771
+11-29 14:44:16.426 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6210450985191, lux = 7, raw_adc=3440, raw_2=771
+11-29 14:44:21.073 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6215098976857, lux = 7, raw_adc=3456, raw_2=771
+11-29 14:44:24.509 I/PowerManagerService( 1820): UL_Power mReadyToBgReport: true
+11-29 14:44:24.509 I/HwPowerManagerServiceEx( 1820): no need to notifyScreenState, not registered
+11-29 14:44:24.727 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6218750977586, lux = 7, raw_adc=3520, raw_2=771
+11-29 14:44:27.555 D/WifiClientModeImpl( 1820): noise 0 snr -1 chload 411509 ulDelay 649
+11-29 14:44:33.027 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6227050984722, lux = 6, raw_adc=3440, raw_2=771
+11-29 14:44:37.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6231532977534, lux = 7, raw_adc=3456, raw_2=771
+11-29 14:44:41.325 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6235350978107, lux = 6, raw_adc=3440, raw_2=771
+11-29 14:44:49.627 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6243650977118, lux = 6, raw_adc=3440, raw_2=771
+11-29 14:44:56.929 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6250954981753, lux = 7, raw_adc=3664, raw_2=771
+11-29 14:44:57.509 D/vendor.honor.hardware.aoservice@1.0-service( 1401): [AO_SVC] (reopen_timer_handler:50):enter reopen handler
+11-29 14:44:57.926 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6251950985972, lux = 7, raw_adc=3632, raw_2=771
+11-29 14:45:06.227 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6260250984930, lux = 7, raw_adc=3680, raw_2=771
+11-29 14:45:11.509 E/bms_file(16296): file /sys/class/hw_power/charger/charge_data/iin_thermal is invalid
+11-29 14:45:14.527 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6268550986232, lux = 7, raw_adc=3760, raw_2=771
+11-29 14:45:18.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6272534978710, lux = 7, raw_adc=3728, raw_2=771
+11-29 14:45:20.509 E/HwQoEJNI( 1820): sendQoeCmd. open monitor_fd error
+11-29 14:45:22.092 D/BufferPoolAccessor2.0(19022): bufferpool2 0xb4000075a7cf6558 : 7(21934080 size) total buffers - 4(12533760 size) used buffers - 3509/3517 (recycle/alloc) - 8/3518 (fetch/transfer)
+11-29 14:45:22.825 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6276850979230, lux = 7, raw_adc=3808, raw_2=771
+11-29 14:45:25.509 W/KgUM    ( 3414): ACTION_BATTERY_CHANGED AMP: 500000; Volt: 5000000
+11-29 14:45:28.509 I/PowerManagerService( 1820): wakeLock.mDisabled:false, mDeviceIdleMode:false, mProcState:0
+11-29 14:45:28.509 I/HwPowerManagerServiceEx( 1820): no need to notifyScreenState, not registered
+11-29 14:45:31.127 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6285150979387, lux = 7, raw_adc=3824, raw_2=771
+11-29 14:45:39.425 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6293450987303, lux = 8, raw_adc=3984, raw_2=771
+11-29 14:45:47.727 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6301750981835, lux = 7, raw_adc=3760, raw_2=771
+11-29 14:45:51.509 I/QC2Comp ( 1433): [avcD_92] Stats: Pending(7) i/p-done(3) Works: Q: 4401/Done 4395|Work-Rate: Q(30.6/s Avg=30.2/s) Done(30.597/s Avg=30.190/s)| Stream: 30.00fps 2.0Mbps
+11-29 14:45:51.509 I/QC2Comp ( 1433): [avcD_92] Mem-usage:  [In-1D: 8 bufs 23.906 MB] [1D-171: 14 bufs 0.219 MB] [2D-172: 19 bufs 25.605 MB] | Total: 49.730 MB
+11-29 14:45:56.025 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6310050979230, lux = 7, raw_adc=3872, raw_2=771
+11-29 14:45:56.509 I/QC2Comp ( 1433): [avcD_92] Stats: Pending(7) i/p-done(3) Works: Q: 4547/Done 4541|Work-Rate: Q(29.2/s Avg=30.2/s) Done(29.197/s Avg=30.157/s)| Stream: 30.00fps 2.8Mbps
+11-29 14:45:56.509 I/QC2Comp ( 1433): [avcD_92] Mem-usage:  [In-1D: 8 bufs 23.906 MB] [1D-171: 14 bufs 0.219 MB] [2D-172: 19 bufs 25.605 MB] | Total: 49.730 MB
+11-29 14:46:00.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6314532984074, lux = 8, raw_adc=4016, raw_2=771
+11-29 14:46:04.325 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6318350977147, lux = 8, raw_adc=4096, raw_2=771
+11-29 14:46:12.627 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6326650990689, lux = 8, raw_adc=3952, raw_2=771
+11-29 14:46:15.040 D/BufferPoolAccessor2.0(19022): bufferpool2 0xb4000075a7cf6558 : 7(21934080 size) total buffers - 5(15667200 size) used buffers - 5096/5104 (recycle/alloc) - 8/5104 (fetch/transfer)
+11-29 14:46:20.925 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6334950986186, lux = 8, raw_adc=4048, raw_2=771
+11-29 14:46:29.227 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6343250985301, lux = 8, raw_adc=4176, raw_2=771
+11-29 14:46:37.525 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6351550985040, lux = 8, raw_adc=4016, raw_2=771
+11-29 14:46:41.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6355534978790, lux = 8, raw_adc=4016, raw_2=771
+11-29 14:46:45.825 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6359850977749, lux = 8, raw_adc=4192, raw_2=771
+11-29 14:46:49.811 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6363834985092, lux = 8, raw_adc=4192, raw_2=771
+11-29 14:46:50.307 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6364332975509, lux = 8, raw_adc=4240, raw_2=771
+11-29 14:46:54.127 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6368150984519, lux = 8, raw_adc=4192, raw_2=771
+11-29 14:46:56.484 W/C2BqBuffer( 1433): last successful dequeue was 5093558202 us ago, 54317 consecutive failures
+11-29 14:47:01.511 W/C2BqBuffer( 1433): last successful dequeue was 5098585138 us ago, 54372 consecutive failures
+11-29 14:47:02.425 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6376450981290, lux = 8, raw_adc=4192, raw_2=771
+11-29 14:47:06.741 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6380766975509, lux = 8, raw_adc=4272, raw_2=771
+11-29 14:47:10.727 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6384750976707, lux = 8, raw_adc=4288, raw_2=771
+11-29 14:47:19.025 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6393050977309, lux = 9, raw_adc=4464, raw_2=771
+11-29 14:47:20.118 I/android.hardware.thermal@2.0-service.qti-v2( 1390): thermal_sample_event: TZ:27 temp:35509
+11-29 14:47:27.325 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6401350976007, lux = 8, raw_adc=4240, raw_2=771
+11-29 14:47:35.107 D/BufferPoolAccessor2.0(19022): bufferpool2 0xb4000075a7cf6558 : 7(21934080 size) total buffers - 5(15667200 size) used buffers - 7501/7509 (recycle/alloc) - 8/7509 (fetch/transfer)
+11-29 14:47:35.627 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6409650977570, lux = 7, raw_adc=3936, raw_2=771
+11-29 14:47:43.925 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6417950975486, lux = 8, raw_adc=4400, raw_2=771
+11-29 14:47:52.227 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6426250979392, lux = 8, raw_adc=4272, raw_2=771
+11-29 14:48:00.525 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6434550976215, lux = 8, raw_adc=4224, raw_2=771
+11-29 14:48:04.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6438534990590, lux = 8, raw_adc=4384, raw_2=771
+11-29 14:48:08.827 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6442850976424, lux = 9, raw_adc=4464, raw_2=771
+11-29 14:48:16.959 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6450984980671, lux = 8, raw_adc=4336, raw_2=771
+11-29 14:48:17.129 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6451150980098, lux = 8, raw_adc=4384, raw_2=771
+11-29 14:48:25.425 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6459450992338, lux = 8, raw_adc=4144, raw_2=771
+11-29 14:48:31.069 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6465094981973, lux = 8, raw_adc=4128, raw_2=771
+11-29 14:48:33.727 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6467750986088, lux = 8, raw_adc=4144, raw_2=771
+11-29 14:48:42.025 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6476050986348, lux = 8, raw_adc=4080, raw_2=771
+11-29 14:48:42.509 W/TraceLog(19022): onReleaseOutputBuffer(c2.qti.avc.decoder:0xb400007777d3b240) Queued: 29.8/s Done: 28.8/s Rendered: 30.8/s Discarded: 0.0/s
+11-29 14:48:46.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6480532981817, lux = 8, raw_adc=4192, raw_2=771
+11-29 14:48:50.327 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6484350976452, lux = 8, raw_adc=4272, raw_2=771
+11-29 14:48:58.625 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6492650977233, lux = 8, raw_adc=4144, raw_2=771
+11-29 14:49:06.925 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6500950978015, lux = 8, raw_adc=4224, raw_2=771
+11-29 14:49:09.509 D/Hwaps   (19022): Fpsrequest create,type:OPENGL_SETTING
+11-29 14:49:09.509 D/Hwaps   (19022): FpsController create
+11-29 14:49:09.509 W/HandleNavigationActionListener( 3414): mScreenX:1080mScreenY:2412
+11-29 14:49:12.509 I/IHnMediaCodecService(19022): getSdrPlusStateFromSystem = 0
+11-29 14:49:14.509 I/HwPowerManagerServiceEx( 1820): no need to notifyScreenState, not registered
+11-29 14:49:15.059 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6509084975775, lux = 7, raw_adc=3776, raw_2=771
+11-29 14:49:15.186 I/sensors-hal( 1389): handle_sns_client_event:434, accel_sample(accelcal_available:0): ts=6509187038119 ns; value = [-0.036006, 0.109432, 9.801295], status=3
+11-29 14:49:15.227 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6509250976973, lux = 7, raw_adc=3760, raw_2=771
+11-29 14:49:15.391 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6509416978723, lux = 7, raw_adc=3760, raw_2=771
+11-29 14:49:15.559 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6509582976900, lux = 7, raw_adc=3728, raw_2=771
+11-29 14:49:15.723 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6509748978462, lux = 7, raw_adc=3728, raw_2=771
+11-29 14:49:15.891 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6509914975181, lux = 7, raw_adc=3760, raw_2=771
+11-29 14:49:19.945 I/WifiNetworkStatsMonitor( 1820): total/9091509/262686,com.jose007.tvmundo.tvmundial/9091509/257126,unknown:0/0/5560,com.aura.oobe.honor/0/0,com.hihonor.assistant/0/0,com.hihonor.hncloud/0/0,com.hihonor.android.launcher/0/0,com.hihonor.ouc/0/0,com.android.rkpdapp/0/0,com.hihonor.trustcircle/0/0,com.hihonor.id/0/0
+11-29 14:49:23.525 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6517550979608, lux = 7, raw_adc=3888, raw_2=771
+11-29 14:49:24.509 I/MediaCodec(19022): MediaCodec::start(0xb400007777d08bb0) c2.android.aac.decoder exit
+11-29 14:49:27.509 I/CCodec  (19022): setting up 'default' as default (vendor) store
+11-29 14:49:27.509 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6521534978462, lux = 8, raw_adc=4080, raw_2=771
+11-29 14:49:30.111 D/WifiClientModeImpl( 1820): noise 0 snr -1 chload 450986 ulDelay 680
+11-29 14:49:31.827 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6525850987577, lux = 8, raw_adc=4080, raw_2=771
+11-29 14:49:36.509 I/PowerManagerService( 1820): wakeLock.mDisabled:false, mDeviceIdleMode:false, mProcState:20
+11-29 14:49:36.509 I/HwPowerManagerServiceEx( 1820): no need to notifyScreenState, not registered
+11-29 14:49:36.509 E/PowerLogWrite( 1820): write new power event, from uid:1000,tag:160,msg:1041|1|0|AudioMix
+11-29 14:49:40.125 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6534150977212, lux = 7, raw_adc=3872, raw_2=771
+11-29 14:49:48.425 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6542450979764, lux = 7, raw_adc=3888, raw_2=771
+11-29 14:49:51.846 D/TVM_SMART_ADS(19022): DECISION allowed=true sessionReady=true rapid=5 frustrated=false transitionReady=true
+11-29 14:49:51.855 I/TVM_SMART_ADS(19022): CHANNEL_INTERSTITIAL_ATTEMPTED shown=true switches=5
+11-29 14:49:52.509 D/AdLossTracker(19022): Ad mostrado correctamente: levelplay_interstitial
+11-29 14:49:52.509 I/TVM_LevelPlay(19022): INTERSTITIAL_DISPLAYED
+11-29 14:49:56.728 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6550750984191, lux = 8, raw_adc=4064, raw_2=771
+11-29 14:49:56.892 I/sensors-hal( 1389): handle_sns_std_sensor_event:272, ambient_light_event: ts=6550916986014, lux = 8, raw_adc=4064, raw_2=771
+^C
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/Descargas/tvmundial-levelplay-retry-fix$ 
 
