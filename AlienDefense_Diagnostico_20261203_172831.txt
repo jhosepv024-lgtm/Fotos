@@ -1,0 +1,1356 @@
+========================================
+ALIEN DEFENSE - DIAGNOSTICO DEL JUGADOR
+========================================
+Fecha: 03/12/2026 17:28:31
+Escena: Level01_Awakening
+Ruta: Assets/AlienDefenseClean/CampaignV008/Scenes/Level01_Awakening.unity
+Modo Play: True
+
+OBJETOS EN ESCENA: 1135
+
+
+[JUGADOR]
+Objeto: FirstPersonPlayer/PlayerAudio
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (12.46, 19.46, 3.36)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 82.44, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: FirstPersonPlayer
+Componentes:
+  - UnityEngine.Transform
+----------------------------------------
+
+[JUGADOR]
+Objeto: FirstPersonPlayer
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (12.46, 19.46, 3.36)
+Posicion local: (12.46, 19.46, 3.36)
+Rotacion: (0.00, 82.44, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: NINGUNO
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.CharacterController
+      CharacterController.isGrounded: False
+      Height: 1,8
+      Radius: 0,36
+      Center: (0.00, 0.00, 0.00)
+      Enabled: True
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (12.46, 19.46, 3.36)
+      Bounds size: (0.72, 1.80, 0.72)
+  - UnityEngine.AudioSource
+      Enabled: True
+  - PlayerMovement
+      Enabled: True
+  - UnityEngine.Rigidbody
+      Rigidbody.useGravity: True
+      Rigidbody.isKinematic: True
+      Rigidbody.velocity: (0.00, 0.00, 0.00)
+  - PushPhysics
+      Enabled: True
+  - AlienDefenseClean.V0112.AlienDefensePlayerWorldBoundsV0112
+      Enabled: True
+  - AlienDefenseClean.V0104.AlienDefensePlayerCombatV0104
+      Enabled: True
+  - AlienDefenseClean.Core.V0309.AlienDefensePlayerGrenadesV0309
+      Enabled: True
+  - AlienDefenseClean.Core.V0530.AlienDefensePlayerMinesV0530
+      Enabled: True
+----------------------------------------
+
+JUGADORES DETECTADOS: 2
+
+OBJETOS RELACIONADOS CON SPAWN, SUELO Y ESCENARIO
+----------------------------------------
+
+[ESCENARIO]
+Objeto: AD_LEVEL_01_ENVIRONMENT_THEME
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (0.00, 0.00, 0.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: NINGUNO
+Componentes:
+  - UnityEngine.Transform
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Incline 01/Tunnel Incline Floor001
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (48.00, 0.00, -36.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 270.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Incline 01
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.MeshCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (42.00, 2.88, -33.00)
+      Bounds size: (12.00, 6.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (0.00, 0.00, 18.00)
+Posicion local: (0.00, 0.00, 18.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (3.00, -0.13, 21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (0.00, 0.00, 0.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (3.00, -0.13, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Cross Section 02/Tunnel Floor005
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (24.00, 0.00, -30.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Cross Section 02
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.MeshCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (27.00, -0.12, -33.00)
+      Bounds size: (18.00, 0.25, 18.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Tile 01/Tunnel Floor
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (48.00, 9.00, 12.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 270.01, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Tile 01
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (45.00, 8.88, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (12.00, 0.00, 0.00)
+Posicion local: (12.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (15.00, -0.13, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (0.00, 0.00, 24.00)
+Posicion local: (0.00, 0.00, 24.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (3.00, -0.13, 27.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Incline 02/Tunnel Incline Floor002
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (60.00, 6.00, -12.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 180.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Incline 02
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (57.00, 5.88, -15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (24.00, 0.00, 6.00)
+Posicion local: (24.00, 0.00, 6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (27.00, -0.13, 9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (54.00, 9.00, -12.00)
+Posicion local: (54.00, 9.00, -12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (57.00, 8.88, -9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (24.00, 0.00, 18.00)
+Posicion local: (24.00, 0.00, 18.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (27.00, -0.13, 21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (30.00, 0.00, 24.00)
+Posicion local: (30.00, 0.00, 24.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (33.00, -0.13, 27.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (12.00, 0.00, 12.00)
+Posicion local: (12.00, 0.00, 12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (15.00, -0.13, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (36.00, 0.00, 24.00)
+Posicion local: (36.00, 0.00, 24.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (39.00, -0.13, 27.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (18.00, 0.00, 6.00)
+Posicion local: (18.00, 0.00, 6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (21.00, -0.13, 9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (18.00, 0.00, 0.00)
+Posicion local: (18.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (21.00, -0.13, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Tile 01 (2)/Tunnel Floor
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (54.00, 6.00, -24.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.01, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Tile 01 (2)
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (57.00, 5.88, -21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (24.00, 0.00, 12.00)
+Posicion local: (24.00, 0.00, 12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (27.00, -0.13, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Corner/Tunnel Floor001
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (12.00, 0.00, -30.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 90.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Corner
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (12.00, -0.12, -33.00)
+      Bounds size: (12.00, 0.25, 6.00)
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (9.00, -0.12, -26.98)
+      Bounds size: (6.00, 0.25, 5.96)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (36.00, 0.00, 12.00)
+Posicion local: (36.00, 0.00, 12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (39.00, -0.13, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Corner/Tunnel Floor001
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (54.00, 6.00, -30.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Corner
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (57.00, 5.88, -30.00)
+      Bounds size: (6.00, 0.25, 12.00)
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (50.98, 5.88, -33.00)
+      Bounds size: (5.96, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (6.00, 0.00, 6.00)
+Posicion local: (6.00, 0.00, 6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (9.00, -0.13, 9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Tile 01 (1)/Tunnel Floor
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (54.00, 9.00, 12.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 270.01, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Tile 01 (1)
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (51.00, 8.88, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (6.00, 0.00, 12.00)
+Posicion local: (6.00, 0.00, 12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (9.00, -0.13, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (6.00, 0.00, 18.00)
+Posicion local: (6.00, 0.00, 18.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (9.00, -0.13, 21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (54.00, 9.00, -6.00)
+Posicion local: (54.00, 9.00, -6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (57.00, 8.88, -3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (24.00, 0.00, 0.00)
+Posicion local: (24.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (27.00, -0.13, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (30.00, 0.00, 18.00)
+Posicion local: (30.00, 0.00, 18.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (33.00, -0.13, 21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (60.00, 9.00, -12.00)
+Posicion local: (60.00, 9.00, -12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (63.00, 8.88, -9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (12.00, 0.00, 24.00)
+Posicion local: (12.00, 0.00, 24.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (15.00, -0.13, 27.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (18.00, 0.00, 18.00)
+Posicion local: (18.00, 0.00, 18.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (21.00, -0.13, 21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (30.00, 0.00, 6.00)
+Posicion local: (30.00, 0.00, 6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (33.00, -0.13, 9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor T 02 (2)/Tunnel Floor002
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (12.00, 0.00, -12.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 90.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor T 02 (2)
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.MeshCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (12.00, -0.12, -15.00)
+      Bounds size: (12.00, 0.25, 18.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (54.00, 9.00, 0.00)
+Posicion local: (54.00, 9.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (57.00, 8.88, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (6.00, 0.00, 0.00)
+Posicion local: (6.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (9.00, -0.13, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (36.00, 0.00, 6.00)
+Posicion local: (36.00, 0.00, 6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (39.00, -0.13, 9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (30.00, 0.00, 12.00)
+Posicion local: (30.00, 0.00, 12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (33.00, -0.13, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (60.00, 9.00, 0.00)
+Posicion local: (60.00, 9.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (63.00, 8.88, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (30.00, 0.00, 0.00)
+Posicion local: (30.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (33.00, -0.13, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (12.00, 0.00, 6.00)
+Posicion local: (12.00, 0.00, 6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (15.00, -0.13, 9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (6.00, 0.00, 24.00)
+Posicion local: (6.00, 0.00, 24.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (9.00, -0.13, 27.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (12.00, 0.00, 18.00)
+Posicion local: (12.00, 0.00, 18.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (15.00, -0.13, 21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (18.00, 0.00, 24.00)
+Posicion local: (18.00, 0.00, 24.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (21.00, -0.13, 27.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (36.00, 0.00, 0.00)
+Posicion local: (36.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (39.00, -0.13, 3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (60.00, 9.00, -6.00)
+Posicion local: (60.00, 9.00, -6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (63.00, 8.88, -3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Corner/Tunnel Floor001
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (60.00, 9.00, 12.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 270.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Corner
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (60.00, 8.88, 15.00)
+      Bounds size: (12.00, 0.25, 6.00)
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (63.00, 8.88, 8.98)
+      Bounds size: (6.00, 0.25, 5.96)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Corner/Tunnel Floor001
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (24.00, 0.00, -18.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 270.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Corner
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (24.00, -0.12, -15.00)
+      Bounds size: (12.00, 0.25, 6.00)
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (27.00, -0.12, -21.02)
+      Bounds size: (6.00, 0.25, 5.96)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (36.00, 0.00, 18.00)
+Posicion local: (36.00, 0.00, 18.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (39.00, -0.13, 21.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (24.00, 0.00, 24.00)
+Posicion local: (24.00, 0.00, 24.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (27.00, -0.13, 27.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (18.00, 0.00, 12.00)
+Posicion local: (18.00, 0.00, 12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (21.00, -0.13, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Corridors/Corridor Tile 01/Tunnel Floor
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (6.00, 0.00, -6.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Corridor Tile 01
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (9.00, -0.12, -3.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (0.00, 0.00, 12.00)
+Posicion local: (0.00, 0.00, 12.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (3.00, -0.13, 15.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles/Floor Tile
+Activo: True
+Tag: Untagged
+Layer: 
+Posicion mundial: (0.00, 0.00, 6.00)
+Posicion local: (0.00, 0.00, 6.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floor Tiles
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.MeshFilter
+  - UnityEngine.MeshRenderer
+  - UnityEngine.BoxCollider
+      Collider.enabled: True
+      Collider.isTrigger: False
+      Bounds center: (3.00, -0.13, 9.00)
+      Bounds size: (6.00, 0.25, 6.00)
+----------------------------------------
+
+[ESCENARIO]
+Objeto: FirstPersonPlayer/GroundCheck
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (12.46, 18.56, 3.36)
+Posicion local: (0.00, -0.90, 0.00)
+Rotacion: (0.00, 82.44, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: FirstPersonPlayer
+Componentes:
+  - UnityEngine.Transform
+----------------------------------------
+
+[ESCENARIO]
+Objeto: SoundManager/BackgroundMusic
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (30.35, 1.06, 29.20)
+Posicion local: (0.00, -1.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: SoundManager
+Componentes:
+  - UnityEngine.Transform
+  - UnityEngine.AudioSource
+      Enabled: True
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (0.00, 0.00, 0.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: NINGUNO
+Componentes:
+  - UnityEngine.Transform
+----------------------------------------
+
+[ESCENARIO]
+Objeto: AD_LEVEL01_SYSTEMS_V0400
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (0.00, 0.00, 0.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: NINGUNO
+Componentes:
+  - UnityEngine.Transform
+  - AlienDefenseClean.Levels.V0400.AlienDefenseLevel01DirectorV0400
+      Enabled: True
+----------------------------------------
+
+[ESCENARIO]
+Objeto: Floors & Floor Props/Floor Tiles
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (0.00, 0.00, 0.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: Floors & Floor Props
+Componentes:
+  - UnityEngine.Transform
+----------------------------------------
+
+[ESCENARIO]
+Objeto: AD_ARENA_RESPAWN_SUPPORT
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (0.00, 0.00, 0.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: NINGUNO
+Componentes:
+  - UnityEngine.Transform
+  - AlienDefenseClean.Core.V0306.AlienDefenseArenaSupportV0306
+      Enabled: True
+  - AlienDefenseClean.Core.V0306.AlienDefenseEnemyRecoveryV0310
+      Enabled: True
+----------------------------------------
+
+[ESCENARIO]
+Objeto: ALIEN_DEFENSE_LEVEL_V008
+Activo: True
+Tag: Untagged
+Layer: Default
+Posicion mundial: (0.00, 0.00, 0.00)
+Posicion local: (0.00, 0.00, 0.00)
+Rotacion: (0.00, 0.00, 0.00)
+Escala: (1.00, 1.00, 1.00)
+Padre: NINGUNO
+Componentes:
+  - UnityEngine.Transform
+  - AlienDefenseClean.CampaignV008.AlienDefenseSceneLevelV008
+      Enabled: False
+  - AlienDefenseClean.CampaignV008.AlienDefenseAudioDirectorV008
+      Enabled: True
+  - UnityEngine.AudioSource
+      Enabled: True
+----------------------------------------
+
+CAMARAS
+----------------------------------------
+Camara: FirstPersonPlayer/Main Camera
+Activa: True
+Enabled: True
+Posicion: (12.46, 20.16, 3.36)
+Rotacion: (7.96, 82.44, 0.00)
+
+
+OBJETOS RAIZ DE LA ESCENA
+----------------------------------------
+Floors & Floor Props | Posicion: (0.00, 0.00, 0.00) | Activo: True
+Walls | Posicion: (0.00, 0.00, 0.00) | Activo: True
+Ceilings | Posicion: (0.00, 0.00, 0.00) | Activo: True
+FirstPersonPlayer | Posicion: (12.46, 19.46, 3.36) | Activo: True
+SoundManager | Posicion: (30.35, 2.06, 29.20) | Activo: True
+Corridors | Posicion: (0.00, 0.00, 0.00) | Activo: True
+Dust Particles | Posicion: (45.47, -18.13, -40.57) | Activo: True
+ALIEN_DEFENSE_CAMPAIGN_V007 | Posicion: (0.00, 0.00, 0.00) | Activo: True
+ALIEN_DEFENSE_LEVEL_V008 | Posicion: (0.00, 0.00, 0.00) | Activo: True
+AD_LEVEL01_SYSTEMS_V0400 | Posicion: (0.00, 0.00, 0.00) | Activo: True
+AD_ARENA_RESPAWN_SUPPORT | Posicion: (0.00, 0.00, 0.00) | Activo: True
+AD_LEVEL_01_ENVIRONMENT_THEME | Posicion: (0.00, 0.00, 0.00) | Activo: True
+
+FIN DEL DIAGNOSTICO
