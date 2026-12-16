@@ -1,868 +1,136 @@
 sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ adb logcat -c
-
-adb logcat -v time | grep -iE "TVM_AppodealInterstitial|TVM_AppodealRewarded|LevelPlay|629|REWARDED_DISPLAYED|REWARDED_CLOSED|INTERSTITIAL_LOADED|INTERSTITIAL_LOAD_FAILED|PLAYER_USER_PAUSE|PLAYER_RESUME_AD_REQUEST|CACHE_STATUS"
-12-15 19:36:04.578 I/LevelPlaySDK: API(13817): onInitSuccess()
-12-15 19:36:04.640 W/LevelPlaySDK: INTERNAL(13817): Sd a - INTERSTITIAL - preload is disabled
-12-15 19:36:04.641 W/LevelPlaySDK: INTERNAL(13817): Sd a - REWARDED - preload is disabled
-12-15 19:36:04.758 I/LevelPlaySDK: CALLBACK(13817): Ib a - LevelPlayInitListener.onInitSuccess()
-12-15 19:36:04.768 I/TVM_LevelPlay(13817): INIT_SUCCESS
-12-15 19:36:04.772 I/LevelPlaySDK: API(13817): LevelPlayRewardedAd <init> - adUnitId: qx5mhz4mh1l9d4j5, config: Config(bidFloor=null)
-12-15 19:36:04.777 I/LevelPlaySDK: API(13817): Db a - LevelPlayRewardedAd.setListener()
-12-15 19:36:04.778 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:36:04.779 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:36:04.802 I/LevelPlaySDK: API(13817): LevelPlayBannerAdView <init> - adUnitId: v706vndntfkwvvhy, config: Config(adSize=BANNER 320x50, bidFloor=null, placementName=null), context: MainActivity
-12-15 19:36:04.812 I/LevelPlaySDK: API(13817): Ta a - LevelPlayBannerAdView.setBannerListener()
-12-15 19:36:04.813 I/LevelPlaySDK: API(13817): Ta i - LevelPlayBannerAdView.loadAd()
-12-15 19:36:04.862 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:36:04.961 I/LevelPlaySDK: API(13817): Ta b - LevelPlayBannerAdView.destroyBanner()
-12-15 19:36:06.478 I/dubaid  ( 1890): [AnomalyRoutine.cpp] OnDataPollingFinished# Actual polling time: 1797381346291, expected polling time: 1797381346008
-12-15 19:36:06.593 I/LevelPlaySDK: API(13817): LevelPlay getSdkVersion
-12-15 19:36:06.635 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:36:06.680 I/LevelPlaySDK: API(13817): LevelPlay addImpressionDataListener - adding listener: $Proxy6
-12-15 19:36:06.681 I/LevelPlaySDK: API(13817): p b - add impression data listener to qb
-12-15 19:36:06.684 I/LevelPlaySDK: API(13817): LevelPlay addImpressionDataListener - adding listener: $Proxy6
-12-15 19:36:06.684 I/LevelPlaySDK: API(13817): p b - add impression data listener to qb
-12-15 19:36:09.550 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoaded - LevelPlayRewardedAdListener.onAdLoaded() adInfo: adId: a8df3161-06bb-4223-ac0a-462cd3482abe, adUnitId: qx5mhz4mh1l9d4j5, adUnitName: TVM_Rewarded, adSize: null, adFormat: rewarded_video, placementName: , auctionId: ae21d531-f8e8-11f1-8ab1-f970947043ed_957903786, country: PE, ab: N/A, segmentName: , adNetwork: ironsourceads, instanceName: Bidding, instanceId: 25628056, revenue: 0.0, precision: BID, encryptedCPM: , creativeId: 6e89e607ef8979fc970a9800c1ed5774
-12-15 19:36:09.551 D/AdLossTracker(13817): Ad cargado correctamente: levelplay_rewarded
-12-15 19:36:09.551 I/TVM_LevelPlay(13817): REWARDED_LOADED
-12-15 19:36:09.653 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=false levelPlayInitialized=true
-12-15 19:36:14.032 I/osfingersense( 1811): fingersense_classify_touch: P M F: 629.554993
-12-15 19:36:14.597 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:36:14.717 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4852006066293, lux = 30, raw_adc=12208, raw_2=771
-12-15 19:36:14.854 I/TVM_AppodealInterstitial(13817): PLAYER_USER_PAUSE loaded=false
-12-15 19:36:14.855 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:36:14.855 I/TVM_AppodealInterstitial(13817): PLAYER_PAUSE_AD_REQUEST accepted=false
-12-15 19:36:15.497 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:36:15.497 I/TVM_AppodealInterstitial(13817): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
-12-15 19:36:24.742 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:36:25.673 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4862962056582, lux = 31, raw_adc=12624, raw_2=771
-12-15 19:36:34.059 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:27 temp:36292
-12-15 19:36:38.906 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:36:40.629 W/AwareLog( 1811): AwareMem_SysTrim: no app proc need to trim/kill
-12-15 19:36:58.468 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:37:00.420 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=true levelPlayInitialized=true
-12-15 19:37:00.770 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=false levelPlayInitialized=true
-12-15 19:37:03.629 D/VideoBigDataHelper( 1902): emitBigData, 918017009,com.jose007.tvmundo.tvmundial,true,false,false,true,false,1
-12-15 19:37:17.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4914920060384, lux = 32, raw_adc=12928, raw_2=771
-12-15 19:37:23.328 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 52629396, currentTxPackets: 153713, currentTxFailed: 0, currentRxBytes: 1093942320, currentRxPackets: 779032
-12-15 19:37:25.695 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:37:32.073 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4929362056299, lux = 32, raw_adc=12720, raw_2=771
-12-15 19:37:44.497 D/WifiClientModeImpl( 1811): noise 0 snr -1 chload 406295 ulDelay 13
-12-15 19:37:49.005 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4946294065153, lux = 32, raw_adc=12784, raw_2=771
-12-15 19:37:52.159 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4949448056299, lux = 32, raw_adc=12816, raw_2=771
-12-15 19:37:53.653 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4950942056299, lux = 32, raw_adc=12816, raw_2=771
-12-15 19:37:55.097 W/C2BqBuffer( 1482): last successful dequeue was 416290487 us ago, 2885 consecutive failures
-12-15 19:37:59.629 D/WifiClientModeImpl( 1811): noise 0 snr -1 chload 408124 ulDelay 13
-12-15 19:37:59.629 D/WifiClientModeImpl( 1811): smoothTxLinkSpeed 433 signalPoolTxSpeed 433 mloTxSpeed 0
-12-15 19:37:59.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4956918060153, lux = 32, raw_adc=12736, raw_2=771
-12-15 19:38:00.867 I/QC2Comp ( 1482): [avcD_42] Stats: Pending(6) i/p-done(4) Works: Q: 3634/Done 3629|Work-Rate: Q(29.2/s Avg=30.1/s) Done(29.394/s Avg=30.102/s)| Stream: 30.00fps 2.6Mbps
-12-15 19:38:03.701 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:38:03.777 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4961068062965, lux = 32, raw_adc=12752, raw_2=771
-12-15 19:38:04.609 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4961898056299, lux = 32, raw_adc=12768, raw_2=771
-12-15 19:38:05.439 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4962728056299, lux = 32, raw_adc=12704, raw_2=771
-12-15 19:38:07.431 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4964720062965, lux = 32, raw_adc=12720, raw_2=771
-12-15 19:38:18.385 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4975676056299, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:38:30.450 W/C2BqBuffer( 1482): last successful dequeue was 451643629 us ago, 3130 consecutive failures
-12-15 19:38:40.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=4997920058516, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:38:55.061 I/sensors-hal( 1427): handle_sns_client_event:434, accel_sample(accelcal_available:0): ts=5012253024297 ns; value = [-0.025629, 0.103877, 9.798316], status=3
-12-15 19:38:56.740 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:39:02.209 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5019500062943, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:39:02.915 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=true levelPlayInitialized=true
-12-15 19:39:03.318 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=false levelPlayInitialized=true
-12-15 19:39:08.629 I/AwarenessClient( 1811): wait result,type=register_fence_by_listener,rId=ef5f026e-d270-45f4-91d1-f5195821c730,key=WifiEnhanceHomeFenceMonitor_backHomeFence,isNeedCache=true,sysApp=true
-12-15 19:39:08.629 D/WifiEnhanceHomeFenceMonitor( 1811): registerHomeAwarenessFence, register leave home fence.
-12-15 19:39:22.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5039918068128, lux = 32, raw_adc=12736, raw_2=771
-12-15 19:39:45.703 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5062992056669, lux = 32, raw_adc=12704, raw_2=771
-12-15 19:39:54.600 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 54269719, currentTxPackets: 162902, currentTxFailed: 0, currentRxBytes: 1149670894, currentRxPackets: 817941
-12-15 19:40:00.769 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=true levelPlayInitialized=true
-12-15 19:40:01.102 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=false levelPlayInitialized=true
-12-15 19:40:03.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5080920063544, lux = 32, raw_adc=12768, raw_2=771
-12-15 19:40:10.868 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:40:45.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5122918066438, lux = 31, raw_adc=12544, raw_2=771
-12-15 19:41:20.907 I/QC2Comp ( 1482): [avcD_42] Stats: Pending(7) i/p-done(3) Works: Q: 9635/Done 9629|Work-Rate: Q(29.4/s Avg=30.1/s) Done(29.392/s Avg=30.035/s)| Stream: 30.00fps 2.9Mbps
-12-15 19:41:25.067 W/PesReader(13817): Unexpected start code prefix: 2165629
-12-15 19:41:25.635 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5162924061259, lux = 31, raw_adc=12464, raw_2=771
-12-15 19:41:25.695 W/PesReader(13817): Unexpected start code prefix: 2165629
-12-15 19:41:26.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5163920070114, lux = 31, raw_adc=12496, raw_2=771
-12-15 19:41:35.606 I/TVM_AppodealInterstitial(13817): PLAYER_USER_PAUSE loaded=false
-12-15 19:41:35.607 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:41:35.607 I/TVM_AppodealInterstitial(13817): PLAYER_PAUSE_AD_REQUEST accepted=false
-12-15 19:41:37.027 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:41:37.027 I/TVM_AppodealInterstitial(13817): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
-12-15 19:41:41.901 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5179192062926, lux = 31, raw_adc=12496, raw_2=771
-12-15 19:41:51.800 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:41:55.598 I/WifiNl80211Manager( 1811): rssi: -37, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 55316294, currentTxPackets: 169054, currentTxFailed: 0, currentRxBytes: 1190080960, currentRxPackets: 846089
-12-15 19:41:59.001 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5196290060999, lux = 31, raw_adc=12592, raw_2=771
-12-15 19:42:03.329 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=true levelPlayInitialized=true
-12-15 19:42:03.713 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=true loading=false levelPlayInitialized=true
-12-15 19:42:07.184 I/TVM_AppodealInterstitial(13817): PLAYER_USER_PAUSE loaded=false
-12-15 19:42:07.185 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:42:07.185 I/TVM_AppodealInterstitial(13817): PLAYER_PAUSE_AD_REQUEST accepted=false
-12-15 19:42:07.767 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:42:07.767 I/TVM_AppodealInterstitial(13817): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
-12-15 19:42:08.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5205918065687, lux = 31, raw_adc=12624, raw_2=771
-12-15 19:42:08.867 I/WifiNetworkStatsMonitor( 1811): total/3220352/61546,com.jose007.tvmundo.tvmundial/3218629/58851,com.zhiliaoapp.musically/1723/2623,unknown:0/0/72,com.aura.oobe.honor/0/0,com.hihonor.assistant/0/0,com.hihonor.hncloud/0/0,com.hihonor.android.launcher/0/0,com.hihonor.ouc/0/0,com.android.rkpdapp/0/0,com.hihonor.trustcircle/0/0
-12-15 19:42:09.095 I/TVM_REWARDED_UI(13817): BUTTON_CLICK consent=true ready=true levelPlay=true appodeal=false nextMinutes=10
-12-15 19:42:09.629 D/ActivityManager( 1811): freezing 15110 com.google.android.as.oss
-12-15 19:42:09.985 I/TVM_REWARDED_UI(13817): REWARDED_PROVIDER=LEVELPLAY
-12-15 19:42:09.987 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:42:09.991 I/LevelPlaySDK: API(13817): Db a - LevelPlayRewardedAd.showAd() placementName: null
-12-15 19:42:10.094 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:42:10.618 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdDisplayed - LevelPlayRewardedAdListener.onAdDisplayed() adInfo: adId: a8df3161-06bb-4223-ac0a-462cd3482abe, adUnitId: qx5mhz4mh1l9d4j5, adUnitName: TVM_Rewarded, adSize: null, adFormat: rewarded_video, placementName: , auctionId: ae21d531-f8e8-11f1-8ab1-f970947043ed_957903786, country: PE, ab: N/A, segmentName: , adNetwork: ironsourceads, instanceName: Bidding, instanceId: 25628056, revenue: 0.0, precision: BID, encryptedCPM: , creativeId: 6e89e607ef8979fc970a9800c1ed5774
-12-15 19:42:10.622 I/TVM_LevelPlay(13817): REWARDED_DISPLAYED
-12-15 19:42:10.623 D/AdLossTracker(13817): Ad mostrado correctamente: levelplay_rewarded
-12-15 19:42:18.469 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdRewarded - LevelPlayRewardedAdListener.onAdRewarded() reward: LevelPlayReward(name=Recompensa, amount=1) adInfo: adId: a8df3161-06bb-4223-ac0a-462cd3482abe, adUnitId: qx5mhz4mh1l9d4j5, adUnitName: TVM_Rewarded, adSize: null, adFormat: rewarded_video, placementName: , auctionId: ae21d531-f8e8-11f1-8ab1-f970947043ed_957903786, country: PE, ab: N/A, segmentName: , adNetwork: ironsourceads, instanceName: Bidding, instanceId: 25628056, revenue: 0.0, precision: BID, encryptedCPM: , creativeId: 6e89e607ef8979fc970a9800c1ed5774
-12-15 19:42:18.469 I/TVM_LevelPlay(13817): REWARDED_EARNED name=Recompensa amount=1
-12-15 19:42:18.579 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=10 ready=false loading=false levelPlayInitialized=true
-12-15 19:42:24.612 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:27 temp:36298
-12-15 19:42:25.560 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdClosed - LevelPlayRewardedAdListener.onAdClosed() adInfo: adId: a8df3161-06bb-4223-ac0a-462cd3482abe, adUnitId: qx5mhz4mh1l9d4j5, adUnitName: TVM_Rewarded, adSize: null, adFormat: rewarded_video, placementName: , auctionId: ae21d531-f8e8-11f1-8ab1-f970947043ed_957903786, country: PE, ab: N/A, segmentName: , adNetwork: ironsourceads, instanceName: Bidding, instanceId: 25628056, revenue: 0.0, precision: BID, encryptedCPM: , creativeId: 6e89e607ef8979fc970a9800c1ed5774
-12-15 19:42:25.560 I/TVM_LevelPlay(13817): REWARDED_CLOSED rewardAlreadyDelivered=true
-12-15 19:42:27.061 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:42:27.063 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:42:27.087 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=10 ready=false loading=true levelPlayInitialized=true
-12-15 19:42:27.229 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:42:27.230 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #1: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:42:27.231 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:42:27.257 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=10 ready=false loading=false levelPlayInitialized=true
-12-15 19:42:30.707 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5227996062902, lux = 32, raw_adc=12672, raw_2=771
-12-15 19:42:34.629 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:25 temp:36703
-12-15 19:42:39.007 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5236296064882, lux = 32, raw_adc=12704, raw_2=771
-12-15 19:42:57.233 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:42:57.236 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:42:57.260 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=10 ready=false loading=true levelPlayInitialized=true
-12-15 19:42:57.481 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:42:57.482 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #2: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:42:57.482 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:42:57.495 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=10 ready=false loading=false levelPlayInitialized=true
-12-15 19:43:01.125 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=10 ready=false loading=true levelPlayInitialized=true
-12-15 19:43:02.202 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=10 ready=false loading=false levelPlayInitialized=true
-12-15 19:43:05.654 W/TraceLog(13817): onQueueInputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queue jank? last 5262421 now 5262947
-12-15 19:43:18.969 I/WifiNetworkStatsMonitor( 1811): total/3239054/97771,com.jose007.tvmundo.tvmundial/3235878/90629,com.zhiliaoapp.musically/3176/7006,unknown:0/0/136,com.aura.oobe.honor/0/0,com.hihonor.assistant/0/0,com.hihonor.hncloud/0/0,com.hihonor.android.launcher/0/0,com.hihonor.ouc/0/0,com.android.rkpdapp/0/0,com.hihonor.trustcircle/0/0
-12-15 19:43:25.954 I/QC2Comp ( 1482): [avcD_45] Stats: Pending(7) i/p-done(3) Works: Q: 635/Done 629|Work-Rate: Q(30.6/s Avg=30.9/s) Done(30.596/s Avg=30.599/s)| Stream: 30.00fps 2.0Mbps
-12-15 19:43:27.485 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:43:27.488 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:43:27.564 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=9 ready=false loading=true levelPlayInitialized=true
-12-15 19:43:27.658 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:43:27.659 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #4: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:43:27.659 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:43:27.899 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=9 ready=false loading=false levelPlayInitialized=true
-12-15 19:43:31.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5288918065016, lux = 32, raw_adc=12880, raw_2=771
-12-15 19:43:32.192 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:43:33.629 I/AudioTrack-JNI(13817): AudioTrack_setup for usage=1 content=0 flags=0x0xa00 tags=
-12-15 19:43:33.629 I/PGServer( 3334): report state:2 event type:2 pid:13817 uid:10308 pkg:null to pid: 1811
-12-15 19:43:33.629 I/PGServer( 3334): report state:2 event type:2 pid:13817 uid:10308 pkg:null to pid: 3334
-12-15 19:43:33.629 I/AudioPolicyManagerCustomImpl( 1496): sample rate: 48000, format: 0x1, channel_mask: 0x3usage=1 content=0 flags=0x0xa00 tags=bitsPerSample: 16, channelCount = 2 streamType =3
-12-15 19:43:52.629 D/vendor.honor.hardware.aoservice@1.0-service( 1438): [AO_SVC] (reopen_timer_handler:50):enter reopen handler
-12-15 19:43:55.033 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5312324062932, lux = 32, raw_adc=12784, raw_2=771
-12-15 19:43:57.661 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:43:57.663 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:43:57.686 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=9 ready=false loading=true levelPlayInitialized=true
-12-15 19:43:57.862 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:43:57.863 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #8: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:43:57.863 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:43:57.874 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=9 ready=false loading=false levelPlayInitialized=true
-12-15 19:43:59.633 I/WifiNl80211Manager( 1811): rssi: -35, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 56296464, currentTxPackets: 174686, currentTxFailed: 0, currentRxBytes: 1224553440, currentRxPackets: 870276
-12-15 19:44:14.621 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5331912062932, lux = 32, raw_adc=12864, raw_2=771
-12-15 19:44:27.646 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=false levelPlayInitialized=true
-12-15 19:44:27.647 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:44:27.648 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:44:27.658 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=true levelPlayInitialized=true
-12-15 19:44:27.798 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:44:27.800 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #9: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:44:27.800 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:44:27.993 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=false levelPlayInitialized=true
-12-15 19:44:39.834 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:26 temp:36296
-12-15 19:44:45.665 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5362954062805, lux = 32, raw_adc=12896, raw_2=771
-12-15 19:44:46.825 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5364116066295, lux = 32, raw_adc=12896, raw_2=771
-12-15 19:44:48.155 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5365444056295, lux = 32, raw_adc=12912, raw_2=771
-12-15 19:44:57.801 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:44:57.804 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:44:57.825 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=true levelPlayInitialized=true
-12-15 19:44:57.952 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:44:57.953 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #11: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:44:57.953 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:44:57.978 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=false levelPlayInitialized=true
-12-15 19:45:02.217 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=true levelPlayInitialized=true
-12-15 19:45:02.633 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=false levelPlayInitialized=true
-12-15 19:45:03.427 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5380716066295, lux = 32, raw_adc=12832, raw_2=771
-12-15 19:45:03.717 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=true levelPlayInitialized=true
-12-15 19:45:04.056 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=8 ready=false loading=false levelPlayInitialized=true
-12-15 19:45:12.650 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:45:19.695 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5396984056295, lux = 32, raw_adc=12880, raw_2=771
-12-15 19:45:24.948 D/BufferPoolAccessor2.0(13817): bufferpool2 0xb40000733a7f8ef8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 6628/6638 (recycle/alloc) - 10/6629 (fetch/transfer)
-12-15 19:45:27.361 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 57211442, currentTxPackets: 179667, currentTxFailed: 0, currentRxBytes: 1261062912, currentRxPackets: 895573
-12-15 19:45:27.610 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=7 ready=false loading=false levelPlayInitialized=true
-12-15 19:45:27.612 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:45:27.613 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:45:27.629 D/AdvertisingIdClient(13817): AdvertisingIdClient already created.
-12-15 19:45:27.655 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=7 ready=false loading=true levelPlayInitialized=true
-12-15 19:45:27.779 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:45:27.780 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #16: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:45:27.780 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:45:27.960 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=7 ready=false loading=false levelPlayInitialized=true
-12-15 19:45:37.227 D/BufferPoolAccessor2.0(13817): bufferpool2 0xb40000733a874388 : 6(18800640 size) total buffers - 5(15667200 size) used buffers - 4623/4629 (recycle/alloc) - 6/4629 (fetch/transfer)
-12-15 19:45:39.932 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:27 temp:36293
-12-15 19:45:40.443 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5417734062938, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:45:46.331 I/dubaid  ( 1890): [HwChrManager.cpp] RequestChrDataAsync# Request chr data: 1797381946292
-12-15 19:45:46.334 I/dubaid  ( 1890): [HwChrManager.cpp] notifyMsg# Receive msg Timestamp 1797381946292 simCnt 0 simId -1
-12-15 19:45:53.061 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5430350062938, lux = 32, raw_adc=12896, raw_2=771
-12-15 19:45:54.629 W/TraceLog(13817): onReleaseOutputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 45.9/s Done: 45.9/s Rendered: 0.0/s Discarded: 45.9/s
-12-15 19:45:54.963 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:27 temp:36290
-12-15 19:45:55.629 W/TraceLog(13817): onReleaseOutputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 45.0/s Done: 47.0/s Rendered: 0.0/s Discarded: 47.0/s
-12-15 19:45:56.629 W/TraceLog(13817): onReleaseOutputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 50.0/s Done: 47.0/s Rendered: 0.0/s Discarded: 47.0/s
-12-15 19:45:57.782 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:45:57.785 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:45:57.799 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=7 ready=false loading=true levelPlayInitialized=true
-12-15 19:45:57.950 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:45:57.951 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #18: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:45:57.951 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:45:57.964 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=7 ready=false loading=false levelPlayInitialized=true
-12-15 19:45:59.201 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5436492062938, lux = 32, raw_adc=12912, raw_2=771
-12-15 19:46:05.177 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5442468062938, lux = 32, raw_adc=12992, raw_2=771
-12-15 19:46:06.575 E/dubaid  ( 1890): [DubaiStorage.cpp] QueryEntries# Failed to query entries: SELECT SUM(wakelock_time_TLPHY) / 32768 FROM raw_backward_modem_driver WHERE start_time >= 1797380146292 AND end_time <= 1797381946292
-12-15 19:46:06.581 E/dubaid  ( 1890): [DubaiStorage.cpp] QueryEntries# Failed to query entries: SELECT SUM(sys_work_total_time) / 32768, count(*) FROM raw_backward_modem_driver WHERE start_time >= 1797380146292 AND end_time <= 1797381946292
-12-15 19:46:06.621 I/dubaid  ( 1890): [AnomalyRoutine.cpp] OnDataPollingFinished# Actual polling time: 1797381946292, expected polling time: 1797381946008
-12-15 19:46:17.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5454918065126, lux = 32, raw_adc=12912, raw_2=771
-12-15 19:46:25.214 D/TVMundialPlayer(13817): timeline [eventTime=629.42, mediaPos=2.16, window=0, period=0, periodCount=1, windowCount=1, reason=SOURCE_UPDATE
-12-15 19:46:27.654 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=6 ready=false loading=false levelPlayInitialized=true
-12-15 19:46:27.656 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:46:27.657 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:46:27.665 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=6 ready=false loading=true levelPlayInitialized=true
-12-15 19:46:27.788 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:46:27.788 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #19: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:46:27.788 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:46:28.712 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=6 ready=false loading=false levelPlayInitialized=true
-12-15 19:46:49.003 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5486292065467, lux = 33, raw_adc=13104, raw_2=771
-12-15 19:46:53.104 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:46:57.789 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:46:57.792 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:46:57.804 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=6 ready=false loading=true levelPlayInitialized=true
-12-15 19:46:57.977 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:46:57.978 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #22: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:46:57.978 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:46:58.003 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=6 ready=false loading=false levelPlayInitialized=true
-12-15 19:47:01.786 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5499074062915, lux = 32, raw_adc=12960, raw_2=771
-12-15 19:47:13.228 D/WifiClientModeImpl( 1811): noise 0 snr -1 chload 476291 ulDelay 20
-12-15 19:47:17.574 D/BufferPoolAccessor2.0(13817): bufferpool2 0xb40000733a874388 : 6(18800640 size) total buffers - 5(15667200 size) used buffers - 7629/7635 (recycle/alloc) - 6/7635 (fetch/transfer)
-12-15 19:47:17.629 W/TraceLog(13817): onReleaseOutputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 45.5/s Done: 47.4/s Rendered: 0.0/s Discarded: 47.4/s
-12-15 19:47:27.671 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=false levelPlayInitialized=true
-12-15 19:47:27.672 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:47:27.673 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:47:27.681 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=true levelPlayInitialized=true
-12-15 19:47:27.814 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:47:27.815 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #24: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:47:27.815 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:47:28.021 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=false levelPlayInitialized=true
-12-15 19:47:29.007 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5526298055341, lux = 33, raw_adc=13216, raw_2=771
-12-15 19:47:49.317 I/AwarenessClient( 1811): wait result,type=register_fence_by_listener,rId=893496aa-dd69-4b2f-8522-0e629c2f6903,key=WifiEnhanceHomeFenceMonitor_backHomeFence,isNeedCache=true,sysApp=true
-12-15 19:47:49.319 I/AWARENESS_E_D_P( 6035): regByListener rId=893496aa-dd69-4b2f-8522-0e629c2f6903,key=WifiEnhanceHomeFenceMonitor_backHomeFence
-12-15 19:47:56.181 I/QC2Comp ( 1482): [hevcD_41] Stats: Pending(4) i/p-done(4) Works: Q: 1707/Done 1704|Work-Rate: Q(0.0/s Avg=1.6/s) Done(0.000/s Avg=1.629/s)| Stream: 58.82fps 116.1Kbps
-12-15 19:47:57.817 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:47:57.819 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:47:57.838 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=true levelPlayInitialized=true
-12-15 19:47:58.026 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:47:58.027 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #26: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:47:58.027 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:47:58.040 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=false levelPlayInitialized=true
-12-15 19:48:02.640 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=true levelPlayInitialized=true
-12-15 19:48:03.051 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=false levelPlayInitialized=true
-12-15 19:48:04.052 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=true levelPlayInitialized=true
-12-15 19:48:04.389 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=5 ready=false loading=false levelPlayInitialized=true
-12-15 19:48:05.695 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5562984063206, lux = 32, raw_adc=12976, raw_2=771
-12-15 19:48:18.180 I/sensors-hal( 1427): handle_sns_client_event:434, accel_sample(accelcal_available:0): ts=5575371760706 ns; value = [-0.034941, 0.117629, 9.799758], status=3
-12-15 19:48:27.684 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=4 ready=false loading=false levelPlayInitialized=true
-12-15 19:48:27.685 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:48:27.686 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:48:27.694 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=4 ready=false loading=true levelPlayInitialized=true
-12-15 19:48:27.838 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:48:27.838 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #29: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:48:27.838 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:48:28.026 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=4 ready=false loading=false levelPlayInitialized=true
-12-15 19:48:30.196 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:26 temp:36291
-12-15 19:48:31.004 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:48:33.563 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:48:36.005 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:48:41.006 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:48:46.007 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:48:51.007 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:48:56.008 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:48:57.840 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:48:57.842 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:48:57.859 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=4 ready=false loading=true levelPlayInitialized=true
-12-15 19:48:58.025 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:48:58.026 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #33: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:48:58.026 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:48:58.045 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=4 ready=false loading=false levelPlayInitialized=true
-12-15 19:48:59.412 I/WifiNetworkStatsMonitor( 1811): total/1142218/38629,com.jose007.tvmundo.tvmundial/1140628/37987,com.zhiliaoapp.musically/1238/642,android.uid.system:1000/352/0,unknown:0/0/0,com.aura.oobe.honor/0/0,com.hihonor.assistant/0/0,com.hihonor.hncloud/0/0,com.hihonor.android.launcher/0/0,com.hihonor.ouc/0/0,com.android.rkpdapp/0/0
-12-15 19:49:01.009 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:06.010 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:11.010 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:11.761 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5629052063703, lux = 32, raw_adc=12832, raw_2=771
-12-15 19:49:11.929 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5629218065734, lux = 32, raw_adc=12784, raw_2=771
-12-15 19:49:12.093 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5629384061567, lux = 32, raw_adc=12784, raw_2=771
-12-15 19:49:12.261 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5629550067661, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:49:12.425 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5629716069849, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:49:12.593 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5629882066776, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:49:15.083 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5632372062974, lux = 32, raw_adc=12800, raw_2=771
-12-15 19:49:16.010 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:21.011 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:26.012 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:27.672 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=3 ready=false loading=false levelPlayInitialized=true
-12-15 19:49:27.673 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:49:27.674 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:49:27.681 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=3 ready=false loading=true levelPlayInitialized=true
-12-15 19:49:27.842 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:49:27.843 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #34: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:49:27.843 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:49:28.011 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=3 ready=false loading=false levelPlayInitialized=true
-12-15 19:49:28.714 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=3 ready=false loading=true levelPlayInitialized=true
-12-15 19:49:29.080 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=3 ready=false loading=false levelPlayInitialized=true
-12-15 19:49:31.012 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:33.009 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5650300062952, lux = 30, raw_adc=12224, raw_2=771
-12-15 19:49:33.025 I/TVM_AppodealInterstitial(13817): PLAYER_USER_PAUSE loaded=false
-12-15 19:49:33.025 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:49:33.026 I/TVM_AppodealInterstitial(13817): PLAYER_PAUSE_AD_REQUEST accepted=false
-12-15 19:49:34.057 D/TVM_AppodealInterstitial(13817): SHOW_SKIPPED consentOrPolicyOrNoFill loaded=false
-12-15 19:49:34.058 I/TVM_AppodealInterstitial(13817): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
-12-15 19:49:36.013 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:41.013 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:44.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5661920062691, lux = 32, raw_adc=12688, raw_2=771
-12-15 19:49:45.627 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5662916061337, lux = 31, raw_adc=12656, raw_2=771
-12-15 19:49:46.014 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:47.629 D/ActivityManager( 1811): freezing 17892 com.android.keychain
-12-15 19:49:51.015 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:56.017 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:49:57.845 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:49:57.847 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:49:57.864 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=3 ready=false loading=true levelPlayInitialized=true
-12-15 19:49:58.038 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:49:58.039 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #37: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:49:58.039 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:49:58.049 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=3 ready=false loading=false levelPlayInitialized=true
-12-15 19:50:01.017 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:50:06.018 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:50:07.703 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5684994062952, lux = 32, raw_adc=12816, raw_2=771
-12-15 19:50:08.533 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5685824062952, lux = 32, raw_adc=12864, raw_2=771
-12-15 19:50:11.020 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:50:11.878 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 59085594, currentTxPackets: 190629, currentTxFailed: 0, currentRxBytes: 1327216493, currentRxPackets: 941672
-12-15 19:50:14.012 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:50:16.021 I/QC2Comp ( 1482): [avcD_45] Mem-usage:  [In-1D: 7 bufs 20.918 MB] [1D-78: 14 bufs 0.219 MB] [2D-79: 19 bufs 24.492 MB] | Total: 45.629 MB
-12-15 19:50:18.629 E/QC2V4l2Driver( 1482): [avcD_45] failed to set format on port:OUT
-12-15 19:50:18.629 E/QC2V4l2Codec( 1482): [avcD_45] Failed to set resolution and buffer size for OUT port
-12-15 19:50:27.686 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=false levelPlayInitialized=true
-12-15 19:50:27.688 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:50:27.689 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:50:27.696 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=true levelPlayInitialized=true
-12-15 19:50:28.041 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:50:28.042 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #40: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:50:28.042 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:50:28.053 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=false levelPlayInitialized=true
-12-15 19:50:44.443 W/PesReader(13817): Unexpected start code prefix: 2167629
-12-15 19:50:45.695 W/PesReader(13817): Unexpected start code prefix: 2167629
-12-15 19:50:58.043 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:50:58.045 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:50:58.056 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=true levelPlayInitialized=true
-12-15 19:50:58.220 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:50:58.221 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #42: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:50:58.221 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:50:58.244 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=false levelPlayInitialized=true
-12-15 19:50:58.356 W/PesReader(13817): Unexpected start code prefix: 2167629
-12-15 19:50:58.469 W/PesReader(13817): Unexpected start code prefix: 2167629
-12-15 19:51:03.064 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=true levelPlayInitialized=true
-12-15 19:51:03.487 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=false levelPlayInitialized=true
-12-15 19:51:04.385 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=true levelPlayInitialized=true
-12-15 19:51:04.740 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=2 ready=false loading=false levelPlayInitialized=true
-12-15 19:51:27.687 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=1 ready=false loading=false levelPlayInitialized=true
-12-15 19:51:27.689 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:51:27.689 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:51:27.697 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=1 ready=false loading=true levelPlayInitialized=true
-12-15 19:51:27.841 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:51:27.843 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #45: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:51:27.843 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:51:28.375 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=1 ready=false loading=false levelPlayInitialized=true
-12-15 19:51:36.629 D/WifiEnhanceUtils( 1811): nowParts is [5, 15]
-12-15 19:51:36.629 D/WifiClientModeImpl( 1811): enter in update LinkLayer Stats Rssi Speed Frequency Capabilities, kernel ver support
-12-15 19:51:36.629 E/WifiClientModeImpl( 1811): addParaBundle is null
-12-15 19:51:36.629 D/WifiClientModeImpl( 1811): noise 0 snr -1 chload 502938 ulDelay 21
-12-15 19:51:36.629 D/WifiClientModeImpl( 1811): smoothTxLinkSpeed 433 signalPoolTxSpeed 433 mloTxSpeed 0
-12-15 19:51:39.005 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5776294062176, lux = 32, raw_adc=12928, raw_2=771
-12-15 19:51:39.658 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 60101989, currentTxPackets: 196296, currentTxFailed: 0, currentRxBytes: 1373307488, currentRxPackets: 973382
-12-15 19:51:43.486 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5780776062957, lux = 32, raw_adc=12816, raw_2=771
-12-15 19:51:49.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5786918056707, lux = 32, raw_adc=12880, raw_2=771
-12-15 19:51:54.372 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:51:57.844 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:51:57.846 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:51:57.857 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=1 ready=false loading=true levelPlayInitialized=true
-12-15 19:51:58.002 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:51:58.004 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #49: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:51:58.004 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:51:58.021 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=1 ready=false loading=false levelPlayInitialized=true
-12-15 19:52:01.579 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5798870062957, lux = 32, raw_adc=12960, raw_2=771
-12-15 19:52:09.645 I/WifiNetworkStatsMonitor( 1811): total/3236544/81629,com.jose007.tvmundo.tvmundial/3234929/80541,com.zhiliaoapp.musically/1615/1088,unknown:0/0/0,com.aura.oobe.honor/0/0,com.hihonor.assistant/0/0,com.hihonor.hncloud/0/0,com.hihonor.android.launcher/0/0,com.hihonor.ouc/0/0,com.android.rkpdapp/0/0,com.hihonor.trustcircle/0/0
-12-15 19:52:11.375 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5808664062957, lux = 32, raw_adc=12960, raw_2=771
-12-15 19:52:27.689 I/LevelPlaySDK: API(13817): LevelPlayBannerAdView <init> - adUnitId: v706vndntfkwvvhy, config: Config(adSize=BANNER 320x50, bidFloor=null, placementName=null), context: MainActivity
-12-15 19:52:27.690 I/LevelPlaySDK: API(13817): Ta a - LevelPlayBannerAdView.setBannerListener()
-12-15 19:52:27.691 I/LevelPlaySDK: API(13817): Ta i - LevelPlayBannerAdView.loadAd()
-12-15 19:52:27.745 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:52:27.748 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:52:27.749 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:52:27.762 I/LevelPlaySDK: API(13817): Ta b - LevelPlayBannerAdView.destroyBanner()
-12-15 19:52:27.825 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:52:27.987 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:52:27.988 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #51: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:52:27.988 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:52:28.156 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:52:29.165 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:52:29.478 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:52:30.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5827920063299, lux = 32, raw_adc=12784, raw_2=771
-12-15 19:52:57.989 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:52:57.993 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:52:58.080 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:52:58.267 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:52:58.269 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #54: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:52:58.269 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:52:58.333 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:52:58.629 D/lowmemorykiller(  965): critical pressure event polling check
-12-15 19:53:05.655 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5862946057622, lux = 32, raw_adc=12912, raw_2=771
-12-15 19:53:12.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5869918061737, lux = 32, raw_adc=12880, raw_2=771
-12-15 19:53:19.629 W/PesReader(13817): Unexpected start code prefix: 2168481
-12-15 19:53:28.142 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:53:28.271 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:53:28.273 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:53:28.501 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:53:28.502 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #56: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:53:28.502 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:53:28.584 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:53:34.706 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:53:53.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5910920071349, lux = 32, raw_adc=12976, raw_2=771
-12-15 19:53:58.504 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:53:58.507 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:53:58.585 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:53:58.707 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:53:58.708 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #59: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:53:58.709 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:53:58.778 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:54:03.571 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:54:03.996 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:54:04.818 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:54:05.193 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:54:17.312 D/BufferPoolAccessor2.0(13817): bufferpool2 0xb40000733a7f8ef8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 31619/31629 (recycle/alloc) - 13/31612 (fetch/transfer)
-12-15 19:54:28.111 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:54:28.552 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:54:28.709 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:54:28.711 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:54:28.794 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:54:28.866 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:54:28.867 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #63: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:54:28.867 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:54:28.936 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:54:33.803 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5951092062940, lux = 32, raw_adc=12928, raw_2=771
-12-15 19:54:34.135 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5951424062940, lux = 32, raw_adc=12912, raw_2=771
-12-15 19:54:35.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5952918066170, lux = 32, raw_adc=12944, raw_2=771
-12-15 19:54:37.952 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5955242062940, lux = 32, raw_adc=12928, raw_2=771
-12-15 19:54:39.777 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5957068062940, lux = 32, raw_adc=12976, raw_2=771
-12-15 19:54:44.591 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5961882062940, lux = 32, raw_adc=12944, raw_2=771
-12-15 19:54:49.739 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5967028062940, lux = 32, raw_adc=12880, raw_2=771
-12-15 19:54:52.394 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5969684062940, lux = 32, raw_adc=12896, raw_2=771
-12-15 19:54:56.629 I/PowerManagerService( 1811): wakeLock.mDisabled:false, mDeviceIdleMode:false, mProcState:0
-12-15 19:54:58.869 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:54:58.871 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:54:58.959 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:54:59.134 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:54:59.135 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #64: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:54:59.135 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:54:59.204 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:55:12.149 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5989438062940, lux = 32, raw_adc=12752, raw_2=771
-12-15 19:55:13.477 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5990766062940, lux = 32, raw_adc=13056, raw_2=771
-12-15 19:55:14.748 I/mundo.tvmundial(13817): Background young concurrent mark compact GC freed 22MB AllocSpace bytes, 64(2704KB) LOS objects, 47% free, 28MB/53MB, paused 227us,9.629ms total 76.724ms
-12-15 19:55:15.127 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:55:16.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5993920055909, lux = 32, raw_adc=12976, raw_2=771
-12-15 19:55:19.287 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5996576062940, lux = 32, raw_adc=12976, raw_2=771
-12-15 19:55:22.441 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=5999730062940, lux = 32, raw_adc=13024, raw_2=771
-12-15 19:55:24.629 I/HwPowerManagerServiceEx( 1811): no need to notifyScreenState, not registered
-12-15 19:55:28.146 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:55:28.553 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:55:29.137 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:55:29.138 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:55:29.206 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:55:29.346 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:55:29.347 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #68: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:55:29.347 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:55:29.402 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:55:29.478 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:55:29.874 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:55:46.307 I/dubaid  ( 1890): [HwChrManager.cpp] notifyMsg# Receive msg Timestamp 1797382546291 simCnt 0 simId -1
-12-15 19:55:46.309 I/dubaid  ( 1890): [HwChrManager.cpp] RequestChrDataAsync# Request chr data: 1797382546291
-12-15 19:55:49.001 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6026290057085, lux = 32, raw_adc=12896, raw_2=771
-12-15 19:55:58.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6035918066147, lux = 32, raw_adc=12864, raw_2=771
-12-15 19:55:59.348 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:55:59.349 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:55:59.420 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:55:59.616 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:55:59.618 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #70: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:55:59.618 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:55:59.685 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:56:05.953 I/android.hardware.thermal@2.0-service.qti-v2( 1429): thermal_sample_event: TZ:27 temp:35629
-12-15 19:56:06.088 I/QC2Comp ( 1482): [avcD_45] Stats: Pending(7) i/p-done(3) Works: Q: 23635/Done 23629|Work-Rate: Q(30.4/s Avg=30.3/s) Done(29.998/s Avg=30.267/s)| Stream: 30.00fps 2.0Mbps
-12-15 19:56:06.545 I/dubaid  ( 1890): [AnomalyRoutine.cpp] OnDataPollingFinished# Actual polling time: 1797382546291, expected polling time: 1797382546008
-12-15 19:56:24.629 W/PesReader(13817): Unexpected start code prefix: 2169497
-12-15 19:56:25.685 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6062976064614, lux = 32, raw_adc=13008, raw_2=771
-12-15 19:56:28.573 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:56:28.907 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:56:29.007 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6066296073676, lux = 32, raw_adc=12912, raw_2=771
-12-15 19:56:29.620 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:56:29.622 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:56:29.699 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:56:29.837 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:56:29.838 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #72: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:56:29.838 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:56:29.912 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:56:55.478 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:56:57.284 I/WifiNl80211Manager( 1811): rssi: -35, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 62912014, currentTxPackets: 212292, currentTxFailed: 0, currentRxBytes: 1480984393, currentRxPackets: 1048217
-12-15 19:56:59.840 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:56:59.841 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:56:59.918 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:57:00.061 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:57:00.062 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #74: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:57:00.062 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:57:00.126 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:57:00.303 I/WifiNl80211Manager( 1811): rssi: -35, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 62925027, currentTxPackets: 212341, currentTxFailed: 0, currentRxBytes: 1481084391, currentRxPackets: 1048299
-12-15 19:57:02.373 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6099662062999, lux = 32, raw_adc=12992, raw_2=771
-12-15 19:57:03.327 I/WifiNl80211Manager( 1811): rssi: -34, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 62962333, currentTxPackets: 212530, currentTxFailed: 0, currentRxBytes: 1482483458, currentRxPackets: 1049262
-12-15 19:57:03.984 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:57:04.384 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:57:05.205 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:57:05.507 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:57:19.390 I/sensors-hal( 1427): handle_sns_client_event:434, accel_sample(accelcal_available:0): ts=6116576862999 ns; value = [-0.031914, 0.108490, 9.800857], status=3
-12-15 19:57:20.068 I/AwarenessClient( 1811): wait result,type=register_fence_by_listener,rId=a18bf072-b550-45bc-9837-57629ecbdcae,key=WifiEnhanceHomeFenceMonitor_leaveHomeFence,isNeedCache=true,sysApp=true
-12-15 19:57:20.069 I/AWARENESS_E_D_P( 6035): regByListener rId=a18bf072-b550-45bc-9837-57629ecbdcae,key=WifiEnhanceHomeFenceMonitor_leaveHomeFence
-12-15 19:57:28.582 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:57:28.931 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:57:30.064 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:57:30.066 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:57:30.078 I/WifiNetworkStatsMonitor( 1811): total/3161308/90674,com.jose007.tvmundo.tvmundial/3156679/81590,com.zhiliaoapp.musically/4629/8998,unknown:0/0/86,com.aura.oobe.honor/0/0,com.hihonor.assistant/0/0,com.hihonor.hncloud/0/0,com.hihonor.android.launcher/0/0,com.hihonor.ouc/0/0,com.android.rkpdapp/0/0,com.hihonor.trustcircle/0/0
-12-15 19:57:30.137 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:57:30.265 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:57:30.266 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #79: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:57:30.266 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:57:30.329 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:57:32.253 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6129542062924, lux = 32, raw_adc=12880, raw_2=771
-12-15 19:57:38.893 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6136182062924, lux = 32, raw_adc=12992, raw_2=771
-12-15 19:58:00.268 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:58:00.270 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:58:00.338 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:58:00.413 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:58:00.414 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #80: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:58:00.414 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:58:00.491 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:58:05.617 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6162908065841, lux = 32, raw_adc=12848, raw_2=771
-12-15 19:58:12.424 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6169714062976, lux = 32, raw_adc=12864, raw_2=771
-12-15 19:58:28.565 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:58:28.889 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:58:29.910 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:58:30.225 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:58:30.416 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:58:30.419 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:58:30.498 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:58:30.625 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:58:30.626 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #83: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:58:30.626 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:58:30.691 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:58:35.807 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 19:58:55.629 E/HwQoEJNI( 1811): sendQoeCmd. open monitor_fd error
-12-15 19:59:00.628 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:59:00.630 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:59:00.724 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:59:00.784 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:59:00.785 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #86: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:59:00.785 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:59:00.849 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:59:28.482 D/WifiClientModeImpl( 1811): noise 0 snr -1 chload 562919 ulDelay 24
-12-15 19:59:28.940 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:59:29.285 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:59:30.787 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 19:59:30.789 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 19:59:30.864 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 19:59:31.003 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:59:31.004 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #88: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:59:31.004 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 19:59:31.068 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 19:59:31.120 D/BufferPoolAccessor2.0( 2049): bufferpool2 0xb400006f23c6ba68 : 6(24576 size) total buffers - 1(4096 size) used buffers - 46296/46302 (recycle/alloc) - 102/46301 (fetch/transfer)
-12-15 20:00:01.006 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:00:01.008 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:00:01.081 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:00:01.224 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:00:01.225 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #89: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:00:01.225 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:00:01.296 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:00:04.423 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:00:04.767 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:00:05.542 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:00:05.866 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:00:12.775 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6290064057461, lux = 32, raw_adc=12752, raw_2=771
-12-15 20:00:12.939 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6290230060742, lux = 32, raw_adc=12752, raw_2=771
-12-15 20:00:13.107 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6290396064648, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:13.271 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6290562070430, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:13.439 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6290728068034, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:13.603 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6290894059805, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:13.771 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6291060064909, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:13.936 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6291226059232, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:14.102 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6291392065690, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:14.269 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6291558069336, lux = 31, raw_adc=12608, raw_2=771
-12-15 20:00:14.433 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6291724063971, lux = 31, raw_adc=12608, raw_2=771
-12-15 20:00:14.601 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6291890067773, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:14.765 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6292056063659, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:14.933 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6292222064857, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:15.097 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6292388071055, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:15.265 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6292554069336, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:15.429 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6292720063138, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:15.597 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6292886057669, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:15.761 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6293052064648, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:15.929 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6293218056055, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:16.093 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6293384064544, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:16.165 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 20:00:16.261 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6293550058659, lux = 32, raw_adc=12688, raw_2=771
-12-15 20:00:16.426 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6293716069127, lux = 32, raw_adc=12688, raw_2=771
-12-15 20:00:16.593 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6293882056575, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:16.759 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6294048059180, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:16.923 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6294214062617, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:17.092 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6294380060586, lux = 32, raw_adc=12688, raw_2=771
-12-15 20:00:17.255 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6294546067513, lux = 32, raw_adc=12688, raw_2=771
-12-15 20:00:17.424 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6294712065221, lux = 32, raw_adc=12704, raw_2=771
-12-15 20:00:17.587 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6294878065169, lux = 32, raw_adc=12704, raw_2=771
-12-15 20:00:17.755 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6295044056888, lux = 32, raw_adc=12704, raw_2=771
-12-15 20:00:17.919 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6295210064127, lux = 32, raw_adc=12704, raw_2=771
-12-15 20:00:18.087 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6295376064388, lux = 31, raw_adc=12640, raw_2=771
-12-15 20:00:18.251 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6295542063346, lux = 31, raw_adc=12640, raw_2=771
-12-15 20:00:18.419 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6295708064909, lux = 31, raw_adc=12640, raw_2=771
-12-15 20:00:18.584 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6295874064127, lux = 31, raw_adc=12640, raw_2=771
-12-15 20:00:18.751 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6296040068034, lux = 31, raw_adc=12640, raw_2=771
-12-15 20:00:18.915 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6296206059752, lux = 31, raw_adc=12640, raw_2=771
-12-15 20:00:19.083 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6296372064909, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:19.247 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6296538058502, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:19.413 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6296704059336, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:19.581 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6296870069388, lux = 31, raw_adc=12608, raw_2=771
-12-15 20:00:19.745 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6297036064857, lux = 31, raw_adc=12608, raw_2=771
-12-15 20:00:19.913 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6297202061055, lux = 32, raw_adc=12960, raw_2=771
-12-15 20:00:20.077 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6297368067721, lux = 32, raw_adc=12960, raw_2=771
-12-15 20:00:20.245 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6297534056836, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:20.307 I/sensors-hal( 1427): handle_sns_client_event:434, accel_sample(accelcal_available:0): ts=6297498578763 ns; value = [-0.030559, 0.106818, 9.803594], status=3
-12-15 20:00:20.409 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6297700064127, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:20.577 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6297866063919, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:20.741 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6298032058138, lux = 31, raw_adc=12656, raw_2=771
-12-15 20:00:20.909 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6298198056315, lux = 32, raw_adc=12704, raw_2=771
-12-15 20:00:21.074 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6298364064648, lux = 32, raw_adc=12704, raw_2=771
-12-15 20:00:21.241 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6298530059180, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:21.405 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6298696057617, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:21.573 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6298862063086, lux = 32, raw_adc=13024, raw_2=771
-12-15 20:00:21.737 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6299028066575, lux = 32, raw_adc=13024, raw_2=771
-12-15 20:00:21.905 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6299194060117, lux = 32, raw_adc=12752, raw_2=771
-12-15 20:00:22.069 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6299360057565, lux = 32, raw_adc=12752, raw_2=771
-12-15 20:00:22.235 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6299526058190, lux = 32, raw_adc=12752, raw_2=771
-12-15 20:00:22.403 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6299692068450, lux = 32, raw_adc=12752, raw_2=771
-12-15 20:00:22.567 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6299858057096, lux = 32, raw_adc=12752, raw_2=771
-12-15 20:00:26.553 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6303842066293, lux = 32, raw_adc=12704, raw_2=771
-12-15 20:00:27.547 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6304838066293, lux = 32, raw_adc=12848, raw_2=771
-12-15 20:00:28.962 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:00:29.285 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:00:31.228 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:00:31.229 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:00:31.310 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:00:31.456 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:00:31.457 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #95: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:00:31.457 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:00:31.514 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:00:33.855 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6311146066293, lux = 32, raw_adc=12672, raw_2=771
-12-15 20:00:39.003 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6316292063689, lux = 32, raw_adc=12720, raw_2=771
-12-15 20:00:40.164 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6317454066293, lux = 32, raw_adc=12736, raw_2=771
-12-15 20:00:46.969 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6324260066293, lux = 32, raw_adc=12720, raw_2=771
-12-15 20:00:53.113 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6330402066293, lux = 32, raw_adc=12768, raw_2=771
-12-15 20:00:53.505 I/xisten_mobile( 1496): RecordSwsLog:2579: SwsOutProcPlaySamples currentStatus = enabled, enableCount is 119629 ,countchans is 2, samples:1920, format:5
-12-15 20:01:01.463 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:01:01.468 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:01:01.545 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:01:01.694 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:01:01.695 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #96: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:01:01.695 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:01:01.769 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:01:03.073 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6340362062907, lux = 32, raw_adc=12992, raw_2=771
-12-15 20:01:08.217 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6345508062907, lux = 32, raw_adc=12832, raw_2=771
-12-15 20:01:11.315 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 65306384, currentTxPackets: 225602, currentTxFailed: 0, currentRxBytes: 1578629029, currentRxPackets: 1115973
-12-15 20:01:12.629 W/TraceLog(13817): onReleaseOutputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 46.7/s Done: 46.7/s Rendered: 0.0/s Discarded: 46.7/s
-12-15 20:01:14.340 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 65309183, currentTxPackets: 225606, currentTxFailed: 0, currentRxBytes: 1578629714, currentRxPackets: 1115982
-12-15 20:01:14.629 W/TraceLog(13817): onQueueInputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 47.0/s Done: 46.0/s Rendered: 0.0/s Discarded: 47.0/s
-12-15 20:01:15.191 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6352480062907, lux = 32, raw_adc=12832, raw_2=771
-12-15 20:01:15.629 W/TraceLog(13817): onQueueInputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 47.0/s Done: 47.0/s Rendered: 0.0/s Discarded: 47.0/s
-12-15 20:01:18.841 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6356132062907, lux = 32, raw_adc=12912, raw_2=771
-12-15 20:01:19.010 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6356298065251, lux = 32, raw_adc=12848, raw_2=771
-12-15 20:01:25.647 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6362938063093, lux = 32, raw_adc=12944, raw_2=771
-12-15 20:01:28.880 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:01:29.240 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:01:30.244 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:01:30.559 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:01:31.699 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:01:31.701 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:01:31.783 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:01:31.930 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:01:31.931 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #99: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:01:31.931 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:01:31.990 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:01:44.613 I/WifiNl80211Manager( 1811): rssi: -35, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 65615156, currentTxPackets: 227235, currentTxFailed: 0, currentRxBytes: 1588856292, currentRxPackets: 1123099
-12-15 20:01:56.484 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 20:02:01.933 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:02:01.936 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:02:02.009 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:02:02.155 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:02:02.156 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #101: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:02:02.156 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:02:02.226 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:02:11.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6408920068562, lux = 33, raw_adc=13072, raw_2=771
-12-15 20:02:22.629 W/TraceLog(13817): onReleaseOutputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 48.9/s Done: 46.9/s Rendered: 0.0/s Discarded: 46.9/s
-12-15 20:02:23.629 W/TraceLog(13817): onReleaseOutputBuffer(c2.android.aac.decoder:0xb4000073da8ec040) Queued: 48.0/s Done: 47.0/s Rendered: 0.0/s Discarded: 47.0/s
-12-15 20:02:29.285 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:02:29.610 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:02:32.161 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:02:32.164 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:02:32.246 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:02:32.391 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:02:32.392 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #104: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:02:32.392 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:02:32.450 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:02:47.817 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6445108062966, lux = 32, raw_adc=13024, raw_2=771
-12-15 20:02:51.306 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6448594062966, lux = 32, raw_adc=13040, raw_2=771
-12-15 20:03:02.397 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:03:02.401 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:03:02.484 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:03:02.730 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:03:02.731 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #105: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:03:02.731 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:03:02.790 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:03:04.756 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:03:05.101 W/C2BqBuffer( 1482): last successful dequeue was 1926294880 us ago, 13350 consecutive failures
-12-15 20:03:05.145 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:03:05.325 D/TVMundialPlayer(13817): timeline [eventTime=1629.53, mediaPos=2.50, window=0, period=0, periodCount=1, windowCount=1, reason=SOURCE_UPDATE
-12-15 20:03:05.867 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:03:06.224 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:03:10.227 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6467518062966, lux = 32, raw_adc=13024, raw_2=771
-12-15 20:03:12.409 I/WifiNl80211Manager( 1811): rssi: -36, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 66294195, currentTxPackets: 231166, currentTxFailed: 0, currentRxBytes: 1611572317, currentRxPackets: 1138916
-12-15 20:03:13.629 W/TraceLog(13817): onMessageReceived(c2.qti.avc.decoder:0xb4000073da999d80) Queued: 28.7/s Done: 28.7/s Rendered: 29.7/s Discarded: 0.0/s
-12-15 20:03:29.293 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:03:29.681 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:03:30.531 I/WifiNl80211Manager( 1811): rssi: -37, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 66386297, currentTxPackets: 231656, currentTxFailed: 0, currentRxBytes: 1613880796, currentRxPackets: 1140550
-12-15 20:03:32.735 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:03:32.738 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:03:32.811 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:03:33.042 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:03:33.042 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #109: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:03:33.043 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:03:33.094 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:03:34.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6491920058568, lux = 33, raw_adc=13088, raw_2=771
-12-15 20:03:36.932 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 20:03:42.431 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6499722062995, lux = 32, raw_adc=12992, raw_2=771
-12-15 20:03:54.549 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6511840062995, lux = 32, raw_adc=13024, raw_2=771
-12-15 20:04:00.535 I/WifiNetworkStatsMonitor( 1811): total/3446192/56299,com.jose007.tvmundo.tvmundial/3445367/55657,com.zhiliaoapp.musically/698/642,android.uid.system:1000/127/0,unknown:0/0/0,com.aura.oobe.honor/0/0,com.hihonor.assistant/0/0,com.hihonor.hncloud/0/0,com.hihonor.android.launcher/0/0,com.hihonor.ouc/0/0,com.android.rkpdapp/0/0
-12-15 20:04:03.044 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:04:03.047 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:04:03.127 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:04:03.353 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:04:03.354 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #112: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:04:03.354 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:04:03.413 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:04:15.966 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6533254062995, lux = 32, raw_adc=12800, raw_2=771
-12-15 20:04:16.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6533918064558, lux = 32, raw_adc=12880, raw_2=771
-12-15 20:04:16.961 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6534250062995, lux = 32, raw_adc=13056, raw_2=771
-12-15 20:04:20.572 I/AwarenessClient( 1811): wait result,type=register_fence_by_listener,rId=c201bb1e-6cb3-4cfc-bd50-b24540a70629,key=WifiEnhanceHomeFenceMonitor_leaveHomeFence,isNeedCache=true,sysApp=true
-12-15 20:04:20.572 I/AWARENESS_E_D_P( 6035): regByListener rId=c201bb1e-6cb3-4cfc-bd50-b24540a70629,key=WifiEnhanceHomeFenceMonitor_leaveHomeFence
-12-15 20:04:29.256 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:04:29.603 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:04:30.561 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:04:30.894 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:04:33.360 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:04:33.363 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:04:33.426 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:04:33.622 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:04:33.623 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #115: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:04:33.624 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:04:33.691 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:04:36.114 D/BufferPoolAccessor2.0( 2049): bufferpool2 0xb400006f23c6ba68 : 6(24576 size) total buffers - 1(4096 size) used buffers - 60623/60629 (recycle/alloc) - 131/60628 (fetch/transfer)
-12-15 20:04:45.679 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6562968054691, lux = 32, raw_adc=12768, raw_2=771
-12-15 20:04:54.379 W/TraceLog(13817): onQueueInputBuffer(c2.qti.avc.decoder:0xb4000073da999d80) Queue jank? last 6570629 now 6571672
-12-15 20:04:57.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6574920059170, lux = 32, raw_adc=12784, raw_2=771
-12-15 20:05:00.629 D/AWARENESS_D_P_InquiryProviderCallExecMethod( 6035): invoke begin, calling pkg name: com.hihonor.awareness
-12-15 20:05:00.629 I/AWARENESS_E_D_P( 6035): regByListener rId=9b89b620-519a-4779-99dd-44d505f1bcb4,key=WifiEnhanceHomeFenceMonitor_leaveHomeFence
-12-15 20:05:00.629 W/AWARENESS_D_P_DataQueryComponentContainer( 6035): null supplier for: queryCityCode
-12-15 20:05:00.629 I/AWARENESS_D_P_InquiryProviderCallExecMethod( 6035): invoke duration is 0
-12-15 20:05:00.629 W/Intelli_Analytics_DpIQCacheHelper( 6035): inquiry value is null or invalid, refuse update cache
-12-15 20:05:00.629 I/AWARENESS_MFenceFF( 6035): c:LocationFence
-12-15 20:05:03.629 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:05:03.633 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:05:03.705 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:05:03.874 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:05:03.875 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #116: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:05:03.875 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:05:03.931 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:05:17.387 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 20:05:17.629 I/Layer   ( 1512): ~Layer layername: Surface(name=23c2d73 StatusBar)/@0x9873c2d - animation-leash of insets_animation#901 address = 0xb400007868ad11f0
-12-15 20:05:17.629 I/SurfaceFlinger( 1512): [onLayerDestroyed] [Surface(name=23c2d73 StatusBar)/@0x9873c2d - animation-leash of insets_animation#901] address:0xb400007868ad11f0 has destroyed
-12-15 20:05:18.456 D/BufferPoolAccessor2.0( 2049): bufferpool2 0xb400006f23c6ba68 : 6(24576 size) total buffers - 1(4096 size) used buffers - 62623/62629 (recycle/alloc) - 135/62628 (fetch/transfer)
-12-15 20:05:20.629 I/BLASTBufferQueue( 3457): [syncNextTransaction] mAcquireSingleBuffer:1
-12-15 20:05:23.107 D/BufferPoolAccessor2.0(13817): bufferpool2 0xb40000733a7f8ef8 : 5(40960 size) total buffers - 1(8192 size) used buffers - 62899/62909 (recycle/alloc) - 13/62885 (fetch/transfer)
-12-15 20:05:29.005 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6606294065292, lux = 32, raw_adc=12896, raw_2=771
-12-15 20:05:29.601 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:05:29.888 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:05:33.880 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:05:33.881 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:05:33.950 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:05:34.182 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:05:34.184 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #120: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:05:34.184 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:05:34.247 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:05:39.629 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6616918067688, lux = 32, raw_adc=12912, raw_2=771
-12-15 20:05:45.605 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6622894062949, lux = 32, raw_adc=12896, raw_2=771
-12-15 20:05:46.305 I/dubaid  ( 1890): [HwChrManager.cpp] notifyMsg# Receive msg Timestamp 1797383146291 simCnt 0 simId -1
-12-15 20:05:46.307 I/dubaid  ( 1890): [HwChrManager.cpp] RequestChrDataAsync# Request chr data: 1797383146291
-12-15 20:05:51.747 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6629036057688, lux = 32, raw_adc=12880, raw_2=771
-12-15 20:05:51.913 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6629202057376, lux = 32, raw_adc=12880, raw_2=771
-12-15 20:05:52.079 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6629368060761, lux = 32, raw_adc=12864, raw_2=771
-12-15 20:05:52.243 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6629534057219, lux = 32, raw_adc=12864, raw_2=771
-12-15 20:05:52.411 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6629700059459, lux = 32, raw_adc=12848, raw_2=771
-12-15 20:05:52.575 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6629866065709, lux = 32, raw_adc=12848, raw_2=771
-12-15 20:06:04.187 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:06:04.193 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:06:04.279 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:06:04.403 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:06:04.404 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #121: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:06:04.404 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:06:04.461 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:06:05.160 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:06:05.485 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:06:06.223 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:06:06.544 I/dubaid  ( 1890): [AnomalyRoutine.cpp] OnDataPollingFinished# Actual polling time: 1797383146291, expected polling time: 1797383146008
-12-15 20:06:06.558 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:06:13.711 I/sensors-hal( 1427): handle_sns_client_event:434, accel_sample(accelcal_available:0): ts=6650902802532 ns; value = [-0.025543, 0.108778, 9.796299], status=3
-12-15 20:06:25.609 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6662900068290, lux = 33, raw_adc=13200, raw_2=771
-12-15 20:06:26.109 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6663398062978, lux = 33, raw_adc=13232, raw_2=771
-12-15 20:06:29.687 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:06:30.021 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:06:34.243 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6671532062978, lux = 32, raw_adc=13056, raw_2=771
-12-15 20:06:34.406 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:06:34.408 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:06:34.475 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:06:34.607 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:06:34.608 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #125: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:06:34.608 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:06:34.662 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-12-15 20:06:35.629 I/SensorState( 3334): sensorHandle: 41, sensorName: lsm6dso Gyroscope Non-wakeup, enable: true, uid: 10235
-12-15 20:06:38.661 D/BufferPoolAccessor2.0(13817): bufferpool2 0xb40000733a874388 : 8(25067520 size) total buffers - 5(15667200 size) used buffers - 42629/42637 (recycle/alloc) - 19/42632 (fetch/transfer)
-12-15 20:06:57.750 W/TVM_AppodealInterstitial(13817): INTERSTITIAL_LOAD_FAILED
-12-15 20:06:58.645 I/sensors-hal( 1427): handle_sns_std_sensor_event:272, ambient_light_event: ts=6695934062978, lux = 33, raw_adc=13200, raw_2=771
-12-15 20:07:02.282 I/WifiNl80211Manager( 1811): rssi: -35, txBitrate: 433, rxBitrate: 433, frequency: 5745, currentTxBytes: 67762989, currentTxPackets: 239706, currentTxFailed: 0, currentRxBytes: 1663066025, currentRxPackets: 1174730
-12-15 20:07:04.610 I/LevelPlaySDK: API(13817): Db b - LevelPlayRewardedAd.isAdReady()
-12-15 20:07:04.612 I/LevelPlaySDK: API(13817): Db c - LevelPlayRewardedAd.loadAd()
-12-15 20:07:04.688 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=true levelPlayInitialized=true
-12-15 20:07:04.815 I/LevelPlaySDK: CALLBACK(13817): Eb a.onAdLoadFailed - LevelPlayRewardedAdListener.onAdLoadFailed() error: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:07:04.815 W/AdLossTracker(13817): Fallo de anuncio [levelplay_rewarded] #127: adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:07:04.815 W/TVM_LevelPlay(13817): REWARDED_LOAD_FAILED error=adUnitId: qx5mhz4mh1l9d4j5 errorCode:509, errorMessage:Mediation No fill
-12-15 20:07:04.861 I/TVM_REWARDED_UI(13817): VISIBLE=true consent=true remainingMinutes=0 ready=false loading=false levelPlayInitialized=true
-
+adb logcat -v time | grep -iE "Appodeal|Interstitial|SmartExperience|AdLoss|AdPolicy|Monetization|NovaCast"
+12-16 17:19:56.753 I/AdPolicy(13116): Nueva sesión: secuencia rewarded reiniciada a 10/30
+12-16 17:19:56.836 I/TVM_Appodeal(13116): Inicializando Appodeal 4.4.0 con Banner, Interstitial, Native y Rewarded; testMode=true
+12-16 17:19:56.848 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden method Landroid/app/ActivityThread;->currentActivityThread()Landroid/app/ActivityThread; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread;->mActivities:Landroid/util/ArrayMap; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->activityInfo:Landroid/content/pm/ActivityInfo; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->paused:Z (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->activity:Landroid/app/Activity; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.929 I/AdPolicy(13116): Beneficio recuperado correctamente. Vencimiento=1797382338469
+12-16 17:19:58.318 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/os/Build;->IS_EMULATOR:Z (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lcom/appodeal/ads/e2; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:58.325 E/Appodeal(13116):  
+12-16 17:19:58.325 E/Appodeal(13116): 
+12-16 17:19:58.325 E/Appodeal(13116): ATTENTION:
+12-16 17:19:58.325 E/Appodeal(13116): 	Adapters are not registered in you app: 
+12-16 17:19:58.325 E/Appodeal(13116): 		appodeal, bidmachine, mraid, vast.
+12-16 17:19:58.325 E/Appodeal(13116): 	Please add the dependencies for them to improve your fill rates and increase revenue.
+12-16 17:19:58.325 E/Appodeal(13116): 	If you are sure that you do not need these adapters, skip this warning.
+12-16 17:19:58.325 E/Appodeal(13116):  
+12-16 17:20:01.563 I/TVM_Appodeal(13116): APPODEAL_INIT_CALLBACK consentCanShowAds=true errors=[com.appodeal.ads.initializing.ApdInitializationError$InternalError$SdkConfigurationError]
+12-16 17:20:01.563 W/TVM_Appodeal(13116): Inicialización con advertencias: [com.appodeal.ads.initializing.ApdInitializationError$InternalError$SdkConfigurationError]
+12-16 17:20:01.577 I/TVM_Appodeal(13116): SDK inicializado; formatos Banner y Rewarded habilitados
+12-16 17:20:01.919 W/AdLossTracker(13116): Fallo de anuncio [appodeal_native] #1: No se pudo cargar
+12-16 17:20:01.919 W/TVM_Appodeal(13116): NATIVE_LOAD_FAILED
+12-16 17:20:02.620 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #2: No se pudo cargar
+12-16 17:20:02.620 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:02.620 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=60000
+12-16 17:20:02.622 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #3: No se pudo cargar
+12-16 17:20:02.625 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #4: No se pudo cargar
+12-16 17:20:02.625 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:20:03.847 D/AdLossTracker(13116): Ad cargado correctamente: levelplay_rewarded
+12-16 17:20:04.247 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=false loaded=false consent=true
+12-16 17:20:05.107 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #1: No se pudo cargar
+12-16 17:20:05.107 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=30000
+12-16 17:20:07.909 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #2: No se pudo cargar
+12-16 17:20:07.909 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:08.599 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #3: No se pudo cargar
+12-16 17:20:15.247 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #4: No se pudo cargar
+12-16 17:20:15.247 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:18.962 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #5: No se pudo cargar
+12-16 17:20:25.417 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #6: No se pudo cargar
+12-16 17:20:25.417 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:35.458 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #7: No se pudo cargar
+12-16 17:20:35.458 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:20:39.309 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #8: No se pudo cargar
+12-16 17:20:39.545 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #9: No se pudo cargar
+12-16 17:20:39.545 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:59.211 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #10: No se pudo cargar
+12-16 17:20:59.211 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:21:02.622 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:21:19.686 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #11: No se pudo cargar
+12-16 17:21:26.550 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #12: No se pudo cargar
+12-16 17:21:26.550 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:21:26.550 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=180000
+12-16 17:21:57.548 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #13: No se pudo cargar
+12-16 17:22:04.548 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #14: No se pudo cargar
+12-16 17:22:04.548 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:22:26.178 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #15: No se pudo cargar
+12-16 17:22:30.314 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:22:30.315 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:22:30.315 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:22:30.899 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:22:30.900 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:22:40.031 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #16: No se pudo cargar
+12-16 17:22:57.686 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #17: No se pudo cargar
+12-16 17:22:57.686 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:23:35.807 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #18: No se pudo cargar
+12-16 17:23:35.807 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:24:11.831 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #19: No se pudo cargar
+12-16 17:24:11.831 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:24:20.427 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #20: No se pudo cargar
+12-16 17:24:26.552 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:25:11.554 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #21: Timeout de carga sin callback
+12-16 17:25:11.554 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_CACHE_TIMEOUT
+12-16 17:25:11.554 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=180000
+12-16 17:25:53.083 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #22: No se pudo cargar
+12-16 17:25:53.083 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:26:00.880 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #23: No se pudo cargar
+12-16 17:26:36.208 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #24: No se pudo cargar
+12-16 17:26:36.208 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:27:33.415 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #25: No se pudo cargar
+12-16 17:27:33.415 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:27:41.255 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #26: No se pudo cargar
+12-16 17:28:11.559 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:28:56.562 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #27: Timeout de carga sin callback
+12-16 17:28:56.562 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_CACHE_TIMEOUT
+12-16 17:28:56.563 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=180000
+12-16 17:29:09.010 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:29:09.010 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED noFill loaded=false
+12-16 17:29:09.010 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:29:09.556 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=14454
+12-16 17:29:09.557 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:29:10.225 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:29:10.226 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:29:10.226 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:29:10.696 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=13314
+12-16 17:29:10.696 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:29:14.405 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #28: No se pudo cargar
+12-16 17:29:14.405 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:29:15.330 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:29:15.331 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:29:15.331 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:29:15.950 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=8060
+12-16 17:29:15.951 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:29:21.682 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #29: No se pudo cargar
+12-16 17:29:33.562 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #30: No se pudo cargar
+12-16 17:29:34.888 I/TVM_REWARDED_UI(13116): BUTTON_CLICK consent=true ready=true levelPlay=true appodeal=false nextMinutes=10
+12-16 17:29:36.633 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #31: No se pudo cargar
+12-16 17:29:36.634 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:30:13.256 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:30:13.256 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:13.256 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:30:13.785 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:13.786 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:30:14.545 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:30:14.545 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:14.545 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:30:15.025 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:15.026 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:30:55.563 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #32: No se pudo cargar
+12-16 17:30:55.563 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:31:02.138 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #33: No se pudo cargar
+12-16 17:31:56.563 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:32:00.345 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:32:00.345 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:32:00.345 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:32:00.895 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED noFill loaded=false
+12-16 17:32:00.895 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:32:01.462 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:32:01.462 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:32:01.462 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:32:01.958 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=13937
+12-16 17:32:01.959 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+^C
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
 
