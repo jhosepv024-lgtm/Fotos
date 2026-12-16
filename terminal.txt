@@ -1,0 +1,136 @@
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ adb logcat -c
+adb logcat -v time | grep -iE "Appodeal|Interstitial|SmartExperience|AdLoss|AdPolicy|Monetization|NovaCast"
+12-16 17:19:56.753 I/AdPolicy(13116): Nueva sesión: secuencia rewarded reiniciada a 10/30
+12-16 17:19:56.836 I/TVM_Appodeal(13116): Inicializando Appodeal 4.4.0 con Banner, Interstitial, Native y Rewarded; testMode=true
+12-16 17:19:56.848 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden method Landroid/app/ActivityThread;->currentActivityThread()Landroid/app/ActivityThread; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread;->mActivities:Landroid/util/ArrayMap; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->activityInfo:Landroid/content/pm/ActivityInfo; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->paused:Z (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.849 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/app/ActivityThread$ActivityClientRecord;->activity:Landroid/app/Activity; (runtime_flags=0, domain=platform, api=unsupported) from Lcom/appodeal/ads/context/b; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:56.929 I/AdPolicy(13116): Beneficio recuperado correctamente. Vencimiento=1797382338469
+12-16 17:19:58.318 I/mundo.tvmundial(13116): hiddenapi: Accessing hidden field Landroid/os/Build;->IS_EMULATOR:Z (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lcom/appodeal/ads/e2; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-16 17:19:58.325 E/Appodeal(13116):  
+12-16 17:19:58.325 E/Appodeal(13116): 
+12-16 17:19:58.325 E/Appodeal(13116): ATTENTION:
+12-16 17:19:58.325 E/Appodeal(13116): 	Adapters are not registered in you app: 
+12-16 17:19:58.325 E/Appodeal(13116): 		appodeal, bidmachine, mraid, vast.
+12-16 17:19:58.325 E/Appodeal(13116): 	Please add the dependencies for them to improve your fill rates and increase revenue.
+12-16 17:19:58.325 E/Appodeal(13116): 	If you are sure that you do not need these adapters, skip this warning.
+12-16 17:19:58.325 E/Appodeal(13116):  
+12-16 17:20:01.563 I/TVM_Appodeal(13116): APPODEAL_INIT_CALLBACK consentCanShowAds=true errors=[com.appodeal.ads.initializing.ApdInitializationError$InternalError$SdkConfigurationError]
+12-16 17:20:01.563 W/TVM_Appodeal(13116): Inicialización con advertencias: [com.appodeal.ads.initializing.ApdInitializationError$InternalError$SdkConfigurationError]
+12-16 17:20:01.577 I/TVM_Appodeal(13116): SDK inicializado; formatos Banner y Rewarded habilitados
+12-16 17:20:01.919 W/AdLossTracker(13116): Fallo de anuncio [appodeal_native] #1: No se pudo cargar
+12-16 17:20:01.919 W/TVM_Appodeal(13116): NATIVE_LOAD_FAILED
+12-16 17:20:02.620 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #2: No se pudo cargar
+12-16 17:20:02.620 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:02.620 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=60000
+12-16 17:20:02.622 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #3: No se pudo cargar
+12-16 17:20:02.625 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #4: No se pudo cargar
+12-16 17:20:02.625 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:20:03.847 D/AdLossTracker(13116): Ad cargado correctamente: levelplay_rewarded
+12-16 17:20:04.247 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=false loaded=false consent=true
+12-16 17:20:05.107 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #1: No se pudo cargar
+12-16 17:20:05.107 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=30000
+12-16 17:20:07.909 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #2: No se pudo cargar
+12-16 17:20:07.909 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:08.599 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #3: No se pudo cargar
+12-16 17:20:15.247 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #4: No se pudo cargar
+12-16 17:20:15.247 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:18.962 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #5: No se pudo cargar
+12-16 17:20:25.417 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #6: No se pudo cargar
+12-16 17:20:25.417 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:35.458 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #7: No se pudo cargar
+12-16 17:20:35.458 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:20:39.309 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #8: No se pudo cargar
+12-16 17:20:39.545 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #9: No se pudo cargar
+12-16 17:20:39.545 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:20:59.211 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #10: No se pudo cargar
+12-16 17:20:59.211 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:21:02.622 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:21:19.686 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #11: No se pudo cargar
+12-16 17:21:26.550 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #12: No se pudo cargar
+12-16 17:21:26.550 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:21:26.550 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=180000
+12-16 17:21:57.548 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #13: No se pudo cargar
+12-16 17:22:04.548 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #14: No se pudo cargar
+12-16 17:22:04.548 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:22:26.178 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #15: No se pudo cargar
+12-16 17:22:30.314 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:22:30.315 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:22:30.315 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:22:30.899 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:22:30.900 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:22:40.031 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #16: No se pudo cargar
+12-16 17:22:57.686 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #17: No se pudo cargar
+12-16 17:22:57.686 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:23:35.807 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #18: No se pudo cargar
+12-16 17:23:35.807 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:24:11.831 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #19: No se pudo cargar
+12-16 17:24:11.831 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:24:20.427 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #20: No se pudo cargar
+12-16 17:24:26.552 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:25:11.554 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #21: Timeout de carga sin callback
+12-16 17:25:11.554 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_CACHE_TIMEOUT
+12-16 17:25:11.554 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=180000
+12-16 17:25:53.083 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #22: No se pudo cargar
+12-16 17:25:53.083 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:26:00.880 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #23: No se pudo cargar
+12-16 17:26:36.208 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #24: No se pudo cargar
+12-16 17:26:36.208 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:27:33.415 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #25: No se pudo cargar
+12-16 17:27:33.415 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:27:41.255 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #26: No se pudo cargar
+12-16 17:28:11.559 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:28:56.562 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #27: Timeout de carga sin callback
+12-16 17:28:56.562 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_CACHE_TIMEOUT
+12-16 17:28:56.563 I/TVM_AppodealInterstitial(13116): INTERSTITIAL_RETRY_SCHEDULED delayMs=180000
+12-16 17:29:09.010 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:29:09.010 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED noFill loaded=false
+12-16 17:29:09.010 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:29:09.556 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=14454
+12-16 17:29:09.557 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:29:10.225 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:29:10.226 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:29:10.226 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:29:10.696 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=13314
+12-16 17:29:10.696 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:29:14.405 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #28: No se pudo cargar
+12-16 17:29:14.405 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:29:15.330 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:29:15.331 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:29:15.331 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:29:15.950 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=8060
+12-16 17:29:15.951 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:29:21.682 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #29: No se pudo cargar
+12-16 17:29:33.562 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #30: No se pudo cargar
+12-16 17:29:34.888 I/TVM_REWARDED_UI(13116): BUTTON_CLICK consent=true ready=true levelPlay=true appodeal=false nextMinutes=10
+12-16 17:29:36.633 W/AdLossTracker(13116): Fallo de anuncio [appodeal_rewarded] #31: No se pudo cargar
+12-16 17:29:36.634 I/TVM_AppodealRewarded(13116): REWARDED_RETRY_SCHEDULED delayMs=180000
+12-16 17:30:13.256 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:30:13.256 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:13.256 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:30:13.785 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:13.786 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:30:14.545 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:30:14.545 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:14.545 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:30:15.025 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:30:15.026 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:30:55.563 W/AdLossTracker(13116): Fallo de anuncio [appodeal_interstitial] #32: No se pudo cargar
+12-16 17:30:55.563 W/TVM_AppodealInterstitial(13116): INTERSTITIAL_LOAD_FAILED
+12-16 17:31:02.138 W/AdLossTracker(13116): Fallo de anuncio [appodeal_banner] #33: No se pudo cargar
+12-16 17:31:56.563 I/TVM_AppodealInterstitial(13116): CACHE_REQUEST force=true loaded=false consent=true
+12-16 17:32:00.345 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:32:00.345 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:32:00.345 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:32:00.895 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED noFill loaded=false
+12-16 17:32:00.895 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+12-16 17:32:01.462 I/TVM_AppodealInterstitial(13116): PLAYER_USER_PAUSE loaded=false
+12-16 17:32:01.462 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED policyBlocked loaded=false
+12-16 17:32:01.462 I/TVM_AppodealInterstitial(13116): PLAYER_PAUSE_AD_REQUEST accepted=false
+12-16 17:32:01.958 D/TVM_AppodealInterstitial(13116): SHOW_SKIPPED attemptCooldown remainingMs=13937
+12-16 17:32:01.959 I/TVM_AppodealInterstitial(13116): PLAYER_RESUME_AD_REQUEST accepted=false loaded=false
+^C
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
+
