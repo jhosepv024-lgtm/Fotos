@@ -1,0 +1,741 @@
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ cd ~/AndroidStudioProjects/tvmundial-appodeal
+
+echo "========== 1. APPODEAL ADS MANAGER =========="
+sed -n '1,240p' app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt
+
+echo ""
+echo "========== 2. VERSIONES DE ANDROID Y KOTLIN =========="
+sed -n '1,180p' build.gradle.kts
+sed -n '1,140p' gradle/libs.versions.toml 2>/dev/null
+
+echo ""
+echo "========== 3. MANIFEST DE PUBLICIDAD =========="
+grep -nEi \
+"application|activity|provider|meta-data|permission|appodeal|unity|admob|ads" \
+app/src/main/AndroidManifest.xml
+
+echo ""
+echo "========== 4. CONFIGURACION DE TEST Y FORMATOS =========="
+grep -RniE \
+"setTesting|setLogLevel|initialize\\(|INTERSTITIAL|REWARDED_VIDEO|NATIVE|BANNER|onInitializationFinished|SdkConfigurationError|Adapters are not registered" \
+app/src/main/java/com/jose007/tvmundo/tvmundial \
+--include="*.kt"
+
+echo ""
+echo "========== 5. ESTADO DE LA RAMA =========="
+git status -sb
+========== 1. APPODEAL ADS MANAGER ==========
+package com.jose007.tvmundo.tvmundial
+
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.appodeal.ads.Appodeal
+import com.appodeal.ads.NativeCallbacks
+import com.appodeal.ads.RewardedVideoCallbacks
+import com.appodeal.ads.NativeAd
+
+object AppodealAds {
+    private const val TAG = "TVM_Appodeal"
+    var isInitialized by mutableStateOf(false)
+        private set
+    var isInitializing by mutableStateOf(false)
+        private set
+    var nativeAdsRevision by mutableStateOf(0)
+        private set
+    private val pendingCallbacks = mutableListOf<() -> Unit>()
+
+    fun initialize(activity: Activity, onReady: () -> Unit = {}) {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            Handler(Looper.getMainLooper()).post { initialize(activity, onReady) }
+            return
+        }
+        if (isInitialized) {
+            onReady()
+            return
+        }
+        pendingCallbacks += onReady
+        if (isInitializing) return
+        val appKey = BuildConfig.APPODEAL_APP_KEY
+        if (appKey.isBlank()) {
+            isInitializing = false
+            Log.e(TAG, "Application Key ausente")
+            return
+        }
+        isInitializing = true
+        // Los builds debug usan creatividades de prueba; release nunca activa test mode.
+        Appodeal.setTesting(BuildConfig.DEBUG)
+        // Rewarded usa caché manual para controlar reintentos y estados de UI.
+        // Banner, interstitial y native usan la caché automática del SDK.
+        Appodeal.setAutoCache(Appodeal.REWARDED_VIDEO, false)
+        Appodeal.setNativeCallbacks(object : NativeCallbacks {
+            override fun onNativeLoaded() {
+                nativeAdsRevision++
+                AdLossTracker.recordLoaded("appodeal_native")
+                Log.i(TAG, "NATIVE_LOADED available=${Appodeal.getAvailableNativeAdsCount()}")
+            }
+            override fun onNativeFailedToLoad() {
+                AdLossTracker.recordFailed("appodeal_native", "No se pudo cargar")
+                Log.w(TAG, "NATIVE_LOAD_FAILED")
+            }
+            override fun onNativeShown(nativeAd: NativeAd?) {
+                AdLossTracker.recordShown("appodeal_native")
+                Log.i(TAG, "NATIVE_SHOWN")
+            }
+            override fun onNativeShowFailed(nativeAd: NativeAd?) {
+                AdLossTracker.recordFailed("appodeal_native", "Falló la visualización")
+                Log.w(TAG, "NATIVE_SHOW_FAILED")
+            }
+            override fun onNativeClicked(nativeAd: NativeAd?) {
+                Log.i(TAG, "NATIVE_CLICKED")
+            }
+            override fun onNativeExpired() {
+                nativeAdsRevision++
+                Log.w(TAG, "NATIVE_EXPIRED")
+            }
+        })
+        Log.i(TAG, "Inicializando Appodeal 4.4.0 con Banner, Interstitial, Native y Rewarded; testMode=${BuildConfig.DEBUG}")
+        Appodeal.initialize(
+            activity,
+            appKey,
+            Appodeal.BANNER or
+                Appodeal.INTERSTITIAL or
+                Appodeal.NATIVE or
+                Appodeal.REWARDED_VIDEO
+        ) { errors ->
+            isInitializing = false
+            isInitialized = true
+            // Nunca conceder consentimiento desde la app. Leer el estado real
+            // que Stack Consent Manager resolvió y almacenó.
+            val canServeAds = AdsConsentManager.refreshConsentState()
+            Log.i(TAG, "APPODEAL_INIT_CALLBACK consentCanShowAds=$canServeAds errors=$errors")
+            if (!errors.isNullOrEmpty()) {
+                Log.w(TAG, "Inicialización con advertencias: $errors")
+            } else {
+                Log.i(TAG, "APPODEAL_INIT_SUCCESS")
+            }
+            val callbacks = pendingCallbacks.toList()
+            pendingCallbacks.clear()
+            callbacks.forEach { callback ->
+                runCatching(callback).onFailure {
+                    Log.e(TAG, "Error en callback de Appodeal", it)
+                }
+            }
+        }
+    }
+}
+
+/** Rewarded: la recompensa solo se concede en onRewardedVideoFinished. */
+class AppodealRewardedAdManager(context: Context) {
+    private val appContext = context.applicationContext
+    private val hostActivity: Activity? = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
+        .filterIsInstance<Activity>()
+        .firstOrNull()
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    var isLoading by mutableStateOf(false)
+        private set
+    var isReady by mutableStateOf(false)
+        private set
+    var statusText by mutableStateOf("Preparando anuncios…")
+        private set
+
+    private var lastLoadAttemptAt = 0L
+    private var loadTimeoutRunnable: Runnable? = null
+    private var retryRunnable: Runnable? = null
+    private var pendingReward: (() -> Unit)? = null
+    private var pendingClosed: (() -> Unit)? = null
+    private var pendingUnavailable: (() -> Unit)? = null
+    private var rewardDelivered = false
+    private var windowState: AdUiGuard.WindowState? = null
+    private var lastActivity: androidx.activity.ComponentActivity? = null
+
+    init {
+        Appodeal.setRewardedVideoCallbacks(object : RewardedVideoCallbacks {
+            override fun onRewardedVideoLoaded(isPrecache: Boolean) {
+                loadTimeoutRunnable?.let(mainHandler::removeCallbacks)
+                loadTimeoutRunnable = null
+                retryRunnable?.let(mainHandler::removeCallbacks)
+                retryRunnable = null
+                isLoading = false
+                isReady = true
+                statusText = "Anuncio listo"
+                AdLossTracker.recordLoaded("appodeal_rewarded")
+                Log.i("TVM_AppodealRewarded", "REWARDED_LOADED precache=$isPrecache")
+            }
+            override fun onRewardedVideoFailedToLoad() {
+                loadTimeoutRunnable?.let(mainHandler::removeCallbacks)
+                loadTimeoutRunnable = null
+                isLoading = false
+                isReady = false
+                statusText = "No disponible, reintentando pronto"
+                AdLossTracker.recordFailed("appodeal_rewarded", "No se pudo cargar")
+                scheduleRetry()
+            }
+            override fun onRewardedVideoShown() {
+                AdPlaybackGuard.pauseForAd()
+                AdLossTracker.recordShown("appodeal_rewarded")
+                AdPolicy.markShown()
+                statusText = "Anuncio en reproducción"
+            }
+            override fun onRewardedVideoShowFailed() {
+                Log.w("TVM_AppodealRewarded", "REWARDED_SHOW_FAILED")
+                cleanupAfterShow()
+                pendingUnavailable?.invoke()
+                pendingClosed?.invoke()
+                clearPending()
+                statusText = "No se pudo mostrar"
+                load(force = true)
+            }
+            override fun onRewardedVideoClicked() = Unit
+            override fun onRewardedVideoFinished(amount: Double, currency: String) {
+                if (!rewardDelivered) {
+                    rewardDelivered = true
+                    Log.i("TVM_AppodealRewarded", "REWARDED_FINISHED amount=$amount currency=$currency")
+                    pendingReward?.invoke()
+                }
+            }
+            override fun onRewardedVideoClosed(finished: Boolean) {
+                Log.i("TVM_AppodealRewarded", "REWARDED_CLOSED finished=$finished")
+                cleanupAfterShow()
+                pendingClosed?.invoke()
+                clearPending()
+                statusText = "Preparando próximo anuncio…"
+                load(force = true)
+            }
+            override fun onRewardedVideoExpired() {
+                isReady = false
+                statusText = "Anuncio vencido"
+                Log.w("TVM_AppodealRewarded", "REWARDED_EXPIRED")
+            }
+        })
+    }
+
+    fun load(force: Boolean = false) {
+        if (!AdPolicy.canLoadAds() || !AppodealAds.isInitialized) return
+        if (force) {
+            retryRunnable?.let(mainHandler::removeCallbacks)
+            retryRunnable = null
+        }
+        if (!Appodeal.isInitialized(Appodeal.REWARDED_VIDEO)) {
+            isLoading = false
+            isReady = false
+            statusText = "Formato recompensado no inicializado"
+            Log.e("TVM_AppodealRewarded", "REWARDED_NOT_INITIALIZED")
+            return
+        }
+        if (Appodeal.isLoaded(Appodeal.REWARDED_VIDEO)) {
+            loadTimeoutRunnable?.let(mainHandler::removeCallbacks)
+            loadTimeoutRunnable = null
+            isReady = true
+            isLoading = false
+            statusText = "Anuncio listo"
+            return
+        }
+        if (isLoading) return
+        val activity = hostActivity ?: lastActivity
+        if (activity == null || activity.isFinishing || activity.isDestroyed) {
+            isLoading = false
+            statusText = "Esperando una pantalla activa"
+            Log.w("TVM_AppodealRewarded", "CACHE_SKIPPED no hay Activity válida")
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (!force && now - lastLoadAttemptAt < 20_000L) return
+        lastLoadAttemptAt = now
+        isLoading = true
+        isReady = false
+        statusText = "Cargando anuncio…"
+        loadTimeoutRunnable?.let(mainHandler::removeCallbacks)
+        val timeout = Runnable {
+            if (isLoading && !Appodeal.isLoaded(Appodeal.REWARDED_VIDEO)) {
+                isLoading = false
+                isReady = false
+                statusText = "Tiempo de espera agotado; reintentando"
+                AdLossTracker.recordFailed("appodeal_rewarded", "Timeout de carga sin callback")
+                Log.w("TVM_AppodealRewarded", "REWARDED_LOAD_TIMEOUT")
+                scheduleRetry()
+            }
+        }
+        loadTimeoutRunnable = timeout
+        mainHandler.postDelayed(timeout, 45_000L)
+
+========== 2. VERSIONES DE ANDROID Y KOTLIN ==========
+plugins {
+
+    id("com.android.application") version "8.11.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.2.21" apply false
+    id("org.jetbrains.kotlin.kapt") version "2.2.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.2.21" apply false
+    id("com.google.devtools.ksp") version "2.2.21-2.0.5" apply false
+    // Dagger 2.58 conserva compatibilidad con AGP 8.x; 2.59+ requiere AGP 9.
+    id("com.google.dagger.hilt.android") version "2.58" apply false
+
+    id("com.google.gms.google-services") version "4.4.2" apply false
+[versions]
+agp = "8.11.1"
+kotlin = "2.2.21"
+coreKtx = "1.18.0"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+lifecycleRuntimeKtx = "2.10.0"
+activityCompose = "1.13.0"
+composeBom = "2024.09.00"
+playServicesAdsApi = "25.5.0"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+play-services-ads-api = { group = "com.google.android.gms", name = "play-services-ads-api", version.ref = "playServicesAdsApi" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+
+
+========== 3. MANIFEST DE PUBLICIDAD ==========
+6:    <uses-permission android:name="android.permission.INTERNET"/>
+7:    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+8:    <!-- Advertising ID permission required by supported mediation SDKs on Android 13+. -->
+9:    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+10:    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+11:    <!-- No location permissions are requested for advertising. -->
+12:    <uses-permission
+13:        android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove"/>
+14:    <uses-permission
+15:        android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"/>
+16:    <application
+31:        <meta-data
+32:            android:name="com.startapp.sdk.APPLICATION_ID"
+34:        <activity
+35:            android:name=".MainActivity"
+44:        </activity>
+45:    </application>
+
+========== 4. CONFIGURACION DE TEST Y FORMATOS ==========
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:9:import com.unity3d.mediation.banner.LevelPlayBannerAdView
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:10:import com.unity3d.mediation.banner.LevelPlayBannerAdViewListener
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:23:import com.appodeal.ads.nativead.NativeAdViewContentStream
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:271:fun BannerAd() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:285:    // esperar un margen razonable y pasar al banner alternativo de Appodeal.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:286:    // El timeout solo afecta al banner de Ajustes; no modifica interstitial ni rewarded.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:291:            BuildConfig.LEVELPLAY_BANNER_AD_UNIT_ID.isNotBlank() &&
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:298:                Log.w("TVM_LevelPlayBanner", "BANNER_LOAD_TIMEOUT; switching to Appodeal fallback")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:310:    // LevelPlay tiene prioridad para el espacio de banner. Appodeal solo se
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:315:        BuildConfig.LEVELPLAY_BANNER_AD_UNIT_ID.isNotBlank()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:318:        var bannerView by remember(activity) { mutableStateOf<LevelPlayBannerAdView?>(null) }
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:322:                val config = LevelPlayBannerAdView.Config.Builder()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:323:                    .setAdSize(LevelPlayAdSize.BANNER)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:325:                LevelPlayBannerAdView(
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:327:                    BuildConfig.LEVELPLAY_BANNER_AD_UNIT_ID,
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:330:                    view.setBannerListener(object : LevelPlayBannerAdViewListener {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:334:                            Log.i("TVM_LevelPlayBanner", "BANNER_LOADED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:335:                            // Evitar que un banner anterior de Appodeal permanezca visible.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:336:                            Appodeal.hide(activity, Appodeal.BANNER)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:342:                            Log.w("TVM_LevelPlayBanner", "BANNER_LOAD_FAILED error=$error; using Appodeal fallback")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:346:                            Log.i("TVM_LevelPlayBanner", "BANNER_DISPLAYED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:351:                            Log.w("TVM_LevelPlayBanner", "BANNER_DISPLAY_FAILED error=$error")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:359:                    bannerView = view
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:368:        DisposableEffect(bannerView) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:370:                bannerView?.destroy()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:371:                bannerView = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:376:        // No usar el fallback BANNER_BOTTOM de Appodeal:
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:378:        // de Inicio. Si LevelPlay no tiene inventario, no mostramos banner.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:380:            Appodeal.hide(activity, Appodeal.BANNER)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:387: * Reusable native ad card for the main app views. Appodeal's template renders
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:392:fun NativeAdCard(placementName: String = "native_default") {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:396:        Appodeal.isInitialized(Appodeal.NATIVE)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:400:    // SDK reports a fresh native creative; no polling loop or repeated cache calls.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:401:    val nativeAdsRevision = AppodealAds.nativeAdsRevision
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:402:    if (!Appodeal.isLoaded(Appodeal.NATIVE)) return
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:404:    var nativeView by remember(activity, placementName) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:405:        mutableStateOf<NativeAdViewContentStream?>(null)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:408:    LaunchedEffect(nativeAdsRevision) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:409:        Log.d("TVM_AppodealNative", "NATIVE_REFRESH revision=$nativeAdsRevision")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:414:            NativeAdViewContentStream(context).also { nativeView = it }
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:417:            if (!registered && Appodeal.isLoaded(Appodeal.NATIVE)) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:418:                val ad = runCatching { Appodeal.getNativeAds(1).firstOrNull() }
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:420:                        Log.e("TVM_AppodealNative", "NATIVE_FETCH_FAILED", it)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:426:                            Log.e("TVM_AppodealNative", "NATIVE_REGISTER_FAILED", it)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:429:                    Log.i("TVM_AppodealNative", "NATIVE_REGISTERED=$registered placement=$placementName")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:442:            nativeView?.destroy()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt:443:            nativeView = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:52:import com.jose007.tvmundo.tvmundial.ui.ads.NativeAdCard
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:53:import com.jose007.tvmundo.tvmundial.ui.ads.BannerAd
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:260:    showBannerAds: Boolean = false,
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:302:                        // nunca se retrasa ni se condiciona a un anuncio interstitial.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:318:                        // La recomendación abre el canal inmediatamente, sin interstitial.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:459:        item(key = "home_native_ad") {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:472:                NativeAdCard()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:476:        item(key = "home_bottom_banner") {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:477:            // Banner estándar compacto, solo después de recorrer el contenido.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:478:            BannerAd()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:493:    showBannerAds: Boolean = false,
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:569:            // Evita duplicar Native + Banner en la misma pantalla.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ui/home/HomeComponents.kt:681:                        // No muestran ni precargan interstitials al seleccionar un canal.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:11:import com.appodeal.ads.InterstitialCallbacks
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:14: * Interstitials solo se muestran en una pausa natural iniciada por el usuario.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:42:        Appodeal.setInterstitialCallbacks(object : InterstitialCallbacks {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:43:            override fun onInterstitialLoaded(isPrecache: Boolean) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:47:                AdLossTracker.recordLoaded("appodeal_interstitial")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:48:                Log.i("TVM_AppodealInterstitial", "INTERSTITIAL_LOADED precache=$isPrecache")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:51:            override fun onInterstitialFailedToLoad() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:53:                AdLossTracker.recordFailed("appodeal_interstitial", "No se pudo cargar")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:54:                Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_LOAD_FAILED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:58:            override fun onInterstitialShown() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:59:                AdLossTracker.recordShown("appodeal_interstitial")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:61:                AdPolicy.markInterstitialShown()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:63:                Log.i("TVM_AppodealInterstitial", "INTERSTITIAL_SHOWN")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:66:            override fun onInterstitialShowFailed() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:67:                AdLossTracker.recordFailed("appodeal_interstitial", "Falló la visualización")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:68:                Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_SHOW_FAILED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:79:            override fun onInterstitialClicked() = Unit
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:81:            override fun onInterstitialClosed() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:82:                Log.i("TVM_AppodealInterstitial", "INTERSTITIAL_CLOSED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:90:            override fun onInterstitialExpired() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:91:                AdLossTracker.recordFailed("appodeal_interstitial", "Anuncio vencido")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:92:                Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_EXPIRED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:100:            Appodeal.isInitialized(Appodeal.INTERSTITIAL) &&
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:101:            Appodeal.isLoaded(Appodeal.INTERSTITIAL)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:103:    fun isLoaded(): Boolean = isAppodealLoaded() || LevelPlayAds.interstitialReady
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:106:     * Mantiene inventario interstitial preparado cuando el consentimiento permite
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:113:        LevelPlayAds.loadInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:115:        if (!Appodeal.isInitialized(Appodeal.INTERSTITIAL)) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:116:            Log.w("TVM_AppodealInterstitial", "CACHE_SKIPPED formatNotInitialized")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:127:            AdLossTracker.recordFailed("appodeal_interstitial", "Timeout de carga sin callback")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:128:            Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_CACHE_TIMEOUT")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:141:            Log.d("TVM_AppodealInterstitial", "CACHE_SKIPPED noValidActivity")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:148:            "TVM_AppodealInterstitial",
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:155:                AdLossTracker.recordFailed("appodeal_interstitial", "Timeout de carga sin callback")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:156:                Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_CACHE_TIMEOUT")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:163:            Appodeal.cache(host, Appodeal.INTERSTITIAL)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:167:                "appodeal_interstitial",
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:170:            Log.e("TVM_AppodealInterstitial", "INTERSTITIAL_CACHE_EXCEPTION", error)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:190:        Log.i("TVM_AppodealInterstitial", "INTERSTITIAL_RETRY_SCHEDULED delayMs=$delayMs")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:202:            AdPolicy.shouldShowResumeInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:208:                "TVM_InterstitialRouter",
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:209:                "SHOW_SKIPPED policyBlocked appodealLoaded=${isAppodealLoaded()} levelPlayLoaded=${LevelPlayAds.interstitialReady}"
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:215:            Log.d("TVM_InterstitialRouter", "SHOW_SKIPPED adAlreadyInProgress")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:220:        val levelPlayReady = LevelPlayAds.interstitialReady
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:222:            Log.d("TVM_InterstitialRouter", "SHOW_SKIPPED noFill appodeal=false levelPlay=false")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:230:                "TVM_InterstitialRouter",
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:244:            "TVM_InterstitialRouter",
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:258:            val accepted = LevelPlayAds.showInterstitial(
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:267:                    Log.w("TVM_InterstitialRouter", "LEVELPLAY_DISPLAY_FAILED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:315:            Appodeal.show(host, Appodeal.INTERSTITIAL)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:317:            Log.e("TVM_AppodealInterstitial", "INTERSTITIAL_SHOW_EXCEPTION", it)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:327:            AdLossTracker.recordFailed("appodeal_interstitial", "El SDK rechazó la solicitud de visualización")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:328:            Log.w("TVM_InterstitialRouter", "APPODEAL_SHOW_REJECTED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:342:        if (!LevelPlayAds.interstitialReady || showInProgress || host.isFinishing || host.isDestroyed) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:346:        val accepted = LevelPlayAds.showInterstitial(
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt:355:                Log.w("TVM_InterstitialRouter", "LEVELPLAY_FALLBACK_DISPLAY_FAILED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:427:    // 🎯 INTERSTITIAL (ANTI-SPAM ESPECÍFICO)
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:428:    private var lastInterstitialShownTime = 0L
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:429:    private var firstSessionInterstitialShown = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:430:    private var channelSwitchCountAtLastInterstitial = 0
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:432:    fun markInterstitialShown() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:433:        lastInterstitialShownTime = System.currentTimeMillis()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:434:        firstSessionInterstitialShown = true
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:435:        channelSwitchCountAtLastInterstitial = channelSwitchCount
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:443:     * Interstitials temporalmente desactivados para proteger la navegación.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:453:        // Evitar interstitials demasiado frecuentes.
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:455:        val interstitialReadyByTime =
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:456:            lastInterstitialShownTime == 0L ||
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:457:            now - lastInterstitialShownTime >= 8 * 60_000L
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:459:        if (!interstitialReadyByTime) return false
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:463:        return SmartExperiencePolicy.allowInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:466:    /** Política de interstitial al reanudar manualmente; conserva consentimiento,
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:468:    fun shouldShowResumeInterstitial(): Boolean {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:473:        val interstitialReadyByTime =
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:474:            lastInterstitialShownTime == 0L ||
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:475:                now - lastInterstitialShownTime >= 8 * 60_000L
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:477:        return interstitialReadyByTime && SmartExperiencePolicy.allowResumeInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:491:        val interstitialReadyByTime = now - lastInterstitialShownTime > 8 * 60_000L
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:493:        return awayLongEnough && interstitialReadyByTime
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:598:        firstSessionInterstitialShown = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:609:        lastInterstitialShownTime = 0L
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:625:    fun initialize(context: Context) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt:689:    fun shouldThrottleBannerReload(): Boolean {
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/performance/AppPerformanceMonitor.kt:43:        val message = "$severity operation=$operation durationMs=$durationMs thresholdMs=$warnMs ratio=${"%.2f".format(durationMs.toDouble() / warnMs.coerceAtLeast(1))} memoryMb=${usedMemoryMb()} nativeHeapMb=${nativeHeapMb()} mainThread=$main thread=$thread${if (detail.isBlank()) "" else " detail=$detail"}"
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/performance/AppPerformanceMonitor.kt:59:        runCatching { Log.d(TAG, "CHECKPOINT name=$name uptimeMs=${(System.nanoTime() / 1_000_000L)} memoryMb=${usedMemoryMb()} nativeHeapMb=${nativeHeapMb()} mainThread=${Looper.myLooper() == Looper.getMainLooper()}${if (detail.isBlank()) "" else " detail=$detail"}") }
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/performance/AppPerformanceMonitor.kt:63:        runCatching { Log.i(REPORT_TAG, "REPORT_BEGIN stage=$stage memoryMb=${usedMemoryMb()} nativeHeapMb=${nativeHeapMb()} operations=${samples.size}") }
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/performance/AppPerformanceMonitor.kt:80:    fun nativeHeapMb(): Long = runCatching { Debug.getNativeHeapAllocatedSize() / MB }.getOrDefault(0L)
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:171:    @Query("UPDATE channels SET origin = 'NATIVE' WHERE normalizedUrl IN (:urls) AND origin = 'BOTH'")
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:172:    suspend fun detachServerOriginForNativeUrls(urls: List<String>)
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:208:    @Query("SELECT COUNT(*) FROM channels WHERE origin IN ('NATIVE','BOTH')")
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:209:    suspend fun nativeOriginCount(): Int
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:211:    @Query("SELECT normalizedUrl FROM channels WHERE origin IN ('NATIVE','BOTH')")
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:212:    suspend fun nativeOriginUrls(): List<String>
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:223:    /** Migración a servidor estático: preserva el componente NATIVE de registros BOTH. */
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:224:    @Query("UPDATE channels SET origin = 'NATIVE' WHERE origin = 'BOTH'")
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/database/dao/ChannelDao.kt:225:    suspend fun convertBothToNative()
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:24:    enum class CatalogOrigin { NATIVE, FIREBASE, SERVER, EXTERNAL }
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:124:        // Eliminaciones: si una URL también pertenece al catálogo NATIVE, sólo se
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:128:            dao.detachServerOriginForNativeUrls(urls)
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:144:                dao.detachServerOriginForNativeUrls(listOf(oldNorm))
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:409:    suspend fun nativeOriginUrls(): Set<String> = withContext(Dispatchers.IO) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:410:        runCatching { dao.nativeOriginUrls().map(::normalizeUrl).toSet() }
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:433:        existing == "NATIVE" && incoming in setOf("FIREBASE", "SERVER") -> "BOTH"
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:434:        incoming == "NATIVE" && existing in setOf("FIREBASE", "SERVER") -> "BOTH"
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:442:     * heredadas y conserva el catálogo NATIVE. Los registros BOTH se degradan a NATIVE.
+app/src/main/java/com/jose007/tvmundo/tvmundial/core/migration/LegacyCatalogRoomBridge.kt:447:            dao.convertBothToNative()
+app/src/main/java/com/jose007/tvmundo/tvmundial/SmartExperiencePolicy.kt:67:    fun allowInterstitial(): Boolean {
+app/src/main/java/com/jose007/tvmundo/tvmundial/SmartExperiencePolicy.kt:90:    fun allowResumeInterstitial(): Boolean {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:13:import com.appodeal.ads.NativeCallbacks
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:15:import com.appodeal.ads.NativeAd
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:23:    var nativeAdsRevision by mutableStateOf(0)
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:27:    fun initialize(activity: Activity, onReady: () -> Unit = {}) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:29:            Handler(Looper.getMainLooper()).post { initialize(activity, onReady) }
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:46:        Appodeal.setTesting(BuildConfig.DEBUG)
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:48:        // Banner, interstitial y native usan la caché automática del SDK.
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:49:        Appodeal.setAutoCache(Appodeal.REWARDED_VIDEO, false)
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:50:        Appodeal.setNativeCallbacks(object : NativeCallbacks {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:51:            override fun onNativeLoaded() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:52:                nativeAdsRevision++
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:53:                AdLossTracker.recordLoaded("appodeal_native")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:54:                Log.i(TAG, "NATIVE_LOADED available=${Appodeal.getAvailableNativeAdsCount()}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:56:            override fun onNativeFailedToLoad() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:57:                AdLossTracker.recordFailed("appodeal_native", "No se pudo cargar")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:58:                Log.w(TAG, "NATIVE_LOAD_FAILED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:60:            override fun onNativeShown(nativeAd: NativeAd?) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:61:                AdLossTracker.recordShown("appodeal_native")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:62:                Log.i(TAG, "NATIVE_SHOWN")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:64:            override fun onNativeShowFailed(nativeAd: NativeAd?) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:65:                AdLossTracker.recordFailed("appodeal_native", "Falló la visualización")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:66:                Log.w(TAG, "NATIVE_SHOW_FAILED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:68:            override fun onNativeClicked(nativeAd: NativeAd?) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:69:                Log.i(TAG, "NATIVE_CLICKED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:71:            override fun onNativeExpired() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:72:                nativeAdsRevision++
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:73:                Log.w(TAG, "NATIVE_EXPIRED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:76:        Log.i(TAG, "Inicializando Appodeal 4.4.0 con Banner, Interstitial, Native y Rewarded; testMode=${BuildConfig.DEBUG}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:77:        Appodeal.initialize(
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:80:            Appodeal.BANNER or
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:81:                Appodeal.INTERSTITIAL or
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:82:                Appodeal.NATIVE or
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:83:                Appodeal.REWARDED_VIDEO
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:199:        if (!Appodeal.isInitialized(Appodeal.REWARDED_VIDEO)) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:206:        if (Appodeal.isLoaded(Appodeal.REWARDED_VIDEO)) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:230:            if (isLoading && !Appodeal.isLoaded(Appodeal.REWARDED_VIDEO)) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:242:            Appodeal.cache(activity, Appodeal.REWARDED_VIDEO)
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:266:        if (!AdPolicy.canShowRewarded() || !Appodeal.isLoaded(Appodeal.REWARDED_VIDEO)) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt:278:        val accepted = Appodeal.show(act, Appodeal.REWARDED_VIDEO)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:22:import com.unity3d.mediation.interstitial.LevelPlayInterstitialAd
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:23:import com.unity3d.mediation.interstitial.LevelPlayInterstitialAdListener
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:51:    var interstitialReady by mutableStateOf(false)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:53:    var interstitialLoading by mutableStateOf(false)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:55:    private var interstitialShowing = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:56:    private var interstitialAd: LevelPlayInterstitialAd? = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:57:    private var interstitialActivity: ComponentActivity? = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:58:    private var interstitialWindowState: AdUiGuard.WindowState? = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:59:    private var pendingInterstitialClosed: (() -> Unit)? = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:60:    private var pendingInterstitialUnavailable: (() -> Unit)? = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:61:    private var interstitialReloadRunnable: Runnable? = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:62:    private var interstitialRetryAttempt = 0
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:79:    fun initialize(context: Context) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:81:            mainHandler.post { initialize(context) }
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:105:                createInterstitialAd()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:120:    private fun createInterstitialAd() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:121:        if (interstitialAd != null) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:122:            loadInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:125:        val adUnitId = BuildConfig.LEVELPLAY_INTERSTITIAL_AD_UNIT_ID
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:127:            Log.e(TAG, "INTERSTITIAL_CREATE_SKIPPED missing_ad_unit_id")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:131:        val ad = LevelPlayInterstitialAd(adUnitId)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:132:        interstitialAd = ad
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:133:        ad.setListener(object : LevelPlayInterstitialAdListener {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:135:                interstitialLoading = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:136:                interstitialReady = true
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:137:                interstitialRetryAttempt = 0
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:138:                interstitialReloadRunnable?.let(mainHandler::removeCallbacks)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:139:                interstitialReloadRunnable = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:140:                AdLossTracker.recordLoaded("levelplay_interstitial")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:141:                Log.i(TAG, "INTERSTITIAL_LOADED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:145:                interstitialLoading = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:146:                interstitialReady = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:147:                AdLossTracker.recordFailed("levelplay_interstitial", error.toString())
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:148:                Log.w(TAG, "INTERSTITIAL_LOAD_FAILED error=$error")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:149:                scheduleInterstitialRetry()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:153:                interstitialShowing = true
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:154:                interstitialReady = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:155:                AdLossTracker.recordShown("levelplay_interstitial")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:157:                AdPolicy.markInterstitialShown()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:159:                Log.i(TAG, "INTERSTITIAL_DISPLAYED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:163:                interstitialShowing = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:164:                interstitialReady = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:165:                AdLossTracker.recordFailed("levelplay_interstitial", error.toString())
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:166:                Log.w(TAG, "INTERSTITIAL_DISPLAY_FAILED error=$error")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:167:                val unavailable = pendingInterstitialUnavailable
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:168:                restoreInterstitialAfterAd(resumePlayback = unavailable == null)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:169:                clearInterstitialCallbacks()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:171:                scheduleInterstitialReload()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:175:                Log.i(TAG, "INTERSTITIAL_CLOSED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:176:                interstitialShowing = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:179:                restoreInterstitialAfterAd(forceResumePlayback = true)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:180:                val closed = pendingInterstitialClosed
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:181:                clearInterstitialCallbacks()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:183:                scheduleInterstitialReload()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:187:                Log.i(TAG, "INTERSTITIAL_CLICKED")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:192:        loadInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:195:    fun loadInterstitial() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:196:        if (!AdPolicy.canLoadAds() || !isInitialized || interstitialLoading || interstitialShowing) return
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:197:        val ad = interstitialAd ?: return
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:199:            interstitialReady = true
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:200:            interstitialLoading = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:203:        interstitialLoading = true
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:204:        interstitialReady = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:206:            interstitialLoading = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:207:            interstitialReady = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:208:            AdLossTracker.recordFailed("levelplay_interstitial", "loadAd exception: ${it.message}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:209:            Log.e(TAG, "INTERSTITIAL_LOAD_EXCEPTION", it)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:210:            scheduleInterstitialRetry()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:214:    fun showInterstitial(
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:220:        val ad = interstitialAd ?: return false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:223:            interstitialShowing ||
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:228:            interstitialReady = ad.isAdReady()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:232:        interstitialActivity = host
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:233:        interstitialWindowState = AdUiGuard.prepareForFullscreenAd(host)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:234:        pendingInterstitialClosed = onClosed
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:235:        pendingInterstitialUnavailable = onUnavailable
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:236:        interstitialShowing = true
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:237:        interstitialReady = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:242:            Log.i(TAG, "INTERSTITIAL_SHOW_REQUEST")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:245:            interstitialShowing = false
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:246:            AdLossTracker.recordFailed("levelplay_interstitial", "showAd exception: ${error.message}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:247:            Log.e(TAG, "INTERSTITIAL_SHOW_EXCEPTION", error)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:248:            restoreInterstitialAfterAd(resumePlayback = false)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:249:            clearInterstitialCallbacks()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:250:            scheduleInterstitialReload()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:255:    private fun restoreInterstitialAfterAd(
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:259:        val state = interstitialWindowState
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:260:        val host = interstitialActivity
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:264:        interstitialWindowState = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:265:        interstitialActivity = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:271:    private fun clearInterstitialCallbacks() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:272:        pendingInterstitialClosed = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:273:        pendingInterstitialUnavailable = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:276:    private fun scheduleInterstitialReload() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:277:        interstitialReloadRunnable?.let(mainHandler::removeCallbacks)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:278:        interstitialReloadRunnable = Runnable {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:279:            interstitialReloadRunnable = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:280:            loadInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:282:        mainHandler.postDelayed(interstitialReloadRunnable!!, 1_500L)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:285:    private fun scheduleInterstitialRetry() {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:286:        if (interstitialReloadRunnable != null || !AdPolicy.canLoadAds()) return
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:288:        val delayMs = delays[interstitialRetryAttempt.coerceAtMost(delays.lastIndex)]
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:289:        interstitialRetryAttempt = (interstitialRetryAttempt + 1).coerceAtMost(delays.lastIndex)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:290:        interstitialReloadRunnable = Runnable {
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:291:            interstitialReloadRunnable = null
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:292:            loadInterstitial()
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:294:        mainHandler.postDelayed(interstitialReloadRunnable!!, delayMs)
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:295:        Log.i(TAG, "INTERSTITIAL_RETRY_SCHEDULED delayMs=$delayMs")
+app/src/main/java/com/jose007/tvmundo/tvmundial/LevelPlayAdsManager.kt:459:            initialize(context)
+app/src/main/java/com/jose007/tvmundo/tvmundial/viewmodel/IPTVViewModel.kt:705:    fun getLastChannelAlternative(): Channel? {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AdsConsentManager.kt:31:        AppodealAds.initialize(activity) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/AdsConsentManager.kt:38:                LevelPlayAds.initialize(activity.applicationContext)
+app/src/main/java/com/jose007/tvmundo/tvmundial/AdsConsentManager.kt:66:                        LevelPlayAds.initialize(activity.applicationContext)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:208:     * filas remotas antiguas (Firebase o servidor anterior), conserva NATIVE y
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:354:    suspend fun roomNativeOriginUrls(): Set<String> = roomBridge.nativeOriginUrls()
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:363:    suspend fun ensureNativeCatalogSeeded(): Int = withContext(Dispatchers.IO) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:364:        val seedVersion = syncPrefs.getInt(KEY_NATIVE_SEED_VERSION, 0)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:366:        val native = CategoryCanonicalizer.canonicalizeAll(DefaultTvCatalog.channels())
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:369:        val result = roomBridge.mirror(native, LegacyCatalogRoomBridge.CatalogOrigin.NATIVE)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:371:            syncPrefs.edit().putInt(KEY_NATIVE_SEED_VERSION, com.jose007.tvmundo.tvmundial.BuildConfig.VERSION_CODE).apply()
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:373:        Log.d("ChannelRepository", "Catálogo nativo sembrado: esperados=${native.size} guardados=${result.channelCount}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/ChannelRepository.kt:522:        const val KEY_NATIVE_SEED_VERSION = "native_seed_version"
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:24:        val nativeRaw: Int,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:25:        val nativeUnique: Int,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:26:        val nativeDuplicates: Int,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:27:        val nativeInRoom: Int,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:28:        val nativeMissingRoom: Int,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:29:        val nativeInMemory: Int,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:33:        val remoteNativeOverlap: Int,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:44:        val missingNativeExamples: List<String>
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:48:        val nativeRawList = DefaultTvCatalog.channels().filter { it.name.isNotBlank() && it.url.isNotBlank() }
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:49:        val nativeByUrl = LinkedHashMap<String, Channel>()
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:50:        nativeRawList.forEach { nativeByUrl.putIfAbsent(normalizeUrl(it.url), it) }
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:51:        val nativeUrls = nativeByUrl.keys
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:53:        val originNativeUrls = repository.roomNativeOriginUrls()
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:68:        val remoteNativeOverlap = nativeUrls.count { it in normalizedRemoteSession }
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:69:        val expectedCombined = (nativeUrls.size + remoteUnique - remoteNativeOverlap).coerceAtLeast(nativeUrls.size)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:70:        val missingNative = nativeUrls.filterNot { it in roomUrls || it in originNativeUrls }
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:77:        if (missingNative.isNotEmpty()) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:78:            recommendations += "Sembrar nuevamente el catálogo nativo en Room; faltan ${missingNative.size} URLs incluidas en el APK."
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:95:            missingNative.isNotEmpty() -> "NATIVE_INCOMPLETE"
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:103:            nativeRaw = nativeRawList.size,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:104:            nativeUnique = nativeUrls.size,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:105:            nativeDuplicates = nativeRawList.size - nativeUrls.size,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:106:            nativeInRoom = nativeUrls.count { it in roomUrls },
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:107:            nativeMissingRoom = missingNative.size,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:108:            nativeInMemory = nativeUrls.count { it in visibleUrls },
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:112:            remoteNativeOverlap = remoteNativeOverlap,
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:123:            missingNativeExamples = missingNative.take(20).mapNotNull { nativeByUrl[it]?.name }
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:138:            put("nativeRaw", result.nativeRaw)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:139:            put("nativeUnique", result.nativeUnique)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:140:            put("nativeDuplicates", result.nativeDuplicates)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:141:            put("nativeInRoom", result.nativeInRoom)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:142:            put("nativeMissingRoom", result.nativeMissingRoom)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:143:            put("nativeInMemory", result.nativeInMemory)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:147:            put("remoteNativeOverlap", result.remoteNativeOverlap)
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:156:            put("missingNativeExamples", JSONArray(result.missingNativeExamples))
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:163:            out.appendLine("NATIVOS raw=${result.nativeRaw} unique=${result.nativeUnique} duplicates=${result.nativeDuplicates} room=${result.nativeInRoom} missingRoom=${result.nativeMissingRoom} memory=${result.nativeInMemory}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:164:            out.appendLine("SERVIDOR items=${result.remoteDocumentsRead} unique=${result.remoteSessionUnique} duplicates=${result.remoteDuplicates} overlapNative=${result.remoteNativeOverlap} hasMore=${result.hasMore} stopReason=${result.stopReason}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:169:            if (result.missingNativeExamples.isNotEmpty()) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:170:                out.appendLine("EJEMPLOS NATIVOS FALTANTES: ${result.missingNativeExamples.joinToString()}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/CatalogCompletenessAudit.kt:173:        Log.i(TAG, "status=${result.status} native=${result.nativeInRoom}/${result.nativeUnique} room=${result.roomChannels} expected=${result.expectedCombinedUnique} visible=${result.visibleInMemory} hasMore=${result.hasMore}")
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/RemoteCatalogCoordinator.kt:207:            AppPerformanceMonitor.measureSuspend("native_catalog_seed", warnMs = 1_500L) {
+app/src/main/java/com/jose007/tvmundo/tvmundial/data/catalog/RemoteCatalogCoordinator.kt:208:                repository.ensureNativeCatalogSeeded()
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:70:import com.jose007.tvmundo.tvmundial.ui.ads.BannerAd
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:71:import com.jose007.tvmundo.tvmundial.ui.ads.NativeAdCard
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:281:        AdRevenueTracker.initialize(applicationContext)
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:287:            Log.i("TVM_Appodeal", "SDK inicializado; formatos Banner y Rewarded habilitados")
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:365:    // pero MainActivity no carga ni presenta interstitials durante la navegación.
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:422:                            "TVM_AppodealInterstitial",
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:430:                            "TVM_AppodealInterstitial",
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:445:                            "TVM_AppodealInterstitial",
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:463:    // No se muestran ni precargan interstitials al volver de segundo plano.
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:671:        // La precarga de interstitial es automática en Appodeal; el formato solo
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:707:            // No mostrar interstitial por pausa del sistema, cambio de pantalla,
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:724:                        "TVM_AppodealInterstitial",
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:747:            // No se programa publicidad interstitial durante la reproducción
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:751:                // en buffering. Nunca habilitar interstitial hasta 90 s de reproducción
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:854:                            // interstitial al cambiar de pestaña ni interrumpir el stream.
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:940:                    showBannerAds = false,
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:955:                    NativeAdCard("native_home")
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:970:                    showBannerAds = false,
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:985:                    NativeAdCard("native_popular")
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1001:                        showBannerAds = false,
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1017:                    NativeAdCard("native_favorites")
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1050:                        showBannerAds = false,
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1072:                    NativeAdCard("native_search")
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1079:                    NativeAdCard("native_sources")
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1142:                    bottomContent = { NativeAdCard("native_settings") }
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1145:                    // El banner permanece anclado abajo; el Native forma parte
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1147:                    BannerAd()
+app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt:1442:// Componentes RewardedAdBar y BannerAd movidos a ui/ads/AdComponents.kt
+
+========== 5. ESTADO DE LA RAMA ==========
+## fix/smart-interstitial-preload-navigation...origin/fix/smart-interstitial-preload-navigation
+?? Task
+?? true
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
+
