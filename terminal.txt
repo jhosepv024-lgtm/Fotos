@@ -1,41 +1,5 @@
 Ojo todo lo tienes en github para que no sigas haciendo consultas como hemos estado haciendo ayer todo el dia y haz los cambios directos para validar los cambios, sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
 sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
 cd ~/AndroidStudioProjects/tvmundial-appodeal || exit 1
 
