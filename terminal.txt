@@ -1,0 +1,1767 @@
+Ojo todo lo tienes en github para que no sigas haciendo consultas como hemos estado haciendo ayer todo el dia y haz los cambios directos para validar los cambios, sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
+cd ~/AndroidStudioProjects/tvmundial-appodeal || exit 1
+
+echo "========== RAMA Y ESTADO =========="
+git branch --show-current
+git status --short
+git log -5 --oneline
+
+BASE="app/src/main/java/com/jose007/tvmundo/tvmundial"
+
+echo ""
+echo "========== GESTION DE MONETIZACION =========="
+
+for f in \
+"$BASE/ads/MonetizationCore.kt" \
+"$BASE/ads/InterstitialAdManager.kt" \
+"$BASE/ads/AdPolicy.kt" \
+"$BASE/ads/AppodealAdsManager.kt" \
+"$BASE/ads/LevelPlayAdsManager.kt" \
+"$BASE/ui/ads/AdComponents.kt" \
+"$BASE/MainActivity.kt"
+do
+    if [ -f "$f" ]; then
+        echo ""
+        echo "========== $f =========="
+        grep -nEi -C 3 \
+        'startNewSession|canLoadAds|canShowAds|canShowRewarded|rewarded|interstitial|banner|cooldown|retry|remaining|pause|resume|channel|cache|initialize|testMode' \
+        "$f"
+    fi
+done
+
+echo ""
+echo "========== CONFIGURACION DE SDK =========="
+grep -RniE \
+'appodeal|levelplay|ironSource|testMode|USE_TEST_ADS|releaseTest|release' \
+app/build.gradle* build.gradle* gradle/libs.versions.toml 2>/dev/null | head -180
+
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
+cd ~/AndroidStudioProjects/tvmundial-appodeal || exit 1
+
+echo "========== RAMA Y ESTADO =========="
+git branch --show-current
+git status --short
+git log -5 --oneline
+
+BASE="app/src/main/java/com/jose007/tvmundo/tvmundial"
+
+echo ""
+echo "========== GESTION DE MONETIZACION =========="
+
+for f in \
+"$BASE/ads/MonetizationCore.kt" \
+"$BASE/ads/InterstitialAdManager.kt" \
+"$BASE/ads/AdPolicy.kt" \
+"$BASE/ads/AppodealAdsManager.kt" \
+"$BASE/ads/LevelPlayAdsManager.kt" \
+"$BASE/ui/ads/AdComponents.kt" \
+"$BASE/MainActivity.kt"
+do
+    if [ -f "$f" ]; then
+        echo ""
+        echo "========== $f =========="
+        grep -nEi -C 3 \
+        'startNewSession|canLoadAds|canShowAds|canShowRewarded|rewarded|interstitial|banner|cooldown|retry|remaining|pause|resume|channel|cache|initialize|testMode' \
+        "$f"
+    fi
+done
+
+echo ""
+echo "========== CONFIGURACION DE SDK =========="
+grep -RniE \
+'appodeal|levelplay|ironSource|testMode|USE_TEST_ADS|releaseTest|release' \
+app/build.gradle* build.gradle* gradle/libs.versions.toml 2>/dev/null | head -180
+========== RAMA Y ESTADO ==========
+fix/interstitial-pause-retry-guard
+ M app/build.gradle.kts
+ M app/src/main/java/com/jose007/tvmundo/tvmundial/AppodealAdsManager.kt
+9c59b34 (HEAD -> fix/interstitial-pause-retry-guard, origin/fix/interstitial-pause-retry-guard) Clear pending manual pause after interstitial
+58486d5 Fix interstitial retry cooldown after no-fill
+72f00da Preload ads while ad-free benefit is active
+f16a232 Stabilize rewarded UI and refresh benefit countdown
+b08462b Separate LevelPlay retries and back off rewarded reloads
+
+========== GESTION DE MONETIZACION ==========
+
+========== app/src/main/java/com/jose007/tvmundo/tvmundial/ads/MonetizationCore.kt ==========
+29-// ✔ Mejora experiencia de usuario (UX)
+30-// ✔ Reduce riesgo de rechazo en Play Store
+31-// ✔ Controla frecuencia + tiempo entre ads
+32:// 🎁 GESTOR DE ANUNCIOS RECOMPENSADOS (REWARDED ADS)
+33-
+34-
+35-// 🎬 CONTROL GLOBAL DEL PLAYER DURANTE ANUNCIOS
+--
+37-// cuando el anuncio se cierra o falla. Evita que el audio del canal siga
+38-// sonando detrás del anuncio y ayuda a que AdActivity recupere foco limpio.
+39-object AdPlaybackGuard {
+40:    private var pauseAction: (() -> Unit)? = null
+41:    private var resumeAction: (() -> Unit)? = null
+42-    private var isPlayingAction: (() -> Boolean)? = null
+43-
+44-    // Mantiene el estado real del player durante AdActivity.
+45:    // El bug anterior ocurría porque pauseForAd() se llamaba dos veces:
+46-    // 1) antes de ad.show(), cuando el canal sí estaba reproduciendo;
+47-    // 2) en onAdShowedFullScreenContent(), cuando ya estaba pausado.
+48-    // La segunda llamada sobrescribía wasPlayingBeforeAd=false y por eso no reanudaba.
+--
+53-
+54-    fun register(
+55-        isPlaying: () -> Boolean,
+56:        pause: () -> Unit,
+57:        resume: () -> Unit
+58-    ) {
+59-        isPlayingAction = isPlaying
+60:        pauseAction = pause
+61:        resumeAction = resume
+62-    }
+63-
+64-    fun unregister() {
+65-        isPlayingAction = null
+66:        pauseAction = null
+67:        resumeAction = null
+68-        wasPlayingBeforeAd = false
+69-        adInProgress = false
+70-    }
+71-
+72:    fun pauseForAd() {
+73-        Handler(Looper.getMainLooper()).post {
+74-            if (!adInProgress) {
+75-                wasPlayingBeforeAd = try {
+--
+81-            }
+82-
+83-            try {
+84:                pauseAction?.invoke()
+85-            } catch (e: Exception) {
+86-                Log.e("AdPlaybackGuard", "No se pudo pausar player antes del anuncio", e)
+87-            }
+88-        }
+89-    }
+90-
+91:    fun resumeAfterAd(force: Boolean = false) {
+92-        Handler(Looper.getMainLooper()).postDelayed({
+93-            try {
+94-                if (force || wasPlayingBeforeAd) {
+95:                    resumeAction?.invoke()
+96-                }
+97-            } catch (e: Exception) {
+98-                Log.e("AdPlaybackGuard", "No se pudo reanudar player después del anuncio", e)
+--
+180-    // ⏱️ CONTROL GLOBAL DE SESIÓN
+181-    var sessionStartedAt = 0L
+182-    var liveStartedAt = 0L
+183:    private var sessionInitialized = false
+184-
+185:    fun initializeSessionIfNeeded() {
+186:        if (sessionInitialized) return
+187:        startNewSession()
+188-    }
+189-
+190-    // 🔒 BENEFICIO SIN ANUNCIOS: recuperación segura y observable.
+--
+211-     * Permite solicitar inventario cuando el consentimiento y la política
+212-     * persistida están disponibles. No autoriza mostrar anuncios.
+213-     */
+214:    fun canLoadAds(): Boolean {
+215-        return adsConsentGranted && adBlockRestored
+216-    }
+217-
+218:    fun canShowAds(): Boolean {
+219:        return canLoadAds() && !isAdBlocked()
+220-    }
+221-
+222:    fun getAdsDisabledRemainingMs(): Long {
+223-        return (adsDisabledUntil - System.currentTimeMillis())
+224-            .coerceAtLeast(0L)
+225-    }
+226-
+227:    fun getAdsDisabledRemainingMinutes(): Int {
+228:        val ms = getAdsDisabledRemainingMs()
+229-        if (ms <= 0L) return 0
+230-        return ((ms + 59_999L) / 60_000L).toInt()
+231-    }
+--
+255-                            val persistedUntil =
+256-                                prefs[longPreferencesKey("ads_disabled_until")] ?: 0L
+257-
+258:                            // Recuperar el cooldown del último Rewarded completado.
+259:                            val persistedRewardedAt =
+260:                                prefs[longPreferencesKey("rewarded_last_completed_at")] ?: 0L
+261-
+262:                            lastRewardedShownTime = maxOf(
+263:                                lastRewardedShownTime,
+264:                                persistedRewardedAt
+265-                            )
+266-
+267-                            // Nunca reducir un beneficio concedido durante la carga.
+--
+293-        }
+294-    }
+295-
+296:    // ⛔ COOLDOWN GLOBAL (ANTI-SPAM ENTRE CUALQUIER AD)
+297-    private var lastGeneralAdShownTime = 0L
+298-
+299:    fun isGlobalCooldownActive(): Boolean {
+300-        val now = System.currentTimeMillis()
+301-        return now - lastGeneralAdShownTime < 90_000L // 90 segundos
+302-    }
+--
+305-        lastGeneralAdShownTime = System.currentTimeMillis()
+306-    }
+307-
+308:    // 🎁 REWARDED (CONTROL GLOBAL)
+309:    private const val REWARDED_COOLDOWN = 10 * 60_000L
+310:    var lastRewardedShownTime = 0L
+311-
+312:    // 🎁 SECUENCIA REWARDED 10 / 30 MIN
+313-    // Primer anuncio recompensado: desactiva anuncios 10 minutos.
+314-    // Siguientes anuncios recompensados: desactivan anuncios 30 minutos.
+315-    // La secuencia se reinicia al abrir la app: 10 min primero y luego 30 min.
+316:    private var rewardedGrantCount = 0
+317-
+318-    fun getNextRewardMinutes(): Int {
+319:        return if (rewardedGrantCount <= 0) 10 else 30
+320-    }
+321-
+322:    // Devuelve los milisegundos que faltan para permitir otro Rewarded.
+323:    fun getRewardedCooldownRemainingMs(): Long {
+324:        val elapsed = (System.currentTimeMillis() - lastRewardedShownTime)
+325-            .coerceAtLeast(0L)
+326-
+327:        return (REWARDED_COOLDOWN - elapsed).coerceAtLeast(0L)
+328-    }
+329-
+330-    // Redondea hacia arriba para que la interfaz no muestre 0 antes de tiempo.
+331:    fun getRewardedCooldownRemainingMinutes(): Int {
+332:        val remainingMs = getRewardedCooldownRemainingMs()
+333-
+334:        if (remainingMs <= 0L) return 0
+335-
+336:        return ((remainingMs + 59_999L) / 60_000L).toInt()
+337-    }
+338-
+339:    fun canShowRewarded(): Boolean {
+340:        if (!canShowAds()) return false
+341:        return getRewardedCooldownRemainingMs() <= 0L
+342-    }
+343-
+344:    fun markRewardedShown(context: Context? = null) {
+345-        val completedAt = System.currentTimeMillis()
+346-
+347-        // Registrar el momento en que Appodeal confirmó la recompensa.
+348:        lastRewardedShownTime = completedAt
+349:        rewardedGrantCount++
+350-
+351-        // El contador 10/30 no se persiste: se reinicia al abrir la app.
+352:        // El cooldown sí se conserva para evitar solicitudes repetidas.
+353-        context?.applicationContext?.let { appContext ->
+354-            adBlockScope.launch {
+355-                try {
+356:                    val key = longPreferencesKey("rewarded_last_completed_at")
+357-
+358-                    val updated = appContext.dataStore.edit { prefs ->
+359-                        prefs[key] = maxOf(
+--
+362-                        )
+363-                    }
+364-
+365:                    lastRewardedShownTime = maxOf(
+366:                        lastRewardedShownTime,
+367-                        updated[key] ?: completedAt
+368-                    )
+369-
+370-                    Log.i(
+371-                        "AdPolicy",
+372:                        "Cooldown Rewarded guardado: $lastRewardedShownTime"
+373-                    )
+374-                } catch (e: Exception) {
+375-                    Log.e(
+376-                        "AdPolicy",
+377:                        "No se pudo guardar el cooldown Rewarded",
+378-                        e
+379-                    )
+380-                }
+--
+421-        }
+422-    }
+423-
+424:    // 🎯 INTERSTITIAL (ANTI-SPAM ESPECÍFICO)
+425:    private var lastInterstitialShownTime = 0L
+426:    private var firstSessionInterstitialShown = false
+427:    private var channelSwitchCountAtLastInterstitial = 0
+428-
+429:    fun markInterstitialShown() {
+430:        lastInterstitialShownTime = System.currentTimeMillis()
+431:        firstSessionInterstitialShown = true
+432:        channelSwitchCountAtLastInterstitial = channelSwitchCount
+433-    }
+434-
+435-
+436-    // - Nunca al abrir ni al salir
+437-    // - Solo después de varios cambios reales de canal
+438:    // - Cooldown largo para no cansar al usuario
+439-    /**
+440:     * Interstitials temporalmente desactivados para proteger la navegación.
+441-     * Se conserva la API para no romper llamadas existentes; el formato no se muestra.
+442-     */
+443:    fun shouldShowRespectfulChannelAd(): Boolean {
+444-        // No mostrar anuncios si falta consentimiento o hay beneficio sin anuncios.
+445:        if (!canShowAds()) return false
+446-
+447-        // Respetar el enfriamiento global entre formatos publicitarios.
+448:        if (isGlobalCooldownActive()) return false
+449-
+450:        // Evitar interstitials demasiado frecuentes.
+451-        val now = System.currentTimeMillis()
+452:        val interstitialReadyByTime =
+453:            lastInterstitialShownTime == 0L ||
+454:            now - lastInterstitialShownTime >= 8 * 60_000L
+455-
+456:        if (!interstitialReadyByTime) return false
+457-
+458-        // Exige 4 minutos de sesión, 90 segundos de reproducción estable
+459-        // y ausencia de señales recientes de frustración.
+460:        return SmartExperiencePolicy.allowInterstitial()
+461-    }
+462-
+463:    /** Política de interstitial al reanudar manualmente; conserva consentimiento,
+464:     * bloqueo de 10 minutos, cooldown global y cooldown específico de 8 minutos. */
+465:    fun shouldShowResumeInterstitial(): Boolean {
+466:        if (!canShowAds()) return false
+467:        if (isGlobalCooldownActive()) return false
+468-
+469-        val now = System.currentTimeMillis()
+470:        val interstitialReadyByTime =
+471:            lastInterstitialShownTime == 0L ||
+472:                now - lastInterstitialShownTime >= 8 * 60_000L
+473-
+474:        return interstitialReadyByTime && SmartExperiencePolicy.allowResumeInterstitial()
+475-    }
+476-
+477:    // 🚀 APP RESUME AD INTELIGENTE
+478-    // - No aparece al abrir la app por primera vez.
+479-    // - Solo si el usuario vuelve tras 30+ minutos fuera.
+480:    // - Respeta rewarded, cooldown global y frecuencia.
+481:    fun shouldShowSmartResumeAd(lastBackgroundTime: Long): Boolean {
+482:        if (!canShowAds()) return false
+483:        if (isGlobalCooldownActive()) return false
+484-        if (lastBackgroundTime <= 0L) return false
+485-
+486-        val now = System.currentTimeMillis()
+487-        val awayLongEnough = now - lastBackgroundTime >= 30 * 60_000L
+488:        val interstitialReadyByTime = now - lastInterstitialShownTime > 8 * 60_000L
+489-
+490:        return awayLongEnough && interstitialReadyByTime
+491-    }
+492-
+493:    var channelSwitchCount = 0
+494:    var lastChannelSwitchTime = 0L
+495-
+496:    fun registerChannelSwitch() {
+497:        channelSwitchCount++
+498:        lastChannelSwitchTime = System.currentTimeMillis()
+499:        SmartExperiencePolicy.recordChannelSwitch()
+500-    }
+501-
+502-    fun getUserType(): String {
+503-        return when {
+504:            channelSwitchCount >= 10 -> "ZAPPER"   // 🔥 cambia mucho canal
+505:            channelSwitchCount >= 5 -> "ACTIVE"    // ⚖️ uso medio
+506-            else -> "PASSIVE"                      // 🧘 consumo largo
+507-        }
+508-    }
+509-
+510-    // 🎯 MOMENTOS DE MONETIZACIÓN
+511-    enum class MonetizationMoment {
+512:        CHANNEL_SWITCH,
+513-        APP_EXIT,
+514-        STREAM_ERROR,
+515-        NATURAL_BREAK
+--
+520-    private var eventCount = 0L
+521-
+522-    enum class EventType {
+523:        CHANNEL_CHANGE,
+524-        GENERAL_ACTION
+525-    }
+526-
+--
+534-        val timeOk = now - lastAdShownTime > MIN_INTERVAL
+535-
+536-        val weight = when (type) {
+537:            EventType.CHANNEL_CHANGE -> 1
+538-            EventType.GENERAL_ACTION -> 2
+539-        }
+540-
+--
+558-        val probability = when (getUserType()) {
+559-
+560-            "ZAPPER" -> when (moment) {
+561:                MonetizationMoment.CHANNEL_SWITCH -> 0.08
+562-                MonetizationMoment.APP_EXIT -> 0.70
+563-                MonetizationMoment.STREAM_ERROR -> 0.50
+564-                MonetizationMoment.NATURAL_BREAK -> 0.30
+565-            }
+566-
+567-            "ACTIVE" -> when (moment) {
+568:                MonetizationMoment.CHANNEL_SWITCH -> 0.05
+569-                MonetizationMoment.APP_EXIT -> 0.60
+570-                MonetizationMoment.STREAM_ERROR -> 0.40
+571-                MonetizationMoment.NATURAL_BREAK -> 0.20
+572-            }
+573-
+574-            else -> when (moment) {
+575:                MonetizationMoment.CHANNEL_SWITCH -> 0.02
+576-                MonetizationMoment.APP_EXIT -> 0.50
+577-                MonetizationMoment.STREAM_ERROR -> 0.30
+578-                MonetizationMoment.NATURAL_BREAK -> 0.15
+--
+584-
+585-    // 📺 LEGACY (COMPATIBILIDAD)
+586-
+587:    fun startNewSession() {
+588:        sessionInitialized = true
+589-        sessionStartedAt = System.currentTimeMillis()
+590-        SmartExperiencePolicy.startSession()
+591-        eventCount = 0
+592:        channelSwitchCount = 0
+593:        lastChannelSwitchTime = 0L
+594-        liveStartedAt = 0L
+595:        firstSessionInterstitialShown = false
+596-        rewardLock = false
+597:        rewardedGrantCount = 0
+598:        // No reiniciar lastRewardedShownTime: se recupera desde DataStore.
+599-        // Tampoco se borra adsDisabledUntil: el beneficio debe respetarse.
+600:        Log.i("AdPolicy", "Nueva sesión: secuencia rewarded reiniciada a 10/30")
+601-    }
+602-
+603-    fun reset() {
+604:        startNewSession()
+605-        lastAdShownTime = 0L
+606:        lastInterstitialShownTime = 0L
+607-        lastGeneralAdShownTime = 0L
+608-    }
+609-
+--
+619-    private const val TAG = "AdRevenue"
+620-    private var analytics: FirebaseAnalytics? = null
+621-
+622:    fun initialize(context: Context) {
+623-        analytics = FirebaseAnalytics.getInstance(context.applicationContext)
+624-    }
+625-
+--
+647-        private set
+648-
+649-    private const val POSSIBLE_BLOCK_THRESHOLD = 4
+650:    private const val MAX_RETRY_MS = 5 * 60_000L
+651-
+652-    fun recordLoaded(format: String) {
+653-        consecutiveFailures = 0
+--
+673-        )
+674-    }
+675-
+676:    fun nextRetryDelayMs(): Long {
+677-        val calculated = when {
+678-            consecutiveFailures <= 1 -> 30_000L
+679-            consecutiveFailures == 2 -> 60_000L
+680-            consecutiveFailures == 3 -> 120_000L
+681-            else -> 180_000L
+682-        }
+683:        return calculated.coerceAtMost(MAX_RETRY_MS)
+684-    }
+685-
+686:    fun shouldThrottleBannerReload(): Boolean {
+687-        return consecutiveFailures >= 3
+688-    }
+689-}
+
+========== app/src/main/java/com/jose007/tvmundo/tvmundial/ads/InterstitialAdManager.kt ==========
+4-import android.util.Log
+5-import androidx.activity.ComponentActivity
+6-import com.appodeal.ads.Appodeal
+7:import com.appodeal.ads.InterstitialCallbacks
+8-
+9-/**
+10: * Interstitials solo se muestran en una pausa natural iniciada por el usuario.
+11- * Nunca se disparan al cambiar de canal, navegar, abrir la app o salir de ella.
+12- */
+13-class AdManager(context: Context) {
+--
+20-
+21-    companion object {
+22-        // Evita que pausa y reanudación provoquen dos solicitudes consecutivas.
+23:        private const val SHOW_ATTEMPT_COOLDOWN_MS = 15_000L
+24-    }
+25-
+26-    init {
+27:        Appodeal.setInterstitialCallbacks(object : InterstitialCallbacks {
+28:            override fun onInterstitialLoaded(isPrecache: Boolean) {
+29:                AdLossTracker.recordLoaded("appodeal_interstitial")
+30:                Log.i("TVM_AppodealInterstitial", "INTERSTITIAL_LOADED precache=$isPrecache")
+31-            }
+32-
+33:            override fun onInterstitialFailedToLoad() {
+34:                AdLossTracker.recordFailed("appodeal_interstitial", "No se pudo cargar")
+35:                Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_LOAD_FAILED")
+36-            }
+37-
+38:            override fun onInterstitialShown() {
+39:                AdLossTracker.recordShown("appodeal_interstitial")
+40-                AdPolicy.markShown()
+41:                AdPolicy.markInterstitialShown()
+42:                AdPlaybackGuard.pauseForAd()
+43:                Log.i("TVM_AppodealInterstitial", "INTERSTITIAL_SHOWN")
+44-            }
+45-
+46:            override fun onInterstitialShowFailed() {
+47:                AdLossTracker.recordFailed("appodeal_interstitial", "Falló la visualización")
+48:                Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_SHOW_FAILED")
+49-                finishAd()
+50-            }
+51-
+52:            override fun onInterstitialClicked() = Unit
+53-
+54:            override fun onInterstitialClosed() {
+55:                Log.i("TVM_AppodealInterstitial", "INTERSTITIAL_CLOSED")
+56-                finishAd()
+57-            }
+58-
+59:            override fun onInterstitialExpired() {
+60:                AdLossTracker.recordFailed("appodeal_interstitial", "Anuncio vencido")
+61:                Log.w("TVM_AppodealInterstitial", "INTERSTITIAL_EXPIRED")
+62-            }
+63-        })
+64-    }
+65-
+66-    fun isLoaded(): Boolean =
+67:        AppodealAds.isInitialized &&
+68:            Appodeal.isInitialized(Appodeal.INTERSTITIAL) &&
+69:            Appodeal.isLoaded(Appodeal.INTERSTITIAL)
+70-
+71-    /**
+72:     * Interstitial usa autocache de Appodeal: el SDK precarga al inicializarse y
+73-     * vuelve a cargar después del cierre. La caché no debe detenerse durante el
+74-     * beneficio sin anuncios; ese bloqueo afecta a show(), no a la precarga.
+75-     */
+76-    fun load(force: Boolean = false) {
+77:        if (!AppodealAds.isInitialized) return
+78:        val autoCache = runCatching {
+79:            Appodeal.isAutoCacheEnabled(Appodeal.INTERSTITIAL)
+80-        }.getOrDefault(false)
+81-        Log.d(
+82:            "TVM_AppodealInterstitial",
+83:            "CACHE_STATUS force=$force autoCache=$autoCache adsAllowed=${AdPolicy.canShowAds()} loaded=${isLoaded()}"
+84-        )
+85-    }
+86-
+87-    fun show(
+88-        activity: ComponentActivity?,
+89-        onAfterAd: () -> Unit = {},
+90:        resumeEvent: Boolean = false
+91-    ): Boolean {
+92-        val host = activity ?: return false
+93-        if (host.isFinishing || host.isDestroyed) return false
+94:        val policyAllows = if (resumeEvent) {
+95:            AdPolicy.shouldShowResumeInterstitial()
+96-        } else {
+97:            AdPolicy.shouldShowRespectfulChannelAd()
+98-        }
+99-        if (!policyAllows) {
+100-            Log.d(
+101:                "TVM_AppodealInterstitial",
+102-                "SHOW_SKIPPED policyBlocked loaded=${isLoaded()}"
+103-            )
+104-            return false
+105-        }
+106-
+107-        if (showInProgress || AdPlaybackGuard.isAdInProgress()) {
+108:            Log.d("TVM_AppodealInterstitial", "SHOW_SKIPPED adAlreadyInProgress")
+109-            return false
+110-        }
+111-
+112-        val now = System.currentTimeMillis()
+113-        val elapsedSinceAttempt = now - lastShowAttemptAt
+114:        if (lastShowAttemptAt > 0L && elapsedSinceAttempt < SHOW_ATTEMPT_COOLDOWN_MS) {
+115-            Log.d(
+116:                "TVM_AppodealInterstitial",
+117:                "SHOW_SKIPPED attemptCooldown remainingMs=${SHOW_ATTEMPT_COOLDOWN_MS - elapsedSinceAttempt}"
+118-            )
+119-            return false
+120-        }
+121-
+122:        // Un intento sin inventario NO consume el cooldown: Appodeal puede
+123-        // completar la autocaché unos segundos después y el siguiente evento
+124-        // legítimo debe poder mostrar el anuncio.
+125-        if (!isLoaded()) {
+126:            Log.d("TVM_AppodealInterstitial", "SHOW_SKIPPED noFill loaded=false")
+127-            return false
+128-        }
+129-
+--
+131-        lastActivity = host
+132-        pendingAfterAd = onAfterAd
+133-        windowState = AdUiGuard.prepareForFullscreenAd(host)
+134:        AdPlaybackGuard.pauseForAd()
+135-
+136-        val accepted = runCatching {
+137:            Appodeal.show(host, Appodeal.INTERSTITIAL)
+138-        }.onFailure {
+139:            Log.e("TVM_AppodealInterstitial", "INTERSTITIAL_SHOW_EXCEPTION", it)
+140-        }.getOrDefault(false)
+141-
+142-        if (accepted) {
+143:            // El cooldown empieza únicamente cuando el SDK acepta mostrar.
+144-            lastShowAttemptAt = now
+145-        } else {
+146-            finishAd()
+147:            AdLossTracker.recordFailed("appodeal_interstitial", "El SDK rechazó la solicitud de visualización")
+148-        }
+149-        return accepted
+150-    }
+--
+158-        }
+159-        windowState = null
+160-        lastActivity = null
+161:        AdPlaybackGuard.resumeAfterAd()
+162-        val callback = pendingAfterAd
+163-        pendingAfterAd = null
+164-        callback?.invoke()
+
+========== app/src/main/java/com/jose007/tvmundo/tvmundial/ui/ads/AdComponents.kt ==========
+6-import com.unity3d.mediation.LevelPlayAdInfo
+7-import com.unity3d.mediation.LevelPlayAdError
+8-import com.unity3d.mediation.LevelPlayAdSize
+9:import com.unity3d.mediation.banner.LevelPlayBannerAdView
+10:import com.unity3d.mediation.banner.LevelPlayBannerAdViewListener
+11-import androidx.activity.ComponentActivity
+12-import androidx.compose.foundation.layout.*
+13-import androidx.compose.material3.*
+--
+20-import androidx.compose.ui.unit.dp
+21-import androidx.compose.ui.unit.sp
+22-import com.appodeal.ads.Appodeal
+23:import com.appodeal.ads.BannerCallbacks
+24-import com.appodeal.ads.nativead.NativeAdViewContentStream
+25-import com.jose007.tvmundo.tvmundial.AdLossTracker
+26-import com.jose007.tvmundo.tvmundial.BuildConfig
+27-import com.jose007.tvmundo.tvmundial.AdPolicy
+28-import com.jose007.tvmundo.tvmundial.AdsConsentManager
+29-import com.jose007.tvmundo.tvmundial.AppodealAds
+30:import com.jose007.tvmundo.tvmundial.AppodealRewardedAdManager
+31-import com.jose007.tvmundo.tvmundial.LevelPlayAds
+32-import com.jose007.tvmundo.tvmundial.AdPlaybackGuard
+33-import com.jose007.tvmundo.tvmundial.settings.formatTr
+--
+37-import kotlinx.coroutines.launch
+38-
+39-@Composable
+40:fun RewardedAdBar(
+41-    activity: ComponentActivity?,
+42:    rewardedManager: AppodealRewardedAdManager,
+43-    context: Context,
+44-    language: String = "es",
+45-    visible: Boolean = true
+--
+56-    }
+57-
+58-    val forceRecompose = tick
+59:    val remainingMinutes = AdPolicy.getAdsDisabledRemainingMinutes()
+60:    val rewardedCooldownMinutes = AdPolicy.getRewardedCooldownRemainingMinutes()
+61-    var showRewardNotice by remember { mutableStateOf(false) }
+62-    val consentReady = AdPolicy.adsConsentGranted
+63:    val canPreloadRewarded = AdPolicy.canLoadAds()
+64:    val rewardedReady = LevelPlayAds.rewardedReady || rewardedManager.isReady
+65-    // Si un proveedor ya tiene inventario, el estado "cargando" del otro
+66-    // no debe ocultar que hay un anuncio disponible ni hacer parpadear el botón.
+67:    val rewardedLoading = !rewardedReady &&
+68:        (LevelPlayAds.rewardedLoading || rewardedManager.isLoading)
+69-
+70:    LaunchedEffect(visible, consentReady, remainingMinutes, rewardedReady, rewardedLoading) {
+71:        Log.i("TVM_REWARDED_UI", "VISIBLE=$visible consent=$consentReady remainingMinutes=$remainingMinutes ready=$rewardedReady loading=$rewardedLoading levelPlayInitialized=${LevelPlayAds.isInitialized}")
+72-    }
+73-
+74:    fun requestConsentAndPrepareRewarded() {
+75-        val act = activity ?: run {
+76-            Toast.makeText(context, tr("ad_unavailable", language), Toast.LENGTH_SHORT).show()
+77-            return
+78-        }
+79:        Log.i("TVM_REWARDED_UI", "CONSENT_REQUEST")
+80-        AdsConsentManager.requestConsent(act) {
+81:            Log.i("TVM_REWARDED_UI", "CONSENT_READY_APPODEAL")
+82:            rewardedManager.load(force = true)
+83-        }
+84-    }
+85-
+86:    fun showRewardedAdNow() {
+87-        Log.i(
+88:            "TVM_REWARDED_UI",
+89-            "SHOW_REQUEST nextMinutes=${AdPolicy.getNextRewardMinutes()} " +
+90:                "ready=${rewardedManager.isReady} cooldown=$rewardedCooldownMinutes"
+91-        )
+92-
+93:        // Segunda protección: no permitir mostrar Rewarded durante el cooldown.
+94:        if (AdPolicy.getRewardedCooldownRemainingMs() > 0L) {
+95:            val minutes = AdPolicy.getRewardedCooldownRemainingMinutes()
+96-
+97-            Toast.makeText(
+98-                context,
+99:                formatTr("reward_cooldown_remaining", language, minutes),
+100-                Toast.LENGTH_SHORT
+101-            ).show()
+102-            return
+103-        }
+104-
+105-        // Comprobar también consentimiento, beneficio activo y política global.
+106:        if (!AdPolicy.canShowRewarded()) {
+107:            Log.w("TVM_REWARDED_UI", "REWARDED_BLOCKED_BY_AD_POLICY")
+108-            return
+109-        }
+110-
+111:        if (!rewardedReady) {
+112-            // LevelPlay es el proveedor primario. Appodeal queda como alternativa
+113-            // independiente si LevelPlay todavía no tiene una impresión lista.
+114:            LevelPlayAds.loadRewarded()
+115:            rewardedManager.load(force = true)
+116-            Toast.makeText(context, tr("ad_try_again", language), Toast.LENGTH_SHORT).show()
+117-            return
+118-        }
+--
+120-        if (AdPolicy.tryConsumeReward()) {
+121-            val rewardMinutes = AdPolicy.getNextRewardMinutes()
+122-            val rewardCallback: () -> Unit = {
+123:                Log.i("TVM_REWARDED_UI", "REWARD_EARNED minutes=$rewardMinutes")
+124-                AdPolicy.disableAdsForMinutes(context, rewardMinutes)
+125:                AdPolicy.markRewardedShown(context)
+126-                Toast.makeText(
+127-                    context,
+128-                    formatTr("ads_disabled_minutes", language, rewardMinutes),
+--
+132-            val closedCallback: () -> Unit = { AdPolicy.releaseRewardLock() }
+133-            val unavailableCallback: () -> Unit = {
+134-                AdPolicy.releaseRewardLock()
+135:                LevelPlayAds.loadRewarded()
+136:                rewardedManager.load(force = true)
+137-                Toast.makeText(context, tr("ad_unavailable", language), Toast.LENGTH_SHORT).show()
+138-            }
+139:            val shown = if (LevelPlayAds.rewardedReady) {
+140:                Log.i("TVM_REWARDED_UI", "REWARDED_PROVIDER=LEVELPLAY")
+141:                LevelPlayAds.showRewarded(
+142-                    activity = activity,
+143-                    onReward = rewardCallback,
+144-                    onClosed = closedCallback,
+145-                    onUnavailable = unavailableCallback
+146-                )
+147-            } else {
+148:                Log.i("TVM_REWARDED_UI", "REWARDED_PROVIDER=APPODEAL_FALLBACK")
+149:                rewardedManager.show(
+150-                    activity = activity,
+151-                    onReward = rewardCallback,
+152-                    onClosed = closedCallback,
+--
+169-            confirmButton = {
+170-                TextButton(onClick = {
+171-                    showRewardNotice = false
+172:                    showRewardedAdNow()
+173-                }) { Text(tr("watch_ad", language)) }
+174-            },
+175-            dismissButton = {
+--
+196-        ) {
+197-            Column(Modifier.weight(1f)) {
+198-                Text(
+199:                    text = if (remainingMinutes > 0) tr("ad_paused", language) else tr("ad_free", language),
+200-                    color = Color.White,
+201-                    fontSize = 14.sp
+202-                )
+203-                Text(
+204-                    text = when {
+205:                        remainingMinutes > 0 -> "${remainingMinutes} min"
+206:                        rewardedCooldownMinutes > 0 ->
+207:                            formatTr("reward_cooldown_remaining", language, rewardedCooldownMinutes)
+208-                        !consentReady -> tr("reward_consent_required", language)
+209:                        rewardedReady ->
+210-                            formatTr("reward_ready_minutes", language, AdPolicy.getNextRewardMinutes())
+211:                        rewardedLoading -> tr("ad_loading", language)
+212-                        else -> translateAdStatus(
+213:                            if (LevelPlayAds.isInitialized) LevelPlayAds.rewardedStatus
+214:                            else rewardedManager.statusText,
+215-                            language
+216-                        )
+217-                    },
+--
+220-                )
+221-            }
+222-
+223:            if (remainingMinutes <= 0) {
+224-                TextButton(
+225:                    enabled = (rewardedReady || !rewardedLoading) &&
+226:                        (!consentReady || rewardedCooldownMinutes <= 0),
+227-                    onClick = {
+228:                        Log.i("TVM_REWARDED_UI", "BUTTON_CLICK consent=$consentReady ready=$rewardedReady levelPlay=${LevelPlayAds.rewardedReady} appodeal=${rewardedManager.isReady} nextMinutes=${AdPolicy.getNextRewardMinutes()}")
+229:                        if (!consentReady) requestConsentAndPrepareRewarded() else showRewardNotice = true
+230-                    }
+231-                ) {
+232-                    Text(
+233-                        when {
+234-                            !consentReady -> tr("reward_configure", language)
+235:                            rewardedCooldownMinutes > 0 ->
+236:                                formatTr("reward_cooldown_remaining", language, rewardedCooldownMinutes)
+237:                            rewardedReady ->
+238-                                formatTr("reward_watch_minutes", language, AdPolicy.getNextRewardMinutes())
+239:                            rewardedLoading -> tr("loading", language)
+240-                            else -> tr("reward_prepare", language)
+241-                        }
+242-                    )
+--
+249-    // El beneficio bloquea la visualización, no la preparación del inventario.
+250-    // No observar ready/loading aquí: un fallo no debe iniciar un bucle de carga.
+251-    LaunchedEffect(
+252:        canPreloadRewarded,
+253:        AppodealAds.isInitialized,
+254:        LevelPlayAds.isInitialized
+255-    ) {
+256:        if (canPreloadRewarded) {
+257:            Log.i("TVM_REWARDED_UI", "AUTO_PRELOAD nextMinutes=${AdPolicy.getNextRewardMinutes()}")
+258-            scope.launch {
+259:                if (!LevelPlayAds.rewardedReady && !LevelPlayAds.rewardedLoading) {
+260:                    LevelPlayAds.loadRewarded()
+261-                }
+262:                if (!rewardedManager.isReady && !rewardedManager.isLoading) {
+263:                    rewardedManager.load()
+264-                }
+265-            }
+266-        }
+--
+269-
+270-
+271-@Composable
+272:fun BannerAd() {
+273-    val activity = LocalContext.current as? ComponentActivity ?: return
+274-    var refreshTick by remember { mutableStateOf(0L) }
+275-    var levelPlayFailed by remember { mutableStateOf(false) }
+--
+287-        AdPolicy.adsConsentGranted,
+288-        AdPolicy.adBlockRestored,
+289-        AdPolicy.adsDisabledUntil
+290:    ) { AdPolicy.canShowAds() }
+291-
+292:    // LevelPlay tiene prioridad para el espacio de banner. Appodeal solo se
+293-    // activa como alternativa cuando LevelPlay no está inicializado o no llena.
+294-    val useLevelPlay = canDisplay &&
+295:        LevelPlayAds.isInitialized &&
+296-        !levelPlayFailed &&
+297:        BuildConfig.LEVELPLAY_BANNER_AD_UNIT_ID.isNotBlank()
+298-
+299-    if (useLevelPlay) {
+300:        var bannerView by remember(activity) { mutableStateOf<LevelPlayBannerAdView?>(null) }
+301-
+302-        AndroidView(
+303-            factory = { context ->
+304:                val config = LevelPlayBannerAdView.Config.Builder()
+305:                    .setAdSize(LevelPlayAdSize.BANNER)
+306-                    .build()
+307:                LevelPlayBannerAdView(
+308-                    context,
+309:                    BuildConfig.LEVELPLAY_BANNER_AD_UNIT_ID,
+310-                    config
+311-                ).also { view ->
+312:                    view.setBannerListener(object : LevelPlayBannerAdViewListener {
+313-                        override fun onAdLoaded(adInfo: LevelPlayAdInfo) {
+314-                            levelPlayLoaded = true
+315:                            Log.i("TVM_LevelPlayBanner", "BANNER_LOADED")
+316:                            // Evitar que un banner anterior de Appodeal permanezca visible.
+317:                            Appodeal.hide(activity, Appodeal.BANNER)
+318-                        }
+319-
+320-                        override fun onAdLoadFailed(error: LevelPlayAdError) {
+321-                            levelPlayLoaded = false
+322-                            levelPlayFailed = true
+323:                            Log.w("TVM_LevelPlayBanner", "BANNER_LOAD_FAILED error=$error; using Appodeal fallback")
+324-                        }
+325-
+326-                        override fun onAdDisplayed(adInfo: LevelPlayAdInfo) {
+327:                            Log.i("TVM_LevelPlayBanner", "BANNER_DISPLAYED")
+328-                        }
+329-
+330-                        override fun onAdDisplayFailed(adInfo: LevelPlayAdInfo, error: LevelPlayAdError) {
+331-                            levelPlayFailed = true
+332:                            Log.w("TVM_LevelPlayBanner", "BANNER_DISPLAY_FAILED error=$error")
+333-                        }
+334-
+335-                        override fun onAdClicked(adInfo: LevelPlayAdInfo) = Unit
+--
+337-                        override fun onAdCollapsed(adInfo: LevelPlayAdInfo) = Unit
+338-                        override fun onAdLeftApplication(adInfo: LevelPlayAdInfo) = Unit
+339-                    })
+340:                    bannerView = view
+341-                    view.loadAd()
+342-                }
+343-            },
+--
+346-                .height(50.dp)
+347-        )
+348-
+349:        DisposableEffect(bannerView) {
+350-            onDispose {
+351:                bannerView?.destroy()
+352:                bannerView = null
+353-                levelPlayLoaded = false
+354-            }
+355-        }
+356-    } else {
+357:        AppodealBannerFallback(activity, canDisplay && AppodealAds.isInitialized)
+358-    }
+359-}
+360-
+361-@Composable
+362:private fun AppodealBannerFallback(
+363-    activity: ComponentActivity,
+364-    canDisplay: Boolean
+365-) {
+366-    DisposableEffect(activity, canDisplay) {
+367:        // Appodeal es fallback exclusivo: nunca se muestra a la vez que el banner LevelPlay.
+368-        var settingsScreenActive = canDisplay
+369-        var showRequested = false
+370-
+371:        fun showBannerIfAvailable() {
+372-            if (
+373-                settingsScreenActive &&
+374-                !showRequested &&
+375-                !activity.isFinishing &&
+376-                !activity.isDestroyed &&
+377:                Appodeal.isLoaded(Appodeal.BANNER)
+378-            ) {
+379-                showRequested = true
+380:                val accepted = Appodeal.show(activity, Appodeal.BANNER_BOTTOM)
+381:                Log.i("TVM_AppodealBanner", "BANNER_SHOW_REQUEST accepted=$accepted")
+382-                if (!accepted) showRequested = false
+383-            }
+384-        }
+385-
+386-        if (canDisplay) {
+387:            Appodeal.setBannerCallbacks(object : BannerCallbacks {
+388:                override fun onBannerLoaded(height: Int, isPrecache: Boolean) {
+389:                    AdLossTracker.recordLoaded("appodeal_banner")
+390:                    showBannerIfAvailable()
+391-                }
+392:                override fun onBannerFailedToLoad() {
+393-                    showRequested = false
+394:                    AdLossTracker.recordFailed("appodeal_banner", "No se pudo cargar")
+395-                }
+396:                override fun onBannerShown() {
+397:                    AdLossTracker.recordShown("appodeal_banner")
+398-                }
+399:                override fun onBannerShowFailed() {
+400-                    showRequested = false
+401:                    Log.w("TVM_AppodealBanner", "BANNER_SHOW_FAILED")
+402-                }
+403:                override fun onBannerClicked() = Unit
+404:                override fun onBannerExpired() {
+405-                    showRequested = false
+406:                    Log.d("TVM_AppodealBanner", "BANNER_EXPIRED")
+407-                }
+408-            })
+409:            showBannerIfAvailable()
+410-        }
+411-
+412-        onDispose {
+413-            settingsScreenActive = false
+414:            Appodeal.hide(activity, Appodeal.BANNER)
+415-        }
+416-    }
+417-}
+--
+425-@Composable
+426-fun NativeAdCard() {
+427-    val activity = LocalContext.current as? ComponentActivity ?: return
+428:    val canDisplay = AdPolicy.canShowAds() &&
+429:        AppodealAds.isInitialized &&
+430:        Appodeal.isInitialized(Appodeal.NATIVE)
+431-    if (!canDisplay) return
+432-
+433:    // Reading this Compose state makes the view retry registration when the
+434:    // SDK reports a fresh native creative; no polling loop or repeated cache calls.
+435-    val nativeAdsRevision = AppodealAds.nativeAdsRevision
+436-    if (!Appodeal.isLoaded(Appodeal.NATIVE)) return
+437-    var registered by remember(activity) { mutableStateOf(false) }
+
+========== app/src/main/java/com/jose007/tvmundo/tvmundial/MainActivity.kt ==========
+66-import com.jose007.tvmundo.tvmundial.ui.player.PlayerHeader
+67-import com.jose007.tvmundo.tvmundial.ui.player.PlayerIdlePlaceholder
+68-import com.jose007.tvmundo.tvmundial.ui.settings.AjustesProfesionalesScreen
+69:import com.jose007.tvmundo.tvmundial.ui.ads.RewardedAdBar
+70:import com.jose007.tvmundo.tvmundial.ui.ads.BannerAd
+71-import com.jose007.tvmundo.tvmundial.ui.ads.NativeAdCard
+72-import com.jose007.tvmundo.tvmundial.AppodealAds
+73:import com.jose007.tvmundo.tvmundial.AppodealRewardedAdManager
+74-
+75-import kotlinx.coroutines.delay
+76-import java.util.concurrent.TimeUnit
+77-import com.jose007.tvmundo.tvmundial.utils.LocaleManager
+78:import com.jose007.tvmundo.tvmundial.workers.ChannelScanWorker
+79-import com.jose007.tvmundo.tvmundial.core.performance.AppPerformanceMonitor
+80-
+81-// canales, cambiar pestaña o recomponer el Home.
+--
+100-    // cuando el usuario selecciona un canal, sube viewCount, llega una página remota
+101-    // o Compose recompone la sección. Se conservan los mismos ítems visibles y solo
+102-    // se agregan nuevos canales al final.
+103:    fun stableChannels(categoryKey: String, channels: List<Channel>): List<Channel> {
+104:        if (channels.isEmpty()) return emptyList()
+105-        // Las secciones masivas (especialmente General) ya vienen con orden estable desde
+106-        // el índice. Copiar y reconstruir mapas de miles de elementos durante cada página
+107-        // causaba pausas visibles al deslizar. En ellas se conserva la lista original.
+108:        if (channels.size > 600) return channels
+109-
+110:        val byUrl = LinkedHashMap<String, Channel>(channels.size)
+111:        channels.forEach { channel ->
+112:            val key = channel.url.trim()
+113:            if (key.isNotEmpty() && !byUrl.containsKey(key)) byUrl[key] = channel
+114-        }
+115-
+116-        val available = byUrl.keys
+--
+141-private fun firstLaunchMessage(language: String): FirstLaunchMessage = when (language.lowercase()) {
+142-    "en" -> FirstLaunchMessage(
+143-        "Welcome to TV Mundial",
+144:        "On the first launch, the app downloads and organizes the channel catalog in the background. Categories and their totals will appear progressively. This may take a few minutes depending on your connection and device. You can already watch the channels shown. Keep the app open until the initial preparation finishes; this process is performed only once.",
+145-        "Got it"
+146-    )
+147-    "pt" -> FirstLaunchMessage(
+--
+267-        LocaleManager.init(this)
+268-        // ⚠️ SIEMPRE primero
+269-        super.onCreate(savedInstanceState)
+270:        AdPolicy.initializeSessionIfNeeded()
+271-        lifecycleScope.launch {
+272-            delay(8_000L)
+273-            AppPerformanceMonitor.logDetailedReport("startup_8s")
+--
+275-            AppPerformanceMonitor.logDetailedReport("startup_20s")
+276-        }
+277-
+278:        AdRevenueTracker.initialize(applicationContext)
+279-        AdPolicy.loadPersistedAdBlock(this)
+280-
+281-        // Appodeal integra Stack Consent Manager y resuelve el consentimiento
+282-        // antes de que sus redes puedan servir anuncios.
+283-        AdsConsentManager.requestConsent(this) {
+284:            Log.i("TVM_Appodeal", "SDK inicializado; formatos Banner y Rewarded habilitados")
+285-        }
+286-
+287-        // Ejecuta cada 6 horas (recomendado para IPTV)
+--
+290-            .setRequiresBatteryNotLow(true)
+291-            .build()
+292-
+293:        val workRequest = PeriodicWorkRequestBuilder<ChannelScanWorker>(
+294-            12, TimeUnit.HOURS
+295-        )
+296-            .setConstraints(scanConstraints)
+--
+303-
+304-        // Encola el trabajo sin duplicarlo
+305-        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+306:            "channel_scan_worker",                 // Nombre único
+307-            ExistingPeriodicWorkPolicy.KEEP,       // Evita duplicados
+308-            workRequest
+309-        )
+--
+349-fun IPTVScreen(viewModel: IPTVViewModel = viewModel()) {
+350-
+351-    var liveStartTime by remember { mutableStateOf(0L) }
+352:    var rewardedShownThisSession by remember { mutableStateOf(false) }
+353-    var showExitDialog by remember { mutableStateOf(false) }
+354-
+355-    val rawContext = LocalContext.current
+--
+359-
+360-    // 💰 ADS
+361-    // Se conserva el manager para compatibilidad con los componentes del catálogo,
+362:    // pero MainActivity no carga ni presenta interstitials durante la navegación.
+363-    val adManager = remember(activity) { AdManager(activity ?: appContext) }
+364:    val rewardedManager = remember(activity) { AppodealRewardedAdManager(activity ?: appContext) }
+365-
+366-    // 🎬 EXOPLAYER ÚNICO Y COMPARTIDO
+367-    // 1) PlayerManager reproducía el audio.
+--
+375-    DisposableEffect(exoPlayer) {
+376-        AdPlaybackGuard.register(
+377-            isPlaying = { exoPlayer.isPlaying },
+378:            pause = {
+379:                exoPlayer.pause()
+380-                exoPlayer.playWhenReady = false
+381-            },
+382:            resume = {
+383-                // Reanudar de forma segura cuando vuelve desde AdActivity.
+384-                // prepare() evita que quede en estado IDLE luego de perder foco.
+385-                if (exoPlayer.mediaItemCount > 0) {
+--
+400-    // PlayerView usa los controles internos de ExoPlayer. Esos botones no cambian
+401-    // playbackRequested del ViewModel, por lo que el efecto anterior no detectaba
+402-    // las pausas/reanudaciones hechas directamente desde el reproductor.
+403:    var userPausedPlayback by remember { mutableStateOf(false) }
+404-
+405-    val playerAdListener = remember(exoPlayer, adManager, activity) {
+406-        object : Player.Listener {
+--
+409-                if (reason != Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST) return
+410-
+411-                if (!playWhenReady) {
+412:                    val userPausedLiveStream =
+413-                        exoPlayer.playbackState == Player.STATE_READY &&
+414-                            exoPlayer.mediaItemCount > 0
+415-
+416:                    if (userPausedLiveStream && viewModel.playbackRequested.value) {
+417:                        userPausedPlayback = true
+418-                        Log.i(
+419:                            "TVM_AppodealInterstitial",
+420:                            "PLAYER_USER_PAUSE loaded=${adManager.isLoaded()}"
+421-                        )
+422-                        val accepted = adManager.show(
+423-                            activity,
+424-                            onAfterAd = {
+425-                                // Al cerrar/fallar el anuncio se limpia la pausa pendiente.
+426-                                // Evita que una reanudación automática del player deje
+427:                                // armado un segundo intento de interstitial.
+428:                                userPausedPlayback = false
+429-                                SmartExperiencePolicy.recordPlaybackStarted()
+430-                            }
+431-                        )
+432-                        Log.i(
+433:                            "TVM_AppodealInterstitial",
+434:                            "PLAYER_PAUSE_AD_REQUEST accepted=$accepted"
+435-                        )
+436-                    }
+437:                    SmartExperiencePolicy.recordPlaybackPaused()
+438-                } else {
+439:                    if (userPausedPlayback) {
+440:                        userPausedPlayback = false
+441-                        val accepted = adManager.show(
+442-                            activity,
+443-                            onAfterAd = { SmartExperiencePolicy.recordPlaybackStarted() },
+444:                            resumeEvent = true
+445-                        )
+446-                        if (!accepted) SmartExperiencePolicy.recordPlaybackStarted()
+447-                        Log.i(
+448:                            "TVM_AppodealInterstitial",
+449:                            "PLAYER_RESUME_AD_REQUEST accepted=$accepted loaded=${adManager.isLoaded()}"
+450-                        )
+451-                    } else {
+452-                        SmartExperiencePolicy.recordPlaybackStarted()
+453-                    }
+454:                    Log.d("TVM_SMART_ADS", "PLAYER_USER_RESUME")
+455-                }
+456-            }
+457-        }
+--
+463-    }
+464-
+465-    // Se conserva el seguimiento del ciclo de vida para el reproductor.
+466:    // No se muestran ni precargan interstitials al volver de segundo plano.
+467-    val lifecycleOwner = LocalLifecycleOwner.current
+468-
+469-    DisposableEffect(lifecycleOwner, activity) {
+--
+478-                }
+479-
+480-                Lifecycle.Event.ON_START -> {
+481:                    // Si estamos regresando desde un anuncio, no disparamos App Resume Ad
+482-                    // ni volvemos a pausar el player. Solo dejamos que el callback del anuncio
+483-                    // reanude la reproducción.
+484-                    if (AdPlaybackGuard.isAdInProgress()) return@LifecycleEventObserver
+--
+548-    val current by viewModel.current.collectAsState()
+549-    val playbackRequested by viewModel.playbackRequested.collectAsState()
+550-    val favorites by viewModel.favorites.collectAsState()
+551:    val allChannels by viewModel.allChannels.collectAsState()
+552-    val scanUiState by viewModel.scanUiState.collectAsState()
+553:    val isChannelScanRunning by viewModel.isChannelScanRunning.collectAsState()
+554-    val isRemoteLoading by viewModel.isLoadingRemotePage.collectAsState()
+555-    val isCatalogSynchronizing by viewModel.isSynchronizingRemoteCatalog.collectAsState()
+556:    val hasMoreRemoteChannels by viewModel.hasMoreRemoteChannels.collectAsState()
+557-    val remoteCatalogError by viewModel.remoteCatalogError.collectAsState()
+558-    val remoteCatalogInspector by viewModel.remoteCatalogInspector.collectAsState()
+559-    val loadingSectionKey by viewModel.loadingSectionKey.collectAsState()
+--
+585-    }
+586-
+587-    // El bootstrap de categorías no se reinicia con cada lote Firebase. Reiniciarlo por
+588:    // allChannels.size provocaba decenas de conteos SQL y recomposiciones durante el scroll.
+589-    LaunchedEffect(Unit) {
+590-        delay(500L)
+591-        viewModel.ensureCategorySectionsLoaded()
+--
+596-    // Ventana ligera para filas especiales. El catálogo completo permanece en Room y
+597-    // las categorías/búsquedas se consultan por páginas; no se transforma toda la lista
+598-    // global durante cada lote Firebase ni durante cada gesto.
+599:    val catalogSample = remember(allChannels.size) {
+600:        allChannels.asSequence()
+601-            .filter { it.url.isNotBlank() && it.name.isNotBlank() }
+602-            .distinctBy { it.url.trim().removeSuffix("/").lowercase() }
+603-            .take(900)
+--
+610-        viewModel.searchCatalog(search, selectedCountry, selectedCategory, reset = true)
+611-    }
+612-
+613:    val filtered = searchCatalogState.channels
+614-    val countries = searchCountries
+615-    val categories = searchCategories
+616-
+617:    val popularChannels = remember(catalogSample) {
+618-        catalogSample.sortedWith(
+619:            compareByDescending<Channel> { it.viewCount }
+620-                .thenByDescending { it.reliabilityScore }
+621-                .thenBy { it.name }
+622-        ).take(20)
+623-    }
+624-
+625:    val continueWatchingChannel = remember(allChannels, current) {
+626:        viewModel.getLastSavedChannelForUi(appContext)?.takeIf { it.url != current?.url }
+627-    }
+628-
+629:    val trendingChannels = remember(catalogSample) {
+630-        // Se entrega una ventana un poco mayor para que la memoria de la fila conserve
+631-        // los ítems visibles aunque cambie viewCount/reliabilityScore después de seleccionar.
+632-        catalogSample
+633-            .distinctBy { it.url.trim() }
+634-            .sortedWith(
+635:                compareByDescending<Channel> { it.viewCount }
+636-                    .thenByDescending { it.reliabilityScore }
+637-                    .thenByDescending { it.lastWorking }
+638-                    .thenBy { it.name }
+--
+644-        "${it.url.trim().lowercase()}|${it.name.trim().lowercase()}|${it.country.trim().lowercase()}"
+645-    }.orEmpty()
+646-
+647:    val recommendedChannels = remember(catalogSample, currentRecommendationKey, favorites) {
+648:        viewModel.getRecommendedChannels(current, 16)
+649-            .filterNot { candidate ->
+650-                val playing = current ?: return@filterNot false
+651-                candidate.url.trim().equals(playing.url.trim(), ignoreCase = true) ||
+--
+654-            }
+655-    }
+656-
+657:    val recommendationReason = remember(recommendedChannels, currentRecommendationKey, languageCode) {
+658:        recommendedChannels.firstOrNull()
+659-            ?.let { viewModel.getRecommendationReason(it, current, languageCode) }
+660-            .orEmpty()
+661-    }
+662-
+663:    val countryChannels = remember(catalogSample, current) {
+664:        viewModel.getCountryChannels(16)
+665-    }
+666-    val preferredCountry = remember { viewModel.getPreferredCountry() }
+667-
+668-
+669:    LaunchedEffect(activity, AdPolicy.adsConsentGranted, AppodealAds.isInitialized, allChannels.isNotEmpty()) {
+670-        // Esperar a recuperar el beneficio antes de continuar.
+671-        AdPolicy.loadPersistedAdBlock(appContext).join()
+672-        viewModel.initFavorites(appContext)
+673-
+674:        // La precarga de interstitial es automática en Appodeal; el formato solo
+675-        // se presenta en una pausa natural iniciada por el usuario.
+676:        // Rewarded conserva su carga manual y bajo acción explícita.
+677:        if (allChannels.isNotEmpty()) {
+678-            delay(2_500L)
+679:            if (AdPolicy.canLoadAds()) {
+680-                adManager.load()
+681:                rewardedManager.load(force = true)
+682-            }
+683-        }
+684-    }
+685-
+686-    var restored by remember { mutableStateOf(false) }
+687:    LaunchedEffect(allChannels) {
+688:        if (!restored && allChannels.isNotEmpty()) {
+689-            // Siempre recuperar el último canal. Si no existe, el ViewModel elige
+690-            // una recomendación local estable según historial, país y categoría.
+691:            viewModel.restoreLastChannel(appContext)
+692-            restored = true
+693-        }
+694-    }
+--
+704-        if (!playbackRequested) {
+705-            val userStoppedPlayback = wasPlaybackRequested && current != null
+706-            wasPlaybackRequested = false
+707:            exoPlayer.pause()
+708-            exoPlayer.clearVideoSurface()
+709-
+710:            // No mostrar interstitial por pausa del sistema, cambio de pantalla,
+711-            // retorno de segundo plano ni durante otro anuncio. Solo tras una
+712-            // detención real del usuario y si la política de experiencia lo permite.
+713-            if (
+--
+720-                    adManager.show(activity)
+721-                }
+722-            }
+723:            SmartExperiencePolicy.recordPlaybackPaused()
+724-            return@LaunchedEffect
+725-        }
+726-        wasPlaybackRequested = true
+727:        current?.let { channel ->
+728-            // PlayerManager es el único responsable de detener/preparar el stream.
+729-            // Evita un doble stop/clear que liberaba y reconstruía buffers dos veces.
+730-            liveStartTime = System.currentTimeMillis()
+731-            AdPolicy.liveStartedAt = liveStartTime
+732:            rewardedShownThisSession = false
+733:            viewModel.saveLastChannel(appContext, channel)
+734-            // Reproducción centralizada: fuerza HLS/DASH/SS/RTSP según la URL
+735-            // y conserva las cabeceras IPTV en manifiestos y segmentos.
+736:            viewModel.playUrl(channel.url)
+737-            SmartExperiencePolicy.recordPlaybackStarted()
+738-            exoPlayer.volume = if (uiSettings.startMuted) 0f else 1f
+739:            viewModel.addHistory(channel.name)
+740-
+741:            // No se programa publicidad interstitial durante la reproducción
+742-            // ni se condiciona el cambio de canal a la presentación de anuncios.
+743-            scope.launch {
+744-                // Reintentar la comprobación si el stream tarda en empezar o entra
+745:                // en buffering. Nunca habilitar interstitial hasta 90 s de reproducción
+746-                // estable real, y detener el seguimiento al pausar/cambiar de canal.
+747-                repeat(12) {
+748-                    delay(15_000L)
+749-                    if (
+750:                        viewModel.current.value?.url != channel.url ||
+751-                        !viewModel.playbackRequested.value
+752-                    ) return@launch
+753-                    if (exoPlayer.isPlaying && SmartExperiencePolicy.recordStablePlayback()) {
+--
+758-            }
+759-            scope.launch {
+760-                delay(5 * 60_000L)
+761:                if (viewModel.current.value?.url == channel.url && exoPlayer.isPlaying) {
+762:                    viewModel.logWatchMilestone(channel, 5)
+763-                }
+764-            }
+765-        }
+--
+801-                current = current,
+802-                isFavorite = favorites.contains(current!!.url),
+803-                showStatusBadges = uiSettings.showStatusBadges,
+804:                showChannelInfo = uiSettings.showChannelInfo,
+805-                professionalMode = uiSettings.professionalMode,
+806-                language = languageCode,
+807-                onFavoriteClick = { current?.let { viewModel.toggleFavorite(it, appContext) } },
+808:                onPreviousChannel = {
+809:                    viewModel.selectPreviousViewedChannel()
+810-                },
+811:                onNextChannel = {
+812-                    viewModel.smartZap(forward = true)
+813-                },
+814-                smartSuggestionEnabled = uiSettings.smartSuggestions,
+815-                smartAutoPlayEnabled = uiSettings.smartAutoPlay,
+816:                suggestedChannel = viewModel.peekSmartChannel(forward = true),
+817:                onSuggestedChannel = {
+818-                    viewModel.smartZap(forward = true)
+819-                }
+820-            )
+--
+875-        if (tab == 5 && showCatalogStatus) {
+876-            CatalogLoadingBar(
+877-                language = languageCode,
+878:                visibleChannels = remoteCatalogInspector.roomChannels.coerceAtLeast(allChannels.size),
+879-                active = catalogStatusActive,
+880-                phase = remoteCatalogInspector.phase,
+881-                onDetails = { showCatalogInspector = true },
+--
+888-                state = remoteCatalogInspector,
+889-                language = languageCode,
+890-                onDismiss = { showCatalogInspector = false },
+891:                onRetry = {
+892-                    showCatalogInspector = false
+893:                    viewModel.loadInitialRemoteChannels()
+894-                }
+895-            )
+896-        }
+--
+900-                .weight(1f)
+901-                .fillMaxWidth()
+902-        ) {
+903:            if (allChannels.isEmpty()) {
+904-                InitialCatalogLoading(
+905-                    isLoading = isRemoteLoading,
+906-                    language = languageCode,
+907:                    onRetry = viewModel::loadInitialRemoteChannels
+908-                )
+909-            } else when (tab) {
+910-                0 -> ProfessionalHomeContent(
+911:                    allChannels = filtered,
+912:                    popularChannels = popularChannels,
+913:                    continueWatchingChannel = continueWatchingChannel,
+914:                    trendingChannels = trendingChannels,
+915:                    recommendedChannels = recommendedChannels,
+916-                    recommendationReason = recommendationReason,
+917:                    countryChannels = countryChannels,
+918-                    preferredCountry = preferredCountry,
+919-                    viewModel = viewModel,
+920-                    favorites = favorites,
+921-                    adManager = adManager,
+922-                    activity = activity,
+923-                    exoPlayer = exoPlayer,
+924:                    showBannerAds = false,
+925-                    compactCards = uiSettings.compactCards,
+926:                    showChannelInfo = uiSettings.showChannelInfo,
+927-                    showStatusBadges = uiSettings.showStatusBadges,
+928-                    professionalMode = uiSettings.professionalMode,
+929-                    language = languageCode,
+930-                    isRemoteLoading = isRemoteLoading,
+931:                    hasMoreRemoteChannels = hasMoreRemoteChannels,
+932-                    loadingSectionKey = loadingSectionKey,
+933-                    sectionHasMoreLocal = sectionHasMoreLocal,
+934-                    categorySections = categorySections,
+935:                    catalogSize = allChannels.size,
+936-                    onLoadMoreRemote = viewModel::loadNextCategoryBlock
+937-                )
+938-
+939-                1 -> ProfessionalRows(
+940-                    title = "🔥 ${tr("popular", languageCode)}",
+941:                    list = popularChannels,
+942-                    viewModel = viewModel,
+943-                    favorites = favorites,
+944-                    adManager = adManager,
+945-                    activity = activity,
+946-                    exoPlayer = exoPlayer,
+947:                    showBannerAds = false,
+948-                    compactCards = uiSettings.compactCards,
+949:                    showChannelInfo = uiSettings.showChannelInfo,
+950-                    showStatusBadges = uiSettings.showStatusBadges,
+951-                    professionalMode = uiSettings.professionalMode,
+952-                    language = languageCode,
+953-                    isRemoteLoading = isRemoteLoading,
+954:                    hasMoreRemoteChannels = hasMoreRemoteChannels,
+955-                    loadingSectionKey = loadingSectionKey,
+956-                    sectionHasMoreLocal = sectionHasMoreLocal,
+957:                    catalogSize = allChannels.size,
+958-                    allowPagination = false,
+959:                    onLoadMoreRemote = viewModel::loadMoreChannelsForSection
+960-                )
+961-
+962-                2 -> {
+963:                    val favoriteChannels = remember(favorites, allChannels.size) {
+964:                        viewModel.getFavoriteChannelsForUi(appContext, allChannels)
+965-                    }
+966-                    ProfessionalRows(
+967-                        title = "⭐ ${tr("saved", languageCode)}",
+968:                        list = favoriteChannels,
+969-                        viewModel = viewModel,
+970-                        favorites = favorites,
+971-                        adManager = adManager,
+972-                        activity = activity,
+973-                        exoPlayer = exoPlayer,
+974:                        showBannerAds = false,
+975-                        compactCards = uiSettings.compactCards,
+976:                        showChannelInfo = uiSettings.showChannelInfo,
+977-                        showStatusBadges = uiSettings.showStatusBadges,
+978-                        professionalMode = uiSettings.professionalMode,
+979-                        language = languageCode,
+980:                        emptyText = tr("no_saved_channels", languageCode),
+981-                        isRemoteLoading = isRemoteLoading,
+982:                        hasMoreRemoteChannels = hasMoreRemoteChannels,
+983-                        loadingSectionKey = loadingSectionKey,
+984-                        sectionHasMoreLocal = sectionHasMoreLocal,
+985:                        catalogSize = allChannels.size,
+986-                        allowPagination = false,
+987:                        onLoadMoreRemote = viewModel::loadMoreChannelsForSection
+988-                    )
+989-                }
+990-
+--
+1017-                        adManager = adManager,
+1018-                        activity = activity,
+1019-                        exoPlayer = exoPlayer,
+1020:                        showBannerAds = false,
+1021-                        compactCards = uiSettings.compactCards,
+1022:                        showChannelInfo = uiSettings.showChannelInfo,
+1023-                        showStatusBadges = uiSettings.showStatusBadges,
+1024-                        professionalMode = uiSettings.professionalMode,
+1025-                        language = languageCode,
+--
+1027-                            "No hay canales para esta combinación. Quita un filtro o pulsa Limpiar."
+1028-                        } else tr("no_results", languageCode),
+1029-                        isRemoteLoading = searchCatalogState.isLoading,
+1030:                        hasMoreRemoteChannels = false,
+1031-                        loadingSectionKey = if (searchCatalogState.isLoading) "results" else null,
+1032-                        sectionHasMoreLocal = filtered.asSequence()
+1033-                            .map { it.category.trim().lowercase() }
+1034-                            .filter { it.isNotBlank() }
+1035-                            .distinct()
+1036-                            .associateWith { searchCatalogState.hasMore },
+1037:                        catalogSize = searchCatalogState.channels.size,
+1038-                        allowPagination = searchCatalogState.hasMore,
+1039-                        onLoadMoreRemote = { viewModel.loadMoreSearchResults() }
+1040-                    )
+--
+1042-
+1043-                4 -> FuentesScreen(viewModel, languageCode)
+1044-                5 -> Column(Modifier.fillMaxSize()) {
+1045:                    RewardedAdBar(
+1046-                        activity = activity,
+1047:                        rewardedManager = rewardedManager,
+1048-                        context = appContext,
+1049-                        language = languageCode,
+1050-                        visible = true
+--
+1069-                        viewModel.clearHistory()
+1070-                        Toast.makeText(appContext, tr("history_cleared", languageCode), Toast.LENGTH_SHORT).show()
+1071-                    },
+1072:                    onRefreshChannels = {
+1073:                        viewModel.forceRefreshChannels()
+1074:                        Toast.makeText(appContext, tr("updating_channels", languageCode), Toast.LENGTH_SHORT).show()
+1075-                    },
+1076-                    scanStatus = scanUiState,
+1077:                    isScanning = isChannelScanRunning,
+1078-                    onScanNow = {
+1079:                        viewModel.scanChannelsStatus()
+1080-                        Toast.makeText(appContext, tr("scan_started", languageCode), Toast.LENGTH_SHORT).show()
+1081-                    },
+1082-                    showPrivacyOptions = AdsConsentManager.isPrivacyOptionsRequired(),
+--
+1090-                        }
+1091-                    },
+1092-                    language = languageCode,
+1093:                    diagnosticsJson = remember(tab, allChannels.size, isRemoteLoading) {
+1094-                        runCatching {
+1095-                            appContext.openFileInput("coverage_last_sync.json").bufferedReader().use { it.readText() }
+1096-                        }.getOrElse { "Diagnóstico aún no disponible" }
+1097-                    },
+1098:                    visibleChannelCount = allChannels.size,
+1099-                    playerActive = current != null && playbackRequested,
+1100-                    showDeveloperDiagnostics = false,
+1101-                    onRestartFullSync = {
+--
+1104-                    }
+1105-                )
+1106-                    }
+1107:                    // Banner y nativo se limitan a Ajustes; no invaden el reproductor.
+1108:                    BannerAd()
+1109-                    NativeAdCard()
+1110-                }
+1111-            }
+--
+1113-            CatalogSyncStatus(
+1114-                // No repetir “Actualizando canales” durante cada página remota.
+1115-                // Solo se muestra mientras aún no hay contenido útil o ante un error real.
+1116:                visible = (allChannels.isEmpty() && isRemoteLoading) || !remoteCatalogError.isNullOrBlank(),
+1117-                isLoading = isRemoteLoading,
+1118-                error = remoteCatalogError,
+1119-                language = languageCode,
+1120:                onRetry = viewModel::loadInitialRemoteChannels,
+1121-                modifier = Modifier.align(Alignment.TopEnd).padding(10.dp)
+1122-            )
+1123-        }
+--
+1129-@Composable
+1130-private fun CatalogLoadingBar(
+1131-    language: String,
+1132:    visibleChannels: Int,
+1133-    active: Boolean,
+1134-    phase: String,
+1135-    onDetails: () -> Unit,
+1136-    onDismiss: () -> Unit
+1137-) {
+1138-    val text = when (language.lowercase()) {
+1139:        "en" -> if (active) "Updating channel catalog" else "Channel update needs attention"
+1140-        "pt" -> if (active) "Atualizando catálogo de canais" else "A atualização precisa de atenção"
+1141-        "fr" -> if (active) "Mise à jour du catalogue" else "La mise à jour nécessite votre attention"
+1142-        "de" -> if (active) "Senderkatalog wird aktualisiert" else "Aktualisierung benötigt Aufmerksamkeit"
+--
+1151-        else -> if (active) "Actualizando catálogo de canales" else "La actualización necesita revisión"
+1152-    }
+1153-    val available = when (language.lowercase()) {
+1154:        "en" -> "$visibleChannels channels available"
+1155:        "pt" -> "$visibleChannels canais disponíveis"
+1156:        "fr" -> "$visibleChannels chaînes disponibles"
+1157:        "de" -> "$visibleChannels Sender verfügbar"
+1158:        "it" -> "$visibleChannels canali disponibili"
+1159:        "ru" -> "Доступно каналов: $visibleChannels"
+1160:        "ar" -> "$visibleChannels قناة متاحة"
+1161:        "tr" -> "$visibleChannels kanal kullanılabilir"
+1162:        "hi" -> "$visibleChannels चैनल उपलब्ध"
+1163:        "zh" -> "已有 $visibleChannels 个频道"
+1164:        "ja" -> "$visibleChannels チャンネル利用可能"
+1165:        "ko" -> "${visibleChannels}개 채널 사용 가능"
+1166:        else -> "$visibleChannels canales disponibles"
+1167-    }
+1168-    val details = when (language.lowercase()) {
+1169-        "en" -> "Details"
+--
+1213-    state: com.jose007.tvmundo.tvmundial.data.catalog.CatalogSyncInspectorState,
+1214-    language: String,
+1215-    onDismiss: () -> Unit,
+1216:    onRetry: () -> Unit
+1217-) {
+1218-    val title = when (language.lowercase()) {
+1219:        "en" -> "Channel loading inspector"
+1220-        "pt" -> "Inspetor de carregamento"
+1221-        else -> "Inspector de carga de canales"
+1222-    }
+1223:    val retry = when (language.lowercase()) {
+1224:        "en" -> "Retry"
+1225-        "pt" -> "Tentar novamente"
+1226-        else -> "Reintentar"
+1227-    }
+--
+1249-                InspectorLine("Nuevos en Room", state.inserted.toString())
+1250-                InspectorLine("Actualizados", state.updated.toString())
+1251-                InspectorLine("Duplicados", state.duplicates.toString())
+1252:                InspectorLine("Canales en Room", state.roomChannels.toString())
+1253-                InspectorLine("Streams en Room", state.roomStreams.toString())
+1254-                InspectorLine("Último lote", state.lastBatchSize.toString())
+1255-                InspectorLine("Cursor", state.cursor ?: "—")
+--
+1264-                }
+1265-            }
+1266-        },
+1267:        confirmButton = { TextButton(onClick = onRetry) { Text(retry) } },
+1268-        dismissButton = { TextButton(onClick = onDismiss) { Text(close) } }
+1269-    )
+1270-}
+--
+1283-    isLoading: Boolean,
+1284-    error: String?,
+1285-    language: String,
+1286:    onRetry: () -> Unit,
+1287-    modifier: Modifier = Modifier
+1288-) {
+1289-    if (!visible) return
+1290-    val updating = when (language.lowercase()) {
+1291:        "en" -> "Updating channels"
+1292-        "pt" -> "Atualizando canais"
+1293-        else -> "Actualizando canales"
+1294-    }
+--
+1321-                Text(failed, color = Color.White, fontSize = 12.sp)
+1322-                Spacer(Modifier.width(6.dp))
+1323-                TextButton(
+1324:                    onClick = onRetry,
+1325-                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
+1326-                ) {
+1327:                    Text(when (language.lowercase()) { "en" -> "Retry"; "pt" -> "Tentar"; else -> "Reintentar" }, fontSize = 11.sp)
+1328-                }
+1329-            }
+1330-        }
+--
+1335-private fun InitialCatalogLoading(
+1336-    isLoading: Boolean,
+1337-    language: String,
+1338:    onRetry: () -> Unit
+1339-) {
+1340-    val title = when (language.lowercase()) {
+1341:        "en" -> "Preparing your channels"
+1342-        "pt" -> "Preparando seus canais"
+1343-        else -> "Preparando tus canales"
+1344-    }
+--
+1347-        "pt" -> "Carregando primeiro o catálogo local e depois atualizando online."
+1348-        else -> "Cargando canales."
+1349-    }
+1350:    val retry = when (language.lowercase()) {
+1351:        "en" -> "Retry"
+1352-        "pt" -> "Tentar novamente"
+1353-        else -> "Reintentar"
+1354-    }
+--
+1394-                }
+1395-                if (!isLoading) {
+1396-                    Spacer(Modifier.height(16.dp))
+1397:                    Button(onClick = onRetry) { Text(retry) }
+1398-                }
+1399-            }
+1400-        }
+1401-    }
+1402-}
+1403-
+1404:// Componentes RewardedAdBar y BannerAd movidos a ui/ads/AdComponents.kt
+
+========== CONFIGURACION DE SDK ==========
+app/build.gradle.kts:26:val releaseSigningProperties = Properties()
+app/build.gradle.kts:27:val releaseSigningFile = rootProject.file("key.properties")
+app/build.gradle.kts:28:if (releaseSigningFile.exists()) {
+app/build.gradle.kts:29:    releaseSigningFile.inputStream().use { releaseSigningProperties.load(it) }
+app/build.gradle.kts:31:val releaseSigningKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+app/build.gradle.kts:32:val releaseSigningConfigured = releaseSigningKeys.all {
+app/build.gradle.kts:33:    !releaseSigningProperties.getProperty(it).isNullOrBlank()
+app/build.gradle.kts:38:        if (releaseSigningConfigured) {
+app/build.gradle.kts:39:            create("release") {
+app/build.gradle.kts:40:                storeFile = file(releaseSigningProperties.getProperty("storeFile"))
+app/build.gradle.kts:41:                storePassword = releaseSigningProperties.getProperty("storePassword")
+app/build.gradle.kts:42:                keyAlias = releaseSigningProperties.getProperty("keyAlias")
+app/build.gradle.kts:43:                keyPassword = releaseSigningProperties.getProperty("keyPassword")
+app/build.gradle.kts:68:        // Appodeal Application Key (identificador público del SDK, no es una contraseña).
+app/build.gradle.kts:69:        buildConfigField("String", "APPODEAL_APP_KEY", "\"1e90837f33ff260102104ab05e7d1caae43f4d11a9ed18bd\"")
+app/build.gradle.kts:71:        // Unity LevelPlay: claves y Ad Unit IDs facilitados por el propietario.
+app/build.gradle.kts:72:        buildConfigField("String", "LEVELPLAY_APP_KEY", "\"29c31b5ed\"")
+app/build.gradle.kts:73:        buildConfigField("String", "LEVELPLAY_REWARDED_AD_UNIT_ID", "\"qx5mhz4mh1l9d4j5\"")
+app/build.gradle.kts:74:        buildConfigField("String", "LEVELPLAY_BANNER_AD_UNIT_ID", "\"v706vndntfkwvvhy\"")
+app/build.gradle.kts:117:        // CONFIGURACIÓN RELEASE
+app/build.gradle.kts:119:        release {
+app/build.gradle.kts:124:            if (releaseSigningConfigured) {
+app/build.gradle.kts:125:                signingConfig = signingConfigs.getByName("release")
+app/build.gradle.kts:149:            // Genera: app/build/outputs/native-debug-symbols/release/native-debug-symbols.zip
+app/build.gradle.kts:165:        // RELEASE TEST: APK FIRMADO PARA PRUEBAS
+app/build.gradle.kts:168:        create("releaseTest") {
+app/build.gradle.kts:169:            initWith(getByName("release"))
+app/build.gradle.kts:171:            signingConfig = signingConfigs.getByName("release")
+app/build.gradle.kts:242:    // Impide publicar una versión release con errores graves detectados por Lint.
+app/build.gradle.kts:249:        checkReleaseBuilds = true
+app/build.gradle.kts:259:tasks.register("verifyReleaseSigning") {
+app/build.gradle.kts:261:        if (!releaseSigningConfigured) {
+app/build.gradle.kts:268:tasks.matching { it.name == "bundleRelease" || it.name == "assembleRelease" }.configureEach {
+app/build.gradle.kts:269:    dependsOn("verifyReleaseSigning")
+app/build.gradle.kts:272:tasks.register("verifyReleaseTestSigning") {
+app/build.gradle.kts:274:        if (!releaseSigningConfigured) {
+app/build.gradle.kts:276:                "Falta key.properties para generar releaseTest."
+app/build.gradle.kts:282:tasks.matching { it.name == "assembleReleaseTest" }.configureEach {
+app/build.gradle.kts:283:    dependsOn("verifyReleaseTestSigning")
+app/build.gradle.kts:289:// Monetización independiente: Appodeal + Unity LevelPlay.
+app/build.gradle.kts:395:    // APPodeal — mediador independiente.
+app/build.gradle.kts:396:    // Se conserva Start.io; Unity Ads se traslada a LevelPlay para evitar
+app/build.gradle.kts:400:    implementation("com.appodeal.ads.sdk:core:4.4.0")
+app/build.gradle.kts:401:    implementation("com.appodeal.ads.sdk.adapters:startio:5.2.4.0")
+app/build.gradle.kts:404:    // UNITY LEVELPLAY — segundo mediador independiente (Android SDK 9.8.0).
+app/build.gradle.kts:406:    // Unity Ads se mantiene exclusivamente aquí; Start.io permanece en Appodeal.
+sa-jhosep@sa-jhosep-HP-Laptop-15-ef2xxx:~/AndroidStudioProjects/tvmundial-appodeal$ 
+
